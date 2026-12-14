@@ -1,7 +1,6 @@
 ---
 import '../styles/normalizer.css'
 import '../styles/global.css'
-import '../styles/utility.css'
 
 import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
@@ -14,7 +13,7 @@ interface Props {
   description?: string
 }
 
-const links = getLocaleLinks(Astro.currentLocale, Astro.url.pathname)
+const links = getLocaleLinks(Astro.currentLocale)
 const i18 = getI18n(links.current)
 const { title = i18.PAGE__TITLE, description = i18.PAGE__DESC } = Astro.props
 const site = Astro.site ?? new URL('https://asaderopalacio.es')

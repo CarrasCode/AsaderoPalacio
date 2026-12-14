@@ -195,24 +195,9 @@
   "CALLBAR__LABEL": "Quick actions",
   "CALLBAR__CALL": "Call",
   "CALLBAR__MAP": "Directions",
-  "HEADER__VAC1": "We are on vacations!!",
-  "HEADER__VAC2": "We will be back on September 19th",
-  "NEWS__TITLE": "News",
-  "NEWS__H3_1": "Argentinian Empanadas",
-  "NEWS__P1_1": "Stuffed with",
-  "NEWS__P1_2": "ground beef, olives, and egg",
-  "NEWS__P1_3": "The authentic Argentinian empanadas",
-  "NEWS__P1_4": "with homemade dough",
-  "NEWS__H3_2": "Pâté Cannelloni",
-  "NEWS__P2_1": "With",
-  "NEWS__P2_2": "pâté, chicken, and mushrooms",
-  "NEWS__P2_3": "Smooth béchamel and gratin cheese",
-  "PRODUCTS__TITLE": "Products",
-  "DESAYUNOS__TITLE": "Churros and Chocolate",
-  "DESAYUNOS__P": "Taste our churros and chocolate to go.",
-  "DESAYUNOS__HORARIO": "Saturdays and Sundays from 8:00 to 12:00",
-  "HORARIO__TITLE": "Opening Hours",
-  "HORARIO__P": "From Friday to Sunday and Holidays",
-  "HORARIO__TLF": "Call us at",
-  "GALLERY__TITLE": "Gallery"
+  "REDIRECT": {
+    "TITLE": "This page is now on the home page",
+    "TEXT": "Taking you to the “{section}” section of the home page.",
+    "LINK": "Go to “{section}”"
+  }
 }

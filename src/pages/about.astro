@@ -1,11 +1,6 @@
 ---
-import Layout from '@/layouts/Layout.astro'
-import Contacto from '@components/Contacto.astro'
+// Old /about page: redirects to the "historia" section of the home page (S11).
+import Redirect from '@/components/Redirect.astro'
 ---
 
-<Layout
-  title='Contacto'
-  description='Aprende acerca de Asadero Palacio o contactanos si tienes alguna duda'
->
-  <Contacto />
-</Layout>
+<Redirect section='historia' />

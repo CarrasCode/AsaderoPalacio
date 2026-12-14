@@ -1,29 +1,21 @@
 import { getRelativeLocaleUrl } from 'astro:i18n'
 
 /**
- * Locale-aware links for the current page: home URL, whether we are on the home page
- * (so section links can be plain #anchors) and the equivalent page in the other language.
+ * Locale-aware links for the single-page site: the home URL of each language
+ * (`/` and `/en/`) and the language switch, which always goes home ↔ home.
+ * The old sub-pages (/about, /gallery) are only redirect pages now (see Redirect.astro).
  */
-export function getLocaleLinks(locale: string | undefined, pathname: string) {
+export function getLocaleLinks(locale: string | undefined) {
   const current = locale === 'en' ? 'en' : 'es'
   const other = current === 'en' ? 'es' : 'en'
-  const path = pathname
-    .replace(/^\/en(?=\/|$)/, '')
-    .replace(/(^\/+|\/+$)/g, '')
-    .replace(/(^|\/)index\.html$/, '')
-  const isHome = path === ''
-  const home = getRelativeLocaleUrl(current, '')
   return {
     current,
     other,
-    isHome,
-    home,
-    /** Prefix for section anchors: '' on the home page, the home URL elsewhere. */
-    sectionBase: isHome ? '' : home,
-    switchUrl: getRelativeLocaleUrl(other, path),
+    home: getRelativeLocaleUrl(current, ''),
+    switchUrl: getRelativeLocaleUrl(other, ''),
     alternates: {
-      es: getRelativeLocaleUrl('es', path),
-      en: getRelativeLocaleUrl('en', path)
+      es: getRelativeLocaleUrl('es', ''),
+      en: getRelativeLocaleUrl('en', '')
     }
   }
 }

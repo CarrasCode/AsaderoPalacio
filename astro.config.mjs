@@ -10,7 +10,13 @@ export default defineConfig({
     prefetchAll:true
   },
   base: "/",
-  integrations: [preact(),sitemap()],
+  integrations: [
+    preact(),
+    // The old sub-pages are only redirects to sections of the home page: keep them out.
+    sitemap({
+      filter: (page) => !/^\/(en\/)?(about|gallery)\/?$/.test(new URL(page).pathname)
+    })
+  ],
   output: "static",
   i18n:{
     

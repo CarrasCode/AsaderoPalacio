@@ -1,8 +1,6 @@
 ---
-import Layout from '@/layouts/Layout.astro'
-import Galeria from '@/components/Galeria.astro'
+// Old /en/gallery page: redirects to the "galeria" section of the home page (S11).
+import Redirect from '@/components/Redirect.astro'
 ---
 
-<Layout title='Gallery' description='Images of Asadero Palacio in Dúrcal'>
-  <Galeria />
-</Layout>
+<Redirect section='galeria' />

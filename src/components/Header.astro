@@ -2,22 +2,22 @@
 import { getI18n } from '@/i18n/app'
 import { getLocaleLinks } from '@/i18n/links'
 
-const links = getLocaleLinks(Astro.currentLocale, Astro.url.pathname)
+// Single page: every nav link is a section of the current-language home page.
+const links = getLocaleLinks(Astro.currentLocale)
 const i18 = getI18n(links.current)
-const base = links.sectionBase
 
 const nav = [
-  { href: `${base}#carta`, label: i18.NAV__CARTA },
-  { href: `${base}#galeria`, label: i18.NAV__GALERIA },
-  { href: `${base}#churros`, label: i18.NAV__CHURROS },
-  { href: `${base}#historia`, label: i18.NAV__HISTORIA },
-  { href: `${base}#visita`, label: i18.NAV__VISITA }
+  { href: '#carta', label: i18.NAV__CARTA },
+  { href: '#galeria', label: i18.NAV__GALERIA },
+  { href: '#churros', label: i18.NAV__CHURROS },
+  { href: '#historia', label: i18.NAV__HISTORIA },
+  { href: '#visita', label: i18.NAV__VISITA }
 ]
 ---
 
 <header class='top' id='top'>
   <div class='wrap'>
-    <a class='logo' href={links.isHome ? '#inicio' : links.home} aria-label={i18.NAV__HOME}>
+    <a class='logo' href='#inicio' aria-label={i18.NAV__HOME}>
       <img src='/images/logo-300.webp' alt={i18.LOGO__ALT} width='300' height='137' />
     </a>
     <button class='menu-btn' type='button' aria-expanded='false' aria-controls='nav'>

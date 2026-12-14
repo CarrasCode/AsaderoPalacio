@@ -195,24 +195,9 @@
   "CALLBAR__LABEL": "Acciones rápidas",
   "CALLBAR__CALL": "Llamar",
   "CALLBAR__MAP": "Cómo llegar",
-  "HEADER__VAC1": "Estaremos cerrados por vacaciones!!",
-  "HEADER__VAC2": "Volvemos el Viernes 19 de Septiembre",
-  "NEWS__TITLE": "Novedades",
-  "NEWS__H3_1": "Empanadillas Argentinas",
-  "NEWS__P1_1": "Rellenas de",
-  "NEWS__P1_2": "carne picada, aceitunas y huevo",
-  "NEWS__P1_3": "Las autenticas empanadillas argentinas",
-  "NEWS__P1_4": "con masa casera",
-  "NEWS__H3_2": "Canelones de Pate",
-  "NEWS__P2_1": "Con",
-  "NEWS__P2_2": "pate, pollo y setas",
-  "NEWS__P2_3": "Suave bechamel y queso gratinado",
-  "PRODUCTS__TITLE": "Productos",
-  "DESAYUNOS__TITLE": "Churros y Chocolate",
-  "DESAYUNOS__P": "Pruebe nuestros churros y chocolate para llevar.",
-  "DESAYUNOS__HORARIO": "Sabados y Domingos de 8:00 a 12:00",
-  "HORARIO__TITLE": "Horario",
-  "HORARIO__P": "De Viernes a Domingo y Festivos",
-  "HORARIO__TLF": "Llamanos al",
-  "GALLERY__TITLE": "Galeria"
+  "REDIRECT": {
+    "TITLE": "Esta página ahora está en la portada",
+    "TEXT": "Te llevamos a la sección «{section}» de la portada.",
+    "LINK": "Ir a «{section}»"
+  }
 }

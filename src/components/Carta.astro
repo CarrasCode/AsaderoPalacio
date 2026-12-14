@@ -21,6 +21,16 @@ const sections: { category: Category; title: string }[] = [
   { category: 'Frio', title: t.COLD }
 ]
 
+// Small 192×192 thumbnails (public/images/carta/, center crop of the gallery photo, webp q70):
+// "/images/galeria/Pollo Asado.webp" → "/images/carta/pollo-asado.webp".
+const thumb = (src: string) =>
+  `/images/carta/${src
+    .split('/')
+    .pop()!
+    .replace(/\.\w+$/, '')
+    .toLowerCase()
+    .replace(/\s+/g, '-')}.webp`
+
 const codes = (p: Product) => [...(p.alergenos ?? []), ...(p.trazas ?? [])].join('|')
 const names = (list: Alergeno[] = []) => list.map(label).join(', ')
 
@@ -69,7 +79,7 @@ const clientI18n = {
                 .map((p, i) => (
                   <li class='carta-item rv' style={`--d:${(i % 6) * 70}ms`} data-a={codes(p)}>
                     <img
-                      src={encodeURI(p.image)}
+                      src={thumb(p.image)}
                       alt=''
                       width='96'
                       height='96'

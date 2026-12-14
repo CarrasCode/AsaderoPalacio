@@ -2,7 +2,7 @@
 import { getI18n } from '@/i18n/app'
 import { getLocaleLinks } from '@/i18n/links'
 
-const links = getLocaleLinks(Astro.currentLocale, Astro.url.pathname)
+const links = getLocaleLinks(Astro.currentLocale)
 const i18 = getI18n(links.current)
 ---
 
