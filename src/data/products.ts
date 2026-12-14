@@ -145,22 +145,6 @@ export const productos: Product[] = [
     alergenos: ['Gluten', 'Sulfitos', 'Lacteos', 'Huevos']
   },
   {
-    id: 8,
-    name: {
-      es: 'Canelones de paté',
-      en: 'Pâté Cannelloni'
-    },
-    price: 7.2,
-    image: '/images/galeria/Canelones.webp',
-    category: 'Caliente',
-    isNew: true,
-    description: {
-      es: 'Canelones rellenos de pollo, paté de oca y setas',
-      en: 'Cannelloni stuffed with chicken, goose pâté and mushrooms'
-    },
-    alergenos: ['Lacteos', 'Gluten', 'Sulfitos']
-  },
-  {
     id: 9,
     name: {
       es: 'Paella',

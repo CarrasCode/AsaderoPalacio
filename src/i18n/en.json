@@ -94,7 +94,7 @@
   },
   "GALERIA": {
     "EYEBROW": "Gallery",
-    "TITLE": "Our kitchen, in photos",
+    "TITLE": "Our kitchen",
     "DESC": "{total} photos of the shop and our dishes.",
     "OPEN": "Enlarge photo: {alt}",
     "COUNT": "Photo {n} of {total}",

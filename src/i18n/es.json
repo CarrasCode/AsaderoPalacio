@@ -94,7 +94,7 @@
   },
   "GALERIA": {
     "EYEBROW": "Galería",
-    "TITLE": "Nuestra cocina, en fotos",
+    "TITLE": "Nuestra cocina",
     "DESC": "{total} fotos del asadero y de nuestros platos.",
     "OPEN": "Ampliar foto: {alt}",
     "COUNT": "Foto {n} de {total}",
