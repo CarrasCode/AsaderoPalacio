@@ -4,37 +4,16 @@
 import Layout from '@/layouts/Layout.astro'
 import Hero from '@/components/Hero.astro'
 import InfoStrip from '@/components/InfoStrip.astro'
-import Productos from '@/components/Productos.astro'
+import Carta from '@/components/Carta.astro'
 ---
 
 <Layout>
   <Hero />
   <InfoStrip />
-
-  {/* ===== T3 · La carta (#carta) goes here and replaces the legacy products block below ===== */}
-  <div class='legacy wrap' id='carta'>
-    <div class='legacy__box'>
-      <Productos />
-    </div>
-  </div>
+  <Carta />
 
   {/* ===== T4 · Galería (#galeria) goes here ===== */}
   {/* ===== T4 · Churros (#churros) goes here ===== */}
   {/* ===== T4 · Historia / Desde 1995 (#historia) goes here ===== */}
   {/* ===== T4 · Visita / Cómo llegar (#visita) goes here ===== */}
 </Layout>
-
-<style>
-  /* Temporary frame for the legacy product card until T3 replaces it (not restyled). */
-  .legacy {
-    padding-block: 2rem;
-  }
-  .legacy__box {
-    padding: 1rem;
-    border: 1px solid #0f0e0e;
-    border-radius: 6px;
-    color: var(--clr-primary);
-    background-color: var(--clr-terciary);
-    font-family: var(--font-secondary);
-  }
-</style>

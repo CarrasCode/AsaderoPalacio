@@ -1,0 +1,119 @@
+---
+// La carta (S2, S6, S12): server-rendered menu with the "No puedo tomar…" allergen filter.
+// Without JS every dish stays visible and the filter is hidden (it needs JS to work);
+// see src/js/carta.js for the filter and src/styles/carta.css for the styles.
+// No prices are rendered (S2) even though the data keeps them.
+import '@/styles/carta.css'
+import { productos, type Alergeno, type Category, type Product } from '@/data/products'
+import { getI18n } from '@/i18n/app'
+
+const lang = Astro.currentLocale === 'en' ? 'en' : 'es'
+const t = getI18n(lang).CARTA
+const label = (a: Alergeno) => t.ALLERGENS[a] ?? a
+
+// One pill per allergen present in the data (allergens + traces), sorted by visible name.
+const allergens = [...new Set(productos.flatMap((p) => [...(p.alergenos ?? []), ...(p.trazas ?? [])]))].sort(
+  (a, b) => label(a).localeCompare(label(b), lang)
+)
+
+const sections: { category: Category; title: string }[] = [
+  { category: 'Caliente', title: t.HOT },
+  { category: 'Frio', title: t.COLD }
+]
+
+const codes = (p: Product) => [...(p.alergenos ?? []), ...(p.trazas ?? [])].join('|')
+const names = (list: Alergeno[] = []) => list.map(label).join(', ')
+
+// Strings the filter script needs at runtime (same keys as es.json / en.json).
+const clientI18n = {
+  lang,
+  RESULT: t.RESULT,
+  RESULT_COUNT: t.RESULT_COUNT,
+  ALLERGENS: t.ALLERGENS
+}
+---
+
+<section class='carta' id='carta' aria-labelledby='carta-title'>
+  <div class='wrap'>
+    <div class='carta-head'>
+      <p class='eyebrow'>{t.EYEBROW}</p>
+      <h2 id='carta-title'>{t.TITLE}</h2>
+    </div>
+
+    <fieldset class='carta-filter' data-carta-filter data-i18n={JSON.stringify(clientI18n)}>
+      <legend>{t.FILTER_LEGEND}</legend>
+      <div class='carta-opts'>
+        {
+          allergens.map((a) => (
+            <label class='carta-pill'>
+              <input type='checkbox' value={a} />
+              <span>{label(a)}</span>
+            </label>
+          ))
+        }
+      </div>
+      <div class='carta-result'>
+        <p aria-live='polite' data-carta-result></p>
+        <button type='button' data-carta-clear hidden>{t.CLEAR}</button>
+      </div>
+    </fieldset>
+
+    <div class='carta-menu'>
+      {
+        sections.map(({ category, title }) => (
+          <div class='carta-sec'>
+            <h3>{title}</h3>
+            <ul role='list' data-carta-list>
+              {productos
+                .filter((p) => p.category === category)
+                .map((p) => (
+                  <li class='carta-item' data-a={codes(p)}>
+                    <img
+                      src={encodeURI(p.image)}
+                      alt=''
+                      width='96'
+                      height='96'
+                      loading='lazy'
+                      decoding='async'
+                    />
+                    <div>
+                      <h4>
+                        {p.name[lang]}
+                        {p.isNew && <em>{t.NEW}</em>}
+                      </h4>
+                      <p>{p.description[lang]}</p>
+                      <p class='carta-alg'>
+                        {p.alergenos?.length ? (
+                          <>
+                            <strong>{t.CONTAINS}</strong> {names(p.alergenos)}
+                          </>
+                        ) : null}
+                        {p.alergenos?.length && p.trazas?.length ? ' · ' : null}
+                        {p.trazas?.length ? (
+                          <>
+                            <strong>{t.TRACES}</strong> {names(p.trazas)}
+                          </>
+                        ) : null}
+                        {!p.alergenos?.length && !p.trazas?.length && <strong>{t.NONE}</strong>}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              <li class='carta-empty' data-carta-empty hidden>
+                {t.EMPTY}
+              </li>
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class='carta-call'>
+      {t.CALL_LINE} <a href='tel:+34958781360'>{t.CALL_PHONE}</a>
+    </p>
+  </div>
+</section>
+
+<script>
+  import '../js/carta.js'
+</script>

@@ -1,4 +1,8 @@
-type alergenos =
+/**
+ * Allergen keys as stored in the data. They are stable identifiers (no accents);
+ * the visible, localized names live in src/i18n/{es,en}.json under CARTA.ALLERGENS.
+ */
+export type Alergeno =
   | 'Gluten'
   | 'Crustaceos'
   | 'Huevos'
@@ -14,6 +18,8 @@ type alergenos =
   | 'Altramuces'
   | 'Moluscos'
 
+export type Category = 'Caliente' | 'Frio'
+
 export interface Product {
   id: number
   name: {
@@ -22,19 +28,21 @@ export interface Product {
   }
   price: number | { [size: string]: number }
   image: string
-  category: string
+  category: Category
+  /** Shows the "Novedad" / "New" badge on the menu. */
+  isNew?: boolean
   description: {
     es: string
     en: string
   }
-  alergenos?: alergenos[]
-  trazas?: alergenos[]
+  alergenos?: Alergeno[]
+  trazas?: Alergeno[]
 }
 export const productos: Product[] = [
   {
     id: 1,
     name: {
-      es: 'Pollo Asado',
+      es: 'Pollo asado',
       en: 'Roast Chicken'
     },
     price: { 1: 12, '1/2': 6.5 },
@@ -48,7 +56,7 @@ export const productos: Product[] = [
   {
     id: 2,
     name: {
-      es: 'Patatas Asadas',
+      es: 'Patatas asadas',
       en: 'Baked Potatoes'
     },
     price: 5.8,
@@ -63,22 +71,22 @@ export const productos: Product[] = [
   {
     id: 3,
     name: {
-      es: 'Patatas Fritas',
+      es: 'Patatas fritas',
       en: 'Fries'
     },
     price: { S: 2.7, M: 4.9, G: 5.8 },
     image: '/images/galeria/Patatas Fritas.webp',
     category: 'Caliente',
     description: {
-      es: 'Patatas fritas de bastones de 1cm de grosor de alta calidad',
-      en: 'High quality 1cm thick stick chips'
+      es: 'Patatas fritas de bastones de 1 cm de grosor, de alta calidad',
+      en: 'High quality 1 cm thick stick chips'
     },
     trazas: ['Gluten']
   },
   {
     id: 4,
     name: {
-      es: 'Muslo Relleno',
+      es: 'Muslo relleno',
       en: 'Stuffed Chicken Thigh'
     },
     price: 8.0,
@@ -115,8 +123,8 @@ export const productos: Product[] = [
     image: '/images/galeria/Croquetas.webp',
     category: 'Caliente',
     description: {
-      es: 'Bandeja de 6 Ud, croquetas caseras de distintos tipos: Pollo , Jamón o de Setas shiitake',
-      en: 'Trays of 6 units, homemade croquettes of different types: Chicken, Ham or Shiitake Mushrooms'
+      es: 'Bandeja de 6 unidades, croquetas caseras de distintos tipos: pollo, jamón o setas shiitake',
+      en: 'Tray of 6 homemade croquettes of different types: chicken, ham or shiitake mushroom'
     },
     alergenos: ['Lacteos', 'Gluten']
   },
@@ -129,6 +137,7 @@ export const productos: Product[] = [
     price: 2.8,
     image: '/images/galeria/Empanadilas.webp',
     category: 'Caliente',
+    isNew: true,
     description: {
       es: 'Empanadillas argentinas de carne picada, aceituna y huevo duro',
       en: 'Argentine empanadas with minced meat, olives and hard-boiled egg'
@@ -138,15 +147,16 @@ export const productos: Product[] = [
   {
     id: 8,
     name: {
-      es: 'Canelones de Pate',
+      es: 'Canelones de paté',
       en: 'Pâté Cannelloni'
     },
     price: 7.2,
     image: '/images/galeria/Canelones.webp',
     category: 'Caliente',
+    isNew: true,
     description: {
-      es: 'Canelones  rellenos de pollo, pate de oca y setas',
-      en: 'Cannelloni stuffed with chicken, goose pate and mushrooms'
+      es: 'Canelones rellenos de pollo, paté de oca y setas',
+      en: 'Cannelloni stuffed with chicken, goose pâté and mushrooms'
     },
     alergenos: ['Lacteos', 'Gluten', 'Sulfitos']
   },
@@ -161,7 +171,7 @@ export const productos: Product[] = [
     category: 'Caliente',
     description: {
       es: 'Paella de pollo y verduras, con caldo de huesos casero',
-      en: 'Chicken and vegetable paella'
+      en: 'Chicken and vegetable paella with homemade bone broth'
     },
     alergenos: ['Apio']
   },
@@ -176,7 +186,7 @@ export const productos: Product[] = [
     category: 'Frio',
     description: {
       es: 'Salmorejo suave, hecho con tomates maduros y pan de masa madre',
-      en: 'Salmorejo'
+      en: 'Smooth salmorejo made with ripe tomatoes and sourdough bread'
     },
     alergenos: ['Gluten', 'Sulfitos']
   },
@@ -184,14 +194,14 @@ export const productos: Product[] = [
   {
     id: 11,
     name: {
-      es: 'Ensalada Mixta',
+      es: 'Ensalada mixta',
       en: 'Mixed Salad'
     },
     price: 3.5,
     image: '/images/galeria/Ensalada Mixta.webp',
     category: 'Frio',
     description: {
-      es: 'Ensalada mixta con lechuga, tomate, zanahoria, maiz y pepinillos',
+      es: 'Ensalada mixta con lechuga, tomate, zanahoria, maíz y pepinillos',
       en: 'Mixed salad with lettuce, tomato, carrot, corn and pickles'
     },
     alergenos: ['Sulfitos']

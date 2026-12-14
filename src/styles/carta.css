@@ -1,0 +1,228 @@
+/* ==========================================================================
+   La carta (artboard 04 · "02 Mostrador"): cream section, allergen filter,
+   full-width section headings with a 2-column grid of dishes (1 column < 700px).
+   Headings and eyebrow use granate: cobre fails AA on crema.
+   ========================================================================== */
+
+.carta {
+  background: var(--crema);
+  color: var(--tinta);
+  line-height: 1.6;
+}
+.carta h2,
+.carta h3,
+.carta h4 {
+  color: var(--granate);
+}
+.carta .eyebrow {
+  color: var(--granate);
+}
+/* The global focus ring is oro, which is too faint on crema. */
+.carta :focus-visible {
+  outline-color: var(--granate);
+}
+.carta-head {
+  margin-bottom: 1.75rem;
+}
+.carta-head h2 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+}
+
+/* ---------- "No puedo tomar…" filter ---------- */
+/* It only works with JS (Layout adds .js to <html> before paint), so without JS it is
+   not shown and every dish stays visible. */
+html:not(.js) .carta-filter {
+  display: none;
+}
+.carta-filter {
+  background: var(--arena);
+  border: 0;
+  border-radius: 6px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 2.5rem;
+  min-inline-size: 0;
+}
+.carta-filter legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+.carta-opts {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.carta-pill {
+  position: relative;
+  display: inline-flex;
+}
+.carta-pill input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.carta-pill span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 1.5px solid var(--granate);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--granate);
+  background: var(--crema);
+}
+.carta-pill input:checked + span {
+  background: var(--granate);
+  color: var(--crema);
+}
+.carta-pill input:checked + span::before {
+  content: '✕';
+  font-size: 0.75rem;
+}
+.carta-pill input:focus-visible + span {
+  outline: 3px solid var(--tinta);
+  outline-offset: 2px;
+}
+.carta-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5rem;
+  font-size: 0.95rem;
+}
+.carta-filter.is-active .carta-result {
+  margin-top: 0.75rem;
+}
+.carta-result button {
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  background: none;
+  border: 0;
+  font-weight: 700;
+  color: var(--granate);
+  text-decoration: underline;
+}
+.carta-result button[hidden] {
+  display: none;
+}
+
+/* ---------- Menu: one flow, full-width heading then a balanced grid ---------- */
+.carta-sec + .carta-sec {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+.carta-sec h3 {
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 4px double var(--granate);
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.carta-sec ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(2rem, 5vw, 4.5rem);
+}
+.carta-item {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 1.1rem;
+  align-items: start;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--arena);
+}
+.carta-item[hidden],
+.carta-empty[hidden] {
+  display: none;
+}
+.carta-item img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--crema);
+  box-shadow: 0 0 0 1px var(--oro-viejo);
+}
+.carta-item h4 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.carta-item h4 em {
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  background: var(--oro);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.carta-item p {
+  margin-top: 0.2rem;
+  font-size: 0.98rem;
+}
+.carta-item .carta-alg {
+  margin-top: 0.45rem;
+  font-size: 0.85rem;
+}
+.carta-alg strong {
+  color: var(--granate);
+}
+.carta-empty {
+  grid-column: 1 / -1;
+  padding: 1.25rem 0;
+  font-family: var(--serif);
+  font-style: italic;
+}
+
+.carta-call {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+}
+.carta-call a {
+  color: var(--granate);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .carta-item {
+    grid-template-columns: 72px 1fr;
+  }
+  .carta-item img {
+    width: 72px;
+    height: 72px;
+  }
+}
+@media (max-width: 700px) {
+  .carta-sec ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .carta-call {
+    font-size: 1.25rem;
+  }
+}
