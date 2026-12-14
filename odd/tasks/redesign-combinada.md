@@ -25,7 +25,7 @@ Design tokens and business facts: `design/system.md`. Branch: `feat/redesign-com
 - T2 — S1, S3, S4, S5, S10, S12 — worker — tokens/fonts, Layout, header, hero, info strip, live status + holidays file, footer, mobile bar, i18n — commit: 7373c59
 - T3 — S2, S6, S12 — worker — carta section with allergen filter — commit: 4ec7354
 - T4 — S7, S8, S9, S12 — worker — gallery + lightbox, churros, historia, visita, scroll animations — commit: b1f50ac
-- T5 — S11, S12 — worker — single-page assembly, redirects, remove obsolete components/pages and unused deps, build — commit: see L11
+- T5 — S11, S12 — worker — single-page assembly, redirects, remove obsolete components/pages and unused deps, build — commit: 75225ef
 - T6 — S1–S12 — gentle-ai-verify — independent verification (Risk: item 6, no automated tests cover the site) — pending
 
 ## Log
