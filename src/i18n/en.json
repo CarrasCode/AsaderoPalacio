@@ -42,6 +42,7 @@
     "LATER_TEXT": "From {open}",
     "CLOSED_LABEL": "Closed",
     "CLOSED_TEXT": "We open {day} at {open}",
+    "CLOSED_TODAY_TEXT": "Closed today · We open {day} at {open}",
     "TOMORROW": "tomorrow",
     "ON_DAY": "{day}",
     "HOLIDAY": "{day} (public holiday)",

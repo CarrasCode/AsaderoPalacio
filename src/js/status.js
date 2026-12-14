@@ -1,7 +1,12 @@
 // Live opening status, computed in the browser with Spanish local time (Europe/Madrid),
 // so a static build stays correct. Pure functions: pass a Date (defaults to now), the
 // translated strings (i18n STATUS object) and, optionally, a holiday list for tests.
+// Closed days (src/data/cerrados.ts: 24, 25, 31 Dec and 1 Jan every year, plus one-off
+// dates) override both the weekly days and the holidays (S14).
 import { FESTIVOS } from '../data/festivos.ts'
+import { CERRADOS_ANUALES, CERRADOS_FECHAS } from '../data/cerrados.ts'
+
+const CLOSED = { yearly: CERRADOS_ANUALES, dates: CERRADOS_FECHAS }
 
 /** Asadero: Friday, Saturday, Sunday and holidays, 8:00–16:00 (minutes since midnight). */
 export const SHOP = { days: [5, 6, 0], open: 8 * 60, close: 16 * 60 }
@@ -40,26 +45,33 @@ export function madridNow(date = new Date()) {
 
 export const isHoliday = (ymd, holidays = FESTIVOS) => holidays.includes(ymd)
 
+/** True on a closed day ('MM-DD' every year or a one-off 'YYYY-MM-DD'). */
+export const isClosedDay = (ymd, closed = CLOSED) =>
+  closed.yearly.includes(ymd.slice(5)) || closed.dates.includes(ymd)
+
 /**
  * State of a weekly rule at an instant:
  * { state: 'open' } | { state: 'later' } (opens today) |
- * { state: 'closed', next: { ymd, dow, inDays, holiday } } (next opening day).
+ * { state: 'closed', today: 'closed' | undefined, next: { ymd, dow, inDays, holiday } }
+ * (next opening day; today === 'closed' when today is a closed day).
  */
-export function schedule(rule, date = new Date(), holidays = FESTIVOS) {
+export function schedule(rule, date = new Date(), holidays = FESTIVOS, closed = CLOSED) {
   const { ymd, dow, min } = madridNow(date)
-  const opensOn = (d, w) => rule.days.includes(w) || holidays.includes(d)
+  const opensOn = (d, w) =>
+    (rule.days.includes(w) || holidays.includes(d)) && !isClosedDay(d, closed)
   if (opensOn(ymd, dow)) {
     if (min >= rule.open && min < rule.close) return { state: 'open' }
     if (min < rule.open) return { state: 'later' }
   }
-  for (let i = 1; i <= 7; i++) {
+  const today = isClosedDay(ymd, closed) ? 'closed' : undefined
+  for (let i = 1; i <= 14; i++) {
     const d = addDays(ymd, i)
     const w = dayOfWeek(d)
     if (opensOn(d, w)) {
-      return { state: 'closed', next: { ymd: d, dow: w, inDays: i, holiday: !rule.days.includes(w) } }
+      return { state: 'closed', today, next: { ymd: d, dow: w, inDays: i, holiday: !rule.days.includes(w) } }
     }
   }
-  return { state: 'closed', next: null }
+  return { state: 'closed', today, next: null }
 }
 
 export const hhmm = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`
@@ -77,7 +89,8 @@ export function shopStatus(date, t, holidays = FESTIVOS) {
   if (s.state === 'open') return { state: s.state, label: t.OPEN_LABEL, text: fill(t.OPEN_TEXT, v) }
   if (s.state === 'later') return { state: s.state, label: t.LATER_LABEL, text: fill(t.LATER_TEXT, v) }
   if (!s.next) return { state: s.state, label: t.FALLBACK_LABEL, text: t.FALLBACK_TEXT }
-  return { state: s.state, label: t.CLOSED_LABEL, text: fill(t.CLOSED_TEXT, { ...v, day: dayPhrase(s.next, t) }) }
+  const closedText = s.today === 'closed' ? t.CLOSED_TODAY_TEXT : t.CLOSED_TEXT
+  return { state: s.state, label: t.CLOSED_LABEL, text: fill(closedText, { ...v, day: dayPhrase(s.next, t) }) }
 }
 
 /** Churros line: { state, text }. */

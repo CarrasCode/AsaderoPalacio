@@ -42,6 +42,7 @@
     "LATER_TEXT": "A las {open}",
     "CLOSED_LABEL": "Cerrado",
     "CLOSED_TEXT": "Abrimos {day} a las {open}",
+    "CLOSED_TODAY_TEXT": "Hoy cerramos · Abrimos {day} a las {open}",
     "TOMORROW": "mañana",
     "ON_DAY": "el {day}",
     "HOLIDAY": "{day} (festivo)",
