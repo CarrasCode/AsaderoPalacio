@@ -1,15 +1,24 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { INTERVAL, RESUME, nextIndex, indexFromScroll, shouldAutoplay } from '../src/js/carrusel.js'
+import {
+  INTERVAL,
+  RESUME,
+  DURATION,
+  nextIndex,
+  indexFromScroll,
+  shouldAutoplay,
+  easeInOut,
+  autoplayStep
+} from '../src/js/carrusel.js'
 
 const read = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8')
 
-// S7: on mobile/tablet the gallery is an automatic carousel.
+// S7: on mobile/tablet the gallery is an automatic carousel without buttons; the person
+// swipes to go forward or back, dots show the current photo over the photo.
 const playing = {
   carousel: true,
   reduced: false,
-  paused: false,
   inView: true,
   docVisible: true,
   lightbox: false,
@@ -46,7 +55,6 @@ test('autoplay runs only while nothing stops it', () => {
   for (const [key, value] of [
     ['carousel', false],
     ['reduced', true],
-    ['paused', true],
     ['inView', false],
     ['docVisible', false],
     ['lightbox', true],
@@ -58,9 +66,53 @@ test('autoplay runs only while nothing stops it', () => {
   }
 })
 
-test('carousel controls are hidden without JS and the rail scrollbar is hidden in carousel mode', () => {
-  const ctrl = read('components/Galeria.astro').match(/<div[^>]*data-car-ctrl[^>]*>/)?.[0] ?? ''
-  assert.match(ctrl, /\shidden[\s>]/)
+test('autoplay slides smoothly: ~850 ms ease-in-out from rest to rest', () => {
+  assert.ok(DURATION >= 800 && DURATION <= 900, `DURATION ${DURATION}`)
+  assert.equal(easeInOut(0), 0)
+  assert.equal(easeInOut(1), 1)
+  assert.equal(easeInOut(0.5), 0.5)
+  // slow start and slow end, symmetric, never going back
+  assert.ok(easeInOut(0.1) < 0.02)
+  assert.ok(easeInOut(0.9) > 0.98)
+  for (const p of [0.1, 0.25, 0.4]) assert.ok(Math.abs(easeInOut(p) + easeInOut(1 - p) - 1) < 1e-9)
+  let prev = 0
+  for (let p = 0.05; p <= 1; p += 0.05) {
+    assert.ok(easeInOut(p) >= prev)
+    prev = easeInOut(p)
+  }
+  assert.equal(easeInOut(-1), 0)
+  assert.equal(easeInOut(2), 1)
+})
+
+test('from the last photo autoplay keeps sliding forward onto a copy of the first', () => {
+  assert.deepEqual(autoplayStep(0, 12), { slot: 1, index: 1, wrap: false })
+  assert.deepEqual(autoplayStep(10, 12), { slot: 11, index: 11, wrap: false })
+  assert.deepEqual(autoplayStep(11, 12), { slot: 12, index: 0, wrap: true })
+})
+
+test('carousel has no arrow or pause buttons, only dots that indicate', () => {
+  const astro = read('components/Galeria.astro')
+  assert.doesNotMatch(astro, /data-car-(prev|next|toggle|ctrl)|gal-btn|gal-ctrl/)
+  const dots = astro.match(/<div[^>]*data-car-dots[^>]*>/)?.[0] ?? ''
+  assert.match(dots, /aria-hidden='true'/)
+  // hidden without JS: the plain swipe rail needs no indicator
+  assert.match(dots, /\shidden[\s>]/)
+  const dotsBlock = astro.slice(astro.indexOf(dots), astro.indexOf('</div>', astro.indexOf(dots)))
+  assert.doesNotMatch(dotsBlock, /<button/)
+  const js = read('js/carrusel.js')
+  assert.doesNotMatch(js, /data-car-(prev|next|toggle|ctrl)/)
+})
+
+test('dots sit over the photo and never take taps or swipes from it', () => {
+  const css = read('styles/galeria.css')
+  assert.doesNotMatch(css, /\.gal-btn|\.gal-ctrl|\.gal-toggle/)
+  const rule = css.match(/\.gal-dots\s*\{([^}]*)\}/)?.[1] ?? ''
+  assert.match(rule, /position:\s*absolute/)
+  assert.match(rule, /pointer-events:\s*none/)
+  assert.match(rule, /background:\s*var\(--tinta-\d+\)/)
+})
+
+test('carousel rail hides its scrollbar and never scrolls vertically', () => {
   const css = read('styles/galeria.css')
   const rule = css.match(/\.gal\.is-carousel \.gal-viewport\s*\{([^}]*)\}/)?.[1] ?? ''
   assert.match(rule, /scrollbar-width:\s*none/)
@@ -68,15 +120,20 @@ test('carousel controls are hidden without JS and the rail scrollbar is hidden i
   assert.match(css, /\.gal\.is-carousel \.gal-viewport::-webkit-scrollbar\s*\{[^}]*display:\s*none/)
 })
 
-test('carousel strings exist in Spanish and English', () => {
+test('carousel strings exist in Spanish and English and unused control strings are gone', () => {
   const es = JSON.parse(read('i18n/es.json')).GALERIA
   const en = JSON.parse(read('i18n/en.json')).GALERIA
-  assert.equal(es.PAUSE, 'Pausar galería')
-  assert.equal(es.PLAY, 'Reproducir galería')
-  assert.equal(es.GOTO, 'Ir a la foto {n} de {total}')
   assert.equal(es.CAROUSEL, 'carrusel')
-  assert.equal(en.PAUSE, 'Pause gallery')
-  assert.equal(en.PLAY, 'Play gallery')
-  assert.equal(en.GOTO, 'Go to photo {n} of {total}')
+  assert.equal(es.SLIDE_LABEL, '{n} de {total}')
+  assert.equal(es.LIVE, 'Foto {n} de {total}: {title}')
   assert.equal(en.CAROUSEL, 'carousel')
+  assert.equal(en.SLIDE_LABEL, '{n} of {total}')
+  assert.equal(en.LIVE, 'Photo {n} of {total}: {title}')
+  for (const key of ['PAUSE', 'PLAY', 'GOTO', 'DOTS']) {
+    assert.equal(es[key], undefined, `es ${key}`)
+    assert.equal(en[key], undefined, `en ${key}`)
+  }
+  // the lightbox still uses its prev/next labels
+  assert.equal(es.PREV, 'Foto anterior')
+  assert.equal(en.NEXT, 'Next photo')
 })
