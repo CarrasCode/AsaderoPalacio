@@ -1,7 +1,7 @@
 /* ==========================================================================
    La carta (artboard 04 · "02 Mostrador"): cream section, allergen filter,
    full-width section headings with a 2-column grid of dishes (1 column < 700px).
-   Headings and eyebrow use granate: cobre fails AA on crema.
+   Headings and eyebrow use granate (AA on crema).
    ========================================================================== */
 
 .carta {
@@ -37,7 +37,7 @@ html:not(.js) .carta-filter {
 .carta-filter {
   background: var(--arena);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--r);
   padding: 1.1rem 1.25rem;
   margin-bottom: 2.5rem;
   min-inline-size: 0;
@@ -75,7 +75,7 @@ html:not(.js) .carta-filter {
   min-height: 44px;
   padding: 0.35rem 0.9rem;
   border: 1.5px solid var(--granate);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--granate);
@@ -167,7 +167,7 @@ html:not(.js) .carta-filter {
 }
 .carta-item h4 em {
   padding: 0.15rem 0.45rem;
-  border-radius: 3px;
+  border-radius: var(--r-xs);
   background: var(--oro);
   color: var(--tinta);
   font-family: var(--sans);

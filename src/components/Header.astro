@@ -55,7 +55,7 @@ const nav = [
     top: 0;
     z-index: 10;
     background: var(--granate);
-    border-bottom: 1px solid #ca9a4155;
+    border-bottom: 1px solid var(--oro-viejo-33);
   }
   .top .wrap {
     display: flex;
@@ -76,9 +76,9 @@ const nav = [
     visibility: hidden;
     transform: translateY(-8px);
     transition:
-      opacity 0.35s ease,
-      transform 0.35s ease,
-      visibility 0.35s;
+      opacity 0.35s var(--ease-out),
+      transform 0.35s var(--ease-out),
+      visibility 0.35s var(--ease-out);
   }
   :global(.js) .top.show-logo .logo {
     opacity: 1;
@@ -109,11 +109,11 @@ const nav = [
     font-weight: 700;
     font-size: 0.85rem;
     border: 1px solid var(--crema);
-    border-radius: 4px;
+    border-radius: var(--r-sm);
     padding: 0.25rem 0.5rem;
   }
   .top .btn {
-    min-height: 42px;
+    min-height: 44px;
     padding: 0.55rem 1rem;
     font-size: 0.95rem;
   }
@@ -144,7 +144,7 @@ const nav = [
       color: var(--crema);
       background: none;
       border: 1px solid var(--crema);
-      border-radius: 4px;
+      border-radius: var(--r-sm);
       padding: 0.45rem 0.75rem;
       min-height: 44px;
     }

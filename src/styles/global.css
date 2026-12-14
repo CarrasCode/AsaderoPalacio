@@ -19,11 +19,39 @@
   src: url('/fonts/lora-latin-700-normal.woff2') format('woff2');
 }
 @font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/lora-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/lora-latin-700-italic.woff2') format('woff2');
+}
+@font-face {
   font-family: 'Open Sans';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url('/fonts/open-sans-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/open-sans-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/open-sans-latin-700-normal.woff2') format('woff2');
 }
 
 :root {
@@ -34,11 +62,23 @@
   --oro-viejo: #ca9a41;
   --crema: #f2ecbe;
   --arena: #e2c799;
-  --cobre: #c08261;
+
+  /* ALPHA VARIANTS (token colour + alpha; name = colour-opacity %) */
+  --oro-viejo-27: #ca9a4144; /* footer border, gallery progress track */
+  --oro-viejo-33: #ca9a4155; /* header bottom border */
+  --tinta-13: #2c1a0722; /* info strip dividers */
+  --tinta-40: #2c1a0766; /* hero logo drop shadow */
+  --tinta-90: #2c1a07e6; /* lightbox backdrop */
 
   /* TYPE */
   --serif: 'Lora', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --sans: 'Open Sans', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+
+  /* RADIUS (circles use 50%) */
+  --r-xs: 3px; /* badge, progress bar */
+  --r-sm: 4px; /* focus ring, small chips and outline links */
+  --r: 6px; /* buttons, photos, cards, panels */
+  --r-pill: 999px; /* allergen pills */
 
   /* LAYOUT */
   --wrap: min(1280px, 100% - 2.5rem);
@@ -104,7 +144,7 @@ section {
 :focus-visible {
   outline: 3px solid var(--oro);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
 }
 
 /* SHARED PIECES */
@@ -132,7 +172,7 @@ section {
   color: var(--tinta);
   font-weight: 700;
   padding: 0.75rem 1rem;
-  border-radius: 6px;
+  border-radius: var(--r);
 }
 .skip:focus {
   top: 0.75rem;
@@ -152,7 +192,7 @@ section {
   gap: 0.6rem;
   min-height: 48px;
   padding: 0.8rem 1.3rem;
-  border-radius: 6px;
+  border-radius: var(--r);
   font-weight: 700;
   text-decoration: none;
   border: 2px solid transparent;

@@ -65,7 +65,7 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
     width: clamp(260px, 30vw, 460px);
     height: auto;
     margin-bottom: 0.4rem;
-    filter: drop-shadow(0 6px 18px #2c1a0766);
+    filter: drop-shadow(0 6px 18px var(--tinta-40));
   }
   h1 {
     /* Lora is wider than the artboard's fallback serif: slightly smaller so the title keeps two lines */
@@ -104,7 +104,7 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
     color: var(--crema);
     font-size: 0.85rem;
     padding: 0.4rem 0.7rem;
-    border-radius: 4px;
+    border-radius: var(--r-sm);
   }
 
   @media (max-width: 900px) {

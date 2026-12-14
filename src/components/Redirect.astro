@@ -5,6 +5,8 @@
 // (keeps the #section and does not leave the old URL in the history), canonical to the
 // target, noindex, and a visible localized link as fallback.
 // These pages are excluded from the sitemap in astro.config.mjs.
+// Colours and fonts come from the site tokens (global.css), like every other page.
+import '../styles/global.css'
 import { getI18n } from '@/i18n/app'
 import { getLocaleLinks } from '@/i18n/links'
 
@@ -40,14 +42,18 @@ const site = Astro.site ?? new URL('https://asaderopalacio.es')
         min-height: 100vh;
         display: grid;
         place-items: center;
-        background: #2c1a07;
-        color: #f2ecbe;
-        font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+        background: var(--tinta);
+        color: var(--crema);
+        font-family: var(--sans);
         text-align: center;
         padding: 1.5rem;
       }
-      a {
-        color: #f69c0f;
+      main {
+        display: grid;
+        gap: 1rem;
+      }
+      main a {
+        color: var(--oro);
         font-weight: 700;
       }
     </style>

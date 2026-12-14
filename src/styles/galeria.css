@@ -52,7 +52,7 @@
   padding: 0;
   border: 0;
   background: var(--granate);
-  border-radius: 6px;
+  border-radius: var(--r);
   overflow: hidden;
   cursor: zoom-in;
   color: inherit;
@@ -105,8 +105,8 @@
   width: var(--wrap);
   margin-inline: auto;
   height: 3px;
-  background: #ca9a4144;
-  border-radius: 3px;
+  background: var(--oro-viejo-27);
+  border-radius: var(--r-xs);
   overflow: hidden;
 }
 .gal-progress span {
@@ -124,14 +124,14 @@
   margin: auto;
   background: var(--tinta);
   color: var(--crema);
-  border-radius: 6px;
+  border-radius: var(--r);
   width: min(1100px, 94vw);
   max-width: none;
   max-height: 94vh;
   box-shadow: 0 0 0 1px var(--oro-viejo);
 }
 .lb::backdrop {
-  background: #2c1a07e6;
+  background: var(--tinta-90);
 }
 .lb-inner {
   display: grid;
@@ -143,7 +143,7 @@
   width: auto;
   max-width: 100%;
   margin-inline: auto;
-  border-radius: 4px;
+  border-radius: var(--r-sm);
 }
 .lb-bar {
   display: flex;
@@ -180,7 +180,7 @@
   min-width: 44px;
   padding: 0.4rem 0.8rem;
   border: 2px solid var(--crema);
-  border-radius: 6px;
+  border-radius: var(--r);
   background: none;
   color: var(--crema);
   cursor: pointer;
