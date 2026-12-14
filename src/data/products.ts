@@ -49,8 +49,8 @@ export const productos: Product[] = [
     image: '/images/galeria/Pollo Asado.webp',
     category: 'Caliente',
     description: {
-      es: 'Pollo asado sazonado con hierbas naturales sin aditivos ni conservantes.',
-      en: 'Roast chicken seasoned with natural herbs and without any additives or preservatives.'
+      es: 'Pollo asado sazonado con hierbas naturales sin aditivos ni conservantes. Entero o medio.',
+      en: 'Roast chicken seasoned with natural herbs and without any additives or preservatives. Whole or half.'
     }
   },
   {
@@ -78,8 +78,8 @@ export const productos: Product[] = [
     image: '/images/galeria/Patatas Fritas.webp',
     category: 'Caliente',
     description: {
-      es: 'Patatas fritas de bastones de 1 cm de grosor, de alta calidad',
-      en: 'High quality 1 cm thick stick chips'
+      es: 'Patatas fritas de bastones de 1 cm de grosor, de alta calidad. Tamaño pequeño, mediano o grande.',
+      en: 'High quality 1 cm thick stick chips. Small, medium or large.'
     },
     trazas: ['Gluten']
   },
@@ -102,7 +102,7 @@ export const productos: Product[] = [
     id: 5,
     name: {
       es: 'Caracoles',
-      en: 'Escargot'
+      en: 'Snails'
     },
     price: 14.0,
     image: '/images/galeria/Caracoles.webp',
