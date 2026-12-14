@@ -1,0 +1,14 @@
+{
+  "title": "Rediseño web Asadero Palacio",
+  "brief": "Rediseño de la web del Asadero Palacio (Dúrcal, desde 1995). Mantener granate y dorado como colores del negocio. Sin precios. Horario viernes a domingo y festivos 8:00–16:00; churros sábados y domingos 8:00–12:00. Encargos solo por teléfono (958 78 13 60 / 644 47 38 27). Fotos reales y alérgenos de cada plato.",
+  "artboards": [
+    {
+      "file": "04-combinada.html",
+      "title": "Combinada — portada Brasa, carta Mostrador, galería y animaciones de scroll",
+      "tradeoff": "Une el apetito de la portada de la 01 con la legibilidad y el filtro de alérgenos de la carta de la 02 y añade una galería de fotos reales que guía la mirada de la portada a la carta y a la visita; las animaciones de scroll añaden peso y coste en móviles modestos y se desactivan con movimiento reducido.",
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "feature": "odd/tasks/redesign-combinada.md"
+}

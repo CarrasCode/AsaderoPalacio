@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "04-combinada.html",
+  "handoffs": {
+    "04-combinada.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-14T13:10:58.911Z",
+      "startedAt": null,
+      "implementedAt": "2026-12-14T13:11:02.266Z",
+      "note": "Implementado en Astro (rama feat/redesign-combinada, 7 commits; verificación S1–S12 PASS). Versión inglesa en /en/.",
+      "previewUrl": "http://127.0.0.1:4321/"
+    }
+  }
+}

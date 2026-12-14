@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "l9s6sm6z",
+      "file": "04-combinada.html",
+      "selector": "#inicio > section:nth-of-type(1) > div",
+      "excerpt": "DÚRCAL · GRANADA · DESDE 1995 Pollos asados con hierbas naturales Sin aditivos ni conservantes. Encárgalo por teléfono y recógelo recién hecho. Cerrado · abrimos el viernes a las 8:00 · festivos también Encargar · 958 78 13 60 644 47 38 27",
+      "comment": "Aqui me gustaria Que pusieras el logo en grande que se vea mas",
+      "createdAt": "2026-12-14T11:25:12.919Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:25:12.929Z",
+      "resolvedAt": "2026-12-14T11:25:36.823Z",
+      "resolution": "Logo grande (hasta 460 px, versión nítida a 900 px) encabezando el bloque de la portada, sobre el titular; titular algo más compacto para equilibrar."
+    },
+    {
+      "id": "zvznc72h",
+      "file": "04-combinada.html",
+      "selector": "#carta > div > div:nth-of-type(1) > p",
+      "excerpt": "Platos caseros que preparamos cada día. Marca lo que no puedes tomar y te mostramos qué platos lo evitan.",
+      "comment": "Esto quitalo",
+      "createdAt": "2026-12-14T11:26:58.755Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "r1rvjgn7",
+      "file": "04-combinada.html",
+      "selector": "#carta > div",
+      "excerpt": "PARA LLEVAR La carta Platos caseros que preparamos cada día. Marca lo que no puedes tomar y te mostramos qué platos lo evitan. No puedo tomar… Apio Frutos de cáscara Gluten Huevos Lácteos Moluscos Pescado Sulfitos Mostrando los 12 platos. CALIENTES Pollo asado Pollo asado sazonado con hierbas natura",
+      "comment": "Hay pocos productos de frio para poner dos columas se sobrecarga mas una que la otra",
+      "createdAt": "2026-12-14T11:27:48.843Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "5fdaqfyt",
+      "file": "04-combinada.html",
+      "selector": "#carta > div > fieldset > p",
+      "excerpt": "Mostrando los 12 platos.",
+      "comment": "Innceceasrio",
+      "createdAt": "2026-12-14T11:28:02.368Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "04uepczs",
+      "file": "04-combinada.html",
+      "selector": "#inicio > section:nth-of-type(1) > div > p:nth-of-type(3)",
+      "excerpt": "CERRADO Abrimos el viernes a las 8:00",
+      "comment": "Quita ese borde dorado de la izquierda, muy de IA",
+      "createdAt": "2026-12-14T11:28:33.190Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "dmzs39lp",
+      "file": "04-combinada.html",
+      "selector": "#carta > div > p",
+      "excerpt": "¿Lo quieres listo al llegar? Llama al 958 78 13 60",
+      "comment": "Lo de listo al llegar no es asi, se puede encargar pero luego hay que esperar. Seria mas bien \" no te quedes sin tu pedido, reservarlo\" o algo asi que encaje mejor",
+      "createdAt": "2026-12-14T11:30:25.008Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "cyrdq7y0",
+      "file": "04-combinada.html",
+      "selector": "#galeria > div > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(1)",
+      "excerpt": "Fotos reales del asadero: la paella, los muslos rellenos, las croquetas y el asador en marcha.",
+      "comment": "Innecesario",
+      "createdAt": "2026-12-14T11:30:34.046Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "vmmuoyxa",
+      "file": "04-combinada.html",
+      "selector": "#galeria > div > div:nth-of-type(1) > div:nth-of-type(2) > p:nth-of-type(2)",
+      "excerpt": "Sigue bajando para recorrer las 12 fotos · pulsa una para ampliarla.",
+      "comment": "Innecesario",
+      "createdAt": "2026-12-14T11:30:43.824Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "jpq0wtl5",
+      "file": "04-combinada.html",
+      "selector": "#churros > div > div:nth-of-type(2) > p:nth-of-type(1)",
+      "excerpt": "SOLO FINES DE SEMANA",
+      "comment": "Fines de semana y festivos",
+      "createdAt": "2026-12-14T11:31:12.319Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "rndoxz4j",
+      "file": "04-combinada.html",
+      "selector": "#churros > div > div:nth-of-type(2) > p:nth-of-type(2)",
+      "excerpt": "Recién hechos cada sábado y domingo por la mañana.",
+      "comment": "Innecesario",
+      "createdAt": "2026-12-14T11:31:35.774Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "pgbbme18",
+      "file": "04-combinada.html",
+      "selector": "#churros-title",
+      "excerpt": "Churros y chocolate para llevar",
+      "comment": "para llevar o tomar",
+      "createdAt": "2026-12-14T11:31:43.944Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "8d5bksef",
+      "file": "04-combinada.html",
+      "selector": "#churros > div > div:nth-of-type(2) > div",
+      "excerpt": "Sábados y domingos 8:00–12:00 Próximos: el sábado por la mañana",
+      "comment": "Quita el borde dorado",
+      "createdAt": "2026-12-14T11:32:03.401Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "0rfjv1fc",
+      "file": "04-combinada.html",
+      "selector": "#historia > div > div:nth-of-type(1) > div > p",
+      "excerpt": "Un negocio del pueblo, en la calle San José. El mismo pollo sazonado con hierbas naturales, sin aditivos ni conservantes, y una vitrina de platos caseros que cambia con la temporada.",
+      "comment": "Los platos caseros no cambian con la temporada",
+      "createdAt": "2026-12-14T11:32:25.734Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T11:32:49.694Z",
+      "resolvedAt": "2026-12-14T11:36:20.386Z",
+      "resolution": "Carta en una columna por secciones (Calientes / Fríos y salsas) con platos en rejilla de 2; textos sobrantes quitados; sin bordes dorados; copy de reserva, festivos y 'para llevar o tomar' corregidos."
+    },
+    {
+      "id": "bkptryu0",
+      "file": "04-combinada.html",
+      "selector": "#top > div > a:nth-of-type(1) > img",
+      "excerpt": "Asadero Palacio",
+      "comment": "Muy apretado tal vez poner mas padding par que no este apretado el logo",
+      "createdAt": "2026-12-14T13:29:46.553Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T13:33:47.441Z",
+      "resolvedAt": "2026-12-14T13:37:11.030Z",
+      "resolution": "Cabecera más alta con aire alrededor del logo; portada centrada; icono burger (Abrir/Cerrar menú); en tablet y móvil primero el nombre y luego la foto más pequeña; franja dorada centrada."
+    },
+    {
+      "id": "gyu9jp4r",
+      "file": "04-combinada.html",
+      "selector": "#inicio > section:nth-of-type(1) > div > img",
+      "excerpt": "Asadero Palacio",
+      "comment": "No esta centrado",
+      "createdAt": "2026-12-14T13:29:53.987Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T13:33:47.441Z",
+      "resolvedAt": "2026-12-14T13:37:11.030Z",
+      "resolution": "Cabecera más alta con aire alrededor del logo; portada centrada; icono burger (Abrir/Cerrar menú); en tablet y móvil primero el nombre y luego la foto más pequeña; franja dorada centrada."
+    },
+    {
+      "id": "z8ec4qzv",
+      "file": "04-combinada.html",
+      "selector": "#top > div > button",
+      "excerpt": "Menú",
+      "comment": "La palabra Menu no tiene mucho sentido , mejor poner un icono de  burger tipico",
+      "createdAt": "2026-12-14T13:31:20.106Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T13:33:47.441Z",
+      "resolvedAt": "2026-12-14T13:37:11.030Z",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "resolution": "Cabecera más alta con aire alrededor del logo; portada centrada; icono burger (Abrir/Cerrar menú); en tablet y móvil primero el nombre y luego la foto más pequeña; franja dorada centrada."
+    },
+    {
+      "id": "zurp8iio",
+      "file": "04-combinada.html",
+      "selector": "#inicio > section:nth-of-type(1) > figure > img",
+      "excerpt": "Pollo asado dorado girando en el asador",
+      "comment": "En tablet y en movil hay que darle una vuelta a la primer imagen porque seria mejor que  se viera lo de asadero palacion primero y luego la imagen del pollo y tal vez no tan grande",
+      "createdAt": "2026-12-14T13:32:38.066Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T13:33:47.441Z",
+      "resolvedAt": "2026-12-14T13:37:11.030Z",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "resolution": "Cabecera más alta con aire alrededor del logo; portada centrada; icono burger (Abrir/Cerrar menú); en tablet y móvil primero el nombre y luego la foto más pequeña; franja dorada centrada."
+    },
+    {
+      "id": "1do3eguv",
+      "file": "04-combinada.html",
+      "selector": "#inicio > section:nth-of-type(1) > div",
+      "excerpt": "DÚRCAL · GRANADA · DESDE 1995 Pollos asados con hierbas naturales Sin aditivos ni conservantes. Resérvalo por teléfono y no te quedes sin el tuyo. CERRADO Abrimos el viernes a las 8:00 Encargar · 958 78 13 60 644 47 38 27",
+      "comment": "Esta seccion en mobiles y table, tal vez quede mejor centada",
+      "createdAt": "2026-12-14T13:32:58.740Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T13:33:47.441Z",
+      "resolvedAt": "2026-12-14T13:37:11.030Z",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "resolution": "Cabecera más alta con aire alrededor del logo; portada centrada; icono burger (Abrir/Cerrar menú); en tablet y móvil primero el nombre y luego la foto más pequeña; franja dorada centrada."
+    },
+    {
+      "id": "4s57s4ty",
+      "file": "04-combinada.html",
+      "selector": "#inicio > div",
+      "excerpt": "HORARIO 8:00–16:00 Viernes a domingo y festivos CHURROS Y CHOCOLATE 8:00–12:00 Sábados, domingos y festivos DÓNDE ESTAMOS C/ San José, 21 Dúrcal, Granada",
+      "comment": "Igual, esto en movil y talbet mejor centrado",
+      "createdAt": "2026-12-14T13:33:16.766Z",
+      "status": "resolved",
+      "sentAt": "2026-12-14T13:33:47.441Z",
+      "resolvedAt": "2026-12-14T13:37:11.030Z",
+      "viewport": {
+        "width": 820,
+        "height": 1180
+      },
+      "resolution": "Cabecera más alta con aire alrededor del logo; portada centrada; icono burger (Abrir/Cerrar menú); en tablet y móvil primero el nombre y luego la foto más pequeña; franja dorada centrada."
+    }
+  ]
+}

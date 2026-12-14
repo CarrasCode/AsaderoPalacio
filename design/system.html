@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Asadero Palacio — Sistema de diseño (sincronizado con el código)</title>
+<style>
+  /* Tokens copied from src/styles/global.css (:root). System font stacks only: Lora / Open Sans are
+     named first and fall back to the system serif / sans because no font file is loaded here. */
+  :root{
+    --granate:#681515;--tinta:#2c1a07;--oro:#f69c0f;--oro-viejo:#ca9a41;
+    --crema:#f2ecbe;--arena:#e2c799;
+    --oro-viejo-27:#ca9a4144;--oro-viejo-33:#ca9a4155;
+    --tinta-13:#2c1a0722;--tinta-40:#2c1a0766;--tinta-90:#2c1a07e6;
+    --r-xs:3px;--r-sm:4px;--r:6px;--r-pill:999px;
+    --serif:'Lora','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+    --sans:'Open Sans','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+    --wrap:min(1280px, 100% - 2.5rem);
+    --top:4.5rem;
+    --ease-out:cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{width:1440px;font-family:var(--sans);background:var(--tinta);color:var(--crema);line-height:1.55;font-size:1.0625rem}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-0.01em}
+  a{color:inherit}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:var(--r-sm)}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:.82em}
+  .wrap{width:var(--wrap);margin-inline:auto}
+  .eyebrow{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--oro)}
+
+  /* Artboard chrome */
+  .doc-head{background:var(--granate);padding:3.5rem 0 3rem;border-bottom:1px solid var(--oro-viejo-33)}
+  .doc-head h1{font-size:3.5rem;margin-top:.5rem}
+  .doc-head p.lead{margin-top:1rem;max-width:72ch;color:var(--arena)}
+  .doc-sec{padding:3.5rem 0;border-bottom:1px solid var(--oro-viejo-27)}
+  .doc-sec > .wrap > h2{font-size:2.2rem;margin:.35rem 0 1.5rem}
+  .src{font-size:.85rem;color:var(--arena);margin-top:-1rem;margin-bottom:1.5rem}
+  .src code{color:var(--crema)}
+  .note{font-size:.9rem;color:var(--arena);margin-top:1rem;max-width:90ch}
+
+  /* Colours */
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;list-style:none}
+  .sw{border:1px solid var(--oro-viejo-33);border-radius:var(--r);overflow:hidden}
+  .sw-chip{height:110px;display:flex;align-items:flex-end;padding:.6rem .75rem;font-family:var(--serif);font-weight:700;font-size:1.35rem}
+  .sw-meta{padding:.7rem .75rem;font-size:.85rem;line-height:1.45}
+  .sw-meta strong{display:block;font-size:.95rem}
+  .sw-meta span{color:var(--arena)}
+  .alphas{display:flex;gap:1rem;margin-top:1.25rem;flex-wrap:wrap;list-style:none}
+  .alphas li{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--arena)}
+  .alphas i{display:block;width:44px;height:28px;border-radius:var(--r-xs);border:1px solid var(--oro-viejo-33)}
+  .pairs{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.25rem;list-style:none}
+  .pairs li{padding:.5rem .8rem;border-radius:var(--r-sm);font-weight:700;font-size:.9rem}
+
+  /* Type */
+  .type{display:grid;gap:.9rem}
+  .type > div{display:grid;grid-template-columns:260px 1fr;gap:2rem;align-items:center}
+  .type dt{font-size:.85rem;color:var(--arena)}
+  .type dt code{display:block;color:var(--crema)}
+  .type dd{min-width:0}
+
+  /* Spacing / radius / shadows */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .tile{background:none;border:1px solid var(--oro-viejo-27);border-radius:var(--r);padding:1.25rem}
+  .tile h3{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:.9rem}
+  .bars{display:grid;gap:.6rem;font-size:.85rem}
+  .bars div{display:grid;grid-template-columns:120px 1fr;gap:.75rem;align-items:center}
+  .bars span{display:block;height:14px;background:var(--oro);border-radius:var(--r-xs)}
+  .bps{position:relative;height:64px;margin-top:.5rem;border-bottom:2px solid var(--oro-viejo)}
+  .bps span{position:absolute;bottom:-.35rem;transform:translateX(-50%);font-size:.78rem;text-align:center;white-space:nowrap}
+  .bps span::before{content:'';display:block;width:2px;height:28px;background:var(--oro);margin:0 auto .3rem}
+  .radii{display:flex;gap:1.25rem;flex-wrap:wrap;list-style:none}
+  .radii li{text-align:center;font-size:.8rem;color:var(--arena)}
+  .radii i{display:block;width:72px;height:72px;background:var(--crema);margin-bottom:.4rem}
+  .shadows{display:flex;gap:2rem;align-items:center}
+  .shadows figure{text-align:center;font-size:.8rem;color:var(--arena)}
+  .ring{width:96px;height:96px;border-radius:50%;background:var(--arena);border:3px solid var(--crema);box-shadow:0 0 0 1px var(--oro-viejo);margin:0 auto .5rem}
+  .drop{width:150px;height:70px;margin:0 auto .5rem;display:grid;place-items:center;background:var(--granate);border-radius:var(--r)}
+  .drop b{font-family:var(--serif);color:var(--oro);font-size:1.4rem;filter:drop-shadow(0 6px 18px var(--tinta-40))}
+
+  /* Motion */
+  .motion{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem}
+  .reveal-row{display:flex;gap:.75rem;margin-top:.75rem}
+  .reveal-row div{flex:1;height:84px;border-radius:var(--r);background:var(--granate);border:1px solid var(--oro-viejo-33);display:grid;place-items:center;font-size:.8rem;color:var(--arena)}
+  .rv-demo.play div{animation:rv .6s var(--ease-out) both;animation-delay:var(--d,0ms)}
+  @keyframes rv{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .curve{width:180px;height:180px;background:none;border:1px solid var(--oro-viejo-27);border-radius:var(--r)}
+  .replay{margin-top:1rem}
+
+  /* ===== Components, styles mirrored from the site ===== */
+  .btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.8rem 1.3rem;border-radius:var(--r);font-weight:700;text-decoration:none;border:2px solid transparent;line-height:1.2}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-oro{background:var(--oro);color:var(--tinta)}
+  .btn-oro:hover,.btn-oro.is-hover{background:var(--crema)}
+  .btn-line{border-color:var(--crema);color:var(--crema);background:none}
+  .btn-line:hover,.btn-line.is-hover{background:var(--crema);color:var(--granate)}
+  .is-focus{outline:3px solid var(--oro);outline-offset:3px}
+
+  .stage{border-radius:var(--r);padding:2rem;border:1px solid var(--oro-viejo-27)}
+  .on-granate{background:var(--granate);color:var(--crema)}
+  .on-crema{background:var(--crema);color:var(--tinta)}
+  .on-crema :focus-visible{outline-color:var(--granate)}
+  .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .label{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--arena);margin-bottom:.75rem}
+  .on-crema .label{color:var(--granate)}
+  .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+
+  /* Header bar */
+  .top{background:var(--granate);border-bottom:1px solid var(--oro-viejo-33);border-radius:var(--r)}
+  .top-in{display:flex;align-items:center;gap:2rem;min-height:var(--top);padding:0 1.5rem}
+  .wordmark{font-family:var(--serif);font-weight:700;font-size:1.3rem;color:var(--oro);text-decoration:none}
+  .top nav{margin-left:auto}
+  .top nav ul{display:flex;align-items:center;gap:1.6rem;list-style:none}
+  .top nav a{display:inline-block;text-decoration:none;font-weight:600;font-size:.95rem;padding:.5rem 0;border-bottom:2px solid transparent}
+  .top nav a:hover{border-color:var(--oro)}
+  .top nav a.lang{font-weight:700;font-size:.85rem;border:1px solid var(--crema);border-radius:var(--r-sm);padding:.25rem .5rem}
+  .top .btn{min-height:44px;padding:.55rem 1rem;font-size:.95rem}
+
+  /* Status */
+  .status{display:grid;gap:.15rem;width:fit-content}
+  .status b{font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oro)}
+  .status span{font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--crema);line-height:1.2}
+  .status.is-open b{color:var(--oro)}
+  .status.is-closed b{color:var(--arena)}
+
+  /* Info strip */
+  .strip{background:var(--oro);color:var(--tinta);border-radius:var(--r);padding:0 1.5rem}
+  .strip dl{display:grid;grid-template-columns:repeat(3,1fr)}
+  .strip dl div{padding:1.4rem 1.5rem;border-left:2px solid var(--tinta-13)}
+  .strip dl div:first-child{border-left:0;padding-left:0}
+  .strip dt{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+  .strip dd{font-family:var(--serif);font-size:1.35rem;font-weight:700;line-height:1.25}
+  .strip dd small{display:block;font-family:var(--sans);font-size:.9rem;font-weight:600}
+
+  /* Carta */
+  .carta-filter{background:var(--arena);border:0;border-radius:var(--r);padding:1.1rem 1.25rem;min-inline-size:0}
+  .carta-filter legend{float:left;width:100%;margin-bottom:.6rem;font-weight:700}
+  .carta-opts{clear:both;display:flex;flex-wrap:wrap;gap:.45rem}
+  .carta-pill{position:relative;display:inline-flex}
+  .carta-pill input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .carta-pill span{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.35rem .9rem;border:1.5px solid var(--granate);border-radius:var(--r-pill);font-size:.9rem;font-weight:700;color:var(--granate);background:var(--crema)}
+  .carta-pill input:checked + span{background:var(--granate);color:var(--crema)}
+  .carta-pill input:checked + span::before{content:'✕';font-size:.75rem}
+  .carta-pill input:focus-visible + span,.carta-pill span.is-pill-focus{outline:3px solid var(--tinta);outline-offset:2px}
+  .carta-result{display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem;font-size:.95rem;margin-top:.75rem}
+  .carta-result button{min-height:44px;padding:.25rem .5rem;background:none;border:0;font-weight:700;color:var(--granate);text-decoration:underline}
+  .carta-sec h3{margin:1.75rem 0 .5rem;padding-bottom:.6rem;border-bottom:4px double var(--granate);font-family:var(--sans);font-size:1.15rem;letter-spacing:.2em;text-transform:uppercase;color:var(--granate)}
+  .carta-sec ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,5vw,4.5rem)}
+  .carta-item{display:grid;grid-template-columns:96px 1fr;gap:1.1rem;align-items:start;padding:1.1rem 0;border-bottom:1px solid var(--arena)}
+  .thumb{width:96px;height:96px;border-radius:50%;border:3px solid var(--crema);box-shadow:0 0 0 1px var(--oro-viejo);background:var(--arena);display:grid;place-items:center;font-size:.7rem;font-weight:700;color:var(--tinta);text-align:center;line-height:1.2}
+  .carta-item h4{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;font-size:1.45rem;line-height:1.2;color:var(--granate)}
+  .carta-item h4 em{padding:.15rem .45rem;border-radius:var(--r-xs);background:var(--oro);color:var(--tinta);font-family:var(--sans);font-size:.7rem;font-style:normal;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  .carta-item p{margin-top:.2rem;font-size:.98rem;line-height:1.6}
+  .carta-alg{margin-top:.45rem!important;font-size:.85rem!important}
+  .carta-alg strong{color:var(--granate)}
+  .carta-call{margin-top:2rem;text-align:center;font-family:var(--serif);font-size:1.5rem}
+  .carta-call a{color:var(--granate);font-weight:700;white-space:nowrap}
+
+  /* Gallery pieces */
+  .gal-progress{height:3px;background:var(--oro-viejo-27);border-radius:var(--r-xs);overflow:hidden;width:100%}
+  .gal-progress span{display:block;height:100%;width:100%;background:var(--oro);transform-origin:0 50%;transform:scaleX(.42)}
+  .lb-nav{display:flex;align-items:center;gap:.5rem}
+  .lb-count{font-size:.9rem;color:var(--arena);font-weight:600;margin-right:.35rem}
+  .lb-btn{font-weight:700;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.4rem .8rem;border:2px solid var(--crema);border-radius:var(--r);background:none;color:var(--crema)}
+  .lb-btn:hover{background:var(--crema);color:var(--granate)}
+  .lb-btn svg{width:20px;height:20px}
+
+  /* Churros + Visita pieces */
+  .churros-when{display:inline-grid;gap:.15rem;font-size:1.1rem}
+  .churros-when strong{font-family:var(--serif);font-size:2rem;color:var(--granate);line-height:1.1}
+  .churros-when a{color:var(--granate);font-weight:700}
+  .visita-card{background:var(--granate);border-radius:var(--r);padding:2rem;display:flex;flex-direction:column;gap:1.4rem}
+  .visita-card h3{font-size:2.4rem}
+  .visita-card dl{display:grid;gap:1rem}
+  .visita-card dt{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--oro)}
+  .visita-card dd{font-size:1.1rem}
+  .visita-card dd a{display:block;width:fit-content;min-height:44px;font-family:var(--serif);font-size:1.6rem;font-weight:700;text-decoration:none}
+  .year{font-family:var(--serif);font-size:clamp(5rem,11vw,9rem);color:var(--oro);line-height:.9;font-weight:700}
+
+  /* Call bar (mobile, shown in a 390px frame) */
+  .phone{width:390px;border:1px solid var(--oro-viejo-33);border-radius:var(--r);overflow:hidden;background:var(--tinta)}
+  .phone-body{height:120px;display:grid;place-items:center;font-size:.85rem;color:var(--arena)}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.6rem .75rem;background:var(--tinta);border-top:1px solid var(--oro-viejo)}
+  .callbar .btn{justify-content:center}
+  .site-footer{border-top:1px solid var(--oro-viejo-27);padding:1.25rem 0 0;color:var(--arena);font-size:.9rem;display:flex;justify-content:space-between;gap:1rem}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,::before,::after{transition:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+<header class="doc-head">
+  <div class="wrap">
+    <p class="eyebrow">Asadero Palacio · sistema de diseño</p>
+    <h1>Lo que hay de verdad en el código</h1>
+    <p class="lead">Sincronizado con la web implementada (rama <code>feat/redesign-combinada</code>): tokens de <code>src/styles/global.css</code>, estilos de <code>src/styles/*.css</code> y de los componentes en <code>src/components/</code>. Historia: el experimento azul marino se descartó definitivamente; la marca sigue siendo granate y oro.</p>
+  </div>
+</header>
+
+<main>
+  <!-- COLOURS -->
+  <section class="doc-sec" aria-labelledby="h-colors">
+    <div class="wrap">
+      <p class="eyebrow">Colores</p>
+      <h2 id="h-colors">Granate y oro, sobre tinta y crema</h2>
+      <p class="src">Fuente: <code>src/styles/global.css</code> (<code>:root</code>)</p>
+      <ul class="swatches">
+        <li class="sw"><div class="sw-chip" style="background:var(--granate);color:var(--crema)">Aa</div><p class="sw-meta"><strong>--granate</strong><code>#681515</code><br><span>Cabecera, portada, Historia, tarjeta Visita</span></p></li>
+        <li class="sw"><div class="sw-chip" style="background:var(--tinta);color:var(--oro)">Aa</div><p class="sw-meta"><strong>--tinta</strong><code>#2c1a07</code><br><span>Fondo de página, Galería, barra móvil</span></p></li>
+        <li class="sw"><div class="sw-chip" style="background:var(--oro);color:var(--tinta)">Aa</div><p class="sw-meta"><strong>--oro</strong><code>#f69c0f</code><br><span>Botón principal, franja, foco, «1995»</span></p></li>
+        <li class="sw"><div class="sw-chip" style="background:var(--oro-viejo);color:var(--tinta)">Aa</div><p class="sw-meta"><strong>--oro-viejo</strong><code>#ca9a41</code><br><span>Filetes y anillos finos</span></p></li>
+        <li class="sw"><div class="sw-chip" style="background:var(--crema);color:var(--granate)">Aa</div><p class="sw-meta"><strong>--crema</strong><code>#f2ecbe</code><br><span>Texto sobre oscuro, fondo Carta y Churros</span></p></li>
+        <li class="sw"><div class="sw-chip" style="background:var(--arena);color:var(--tinta)">Aa</div><p class="sw-meta"><strong>--arena</strong><code>#e2c799</code><br><span>Texto secundario, panel de filtro</span></p></li>
+      </ul>
+      <ul class="alphas" aria-label="Tokens de color con transparencia">
+        <li><i style="background:var(--oro-viejo-27)"></i><code>--oro-viejo-27</code> #ca9a4144 · pie, barra de progreso</li>
+        <li><i style="background:var(--oro-viejo-33)"></i><code>--oro-viejo-33</code> #ca9a4155 · borde de cabecera</li>
+        <li><i style="background:var(--oro)"><span style="display:block;height:100%;background:var(--tinta-13)"></span></i><code>--tinta-13</code> #2c1a0722 · divisores de la franja</li>
+        <li><i style="background:var(--granate)"><span style="display:block;height:100%;background:var(--tinta-40)"></span></i><code>--tinta-40</code> #2c1a0766 · sombra del logo</li>
+        <li><i style="background:var(--tinta-90)"></i><code>--tinta-90</code> #2c1a07e6 · fondo del visor</li>
+      </ul>
+      <ul class="pairs" aria-label="Parejas de contraste usadas">
+        <li style="background:var(--granate);color:var(--crema)">Crema / granate</li>
+        <li style="background:var(--granate);color:var(--oro)">Oro / granate</li>
+        <li style="background:var(--tinta);color:var(--arena)">Arena / tinta</li>
+        <li style="background:var(--oro);color:var(--tinta)">Tinta / oro</li>
+        <li style="background:var(--crema);color:var(--granate)">Granate / crema</li>
+        <li style="background:var(--arena);color:var(--tinta)">Tinta / arena</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section class="doc-sec" aria-labelledby="h-type">
+    <div class="wrap">
+      <p class="eyebrow">Tipografía</p>
+      <h2 id="h-type">Lora para titulares, Open Sans para texto</h2>
+      <p class="src">Fuentes: <code>--serif</code> y <code>--sans</code> en <code>src/styles/global.css</code>; archivos propios en <code>public/fonts/</code>: Lora 400 y 700 (normal y cursiva), Open Sans 400, 600 y 700; nada sintetizado. Aquí se ven con la fuente del sistema.</p>
+      <dl class="type">
+        <div><dt><code>.year</code>clamp(5rem, 11vw, 9rem)</dt><dd><p class="year" style="font-size:clamp(5rem,11vw,9rem)">1995</p></dd></div>
+        <div><dt><code>.hero h1</code>clamp(2.4rem, 3.7vw, 3.5rem)</dt><dd><p style="font-family:var(--serif);font-weight:700;line-height:1.08;letter-spacing:-.01em;font-size:clamp(2.4rem,3.7vw,3.5rem)">Pollos asados con <em style="color:var(--oro)">hierbas naturales</em></p></dd></div>
+        <div><dt><code>.carta-head h2</code>clamp(2.4rem, 4.5vw, 3.6rem)</dt><dd><p style="font-family:var(--serif);font-weight:700;line-height:1.08;font-size:clamp(2.4rem,4.5vw,3.6rem)">La carta</p></dd></div>
+        <div><dt><code>.historia h2</code>clamp(2rem, 3.5vw, 2.8rem)</dt><dd><p style="font-family:var(--serif);font-weight:700;line-height:1.08;font-size:clamp(2rem,3.5vw,2.8rem)">Más de 30 años asando pollos en Dúrcal</p></dd></div>
+        <div><dt><code>.carta-item h4</code>1.45rem serif 700</dt><dd><p style="font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.2">Canelones de paté</p></dd></div>
+        <div><dt><code>.status span</code>1.4rem serif 700</dt><dd><p style="font-family:var(--serif);font-weight:700;font-size:1.4rem;line-height:1.2">Hasta las 16:00</p></dd></div>
+        <div><dt><code>.lede</code>1.2rem, 34ch</dt><dd><p style="font-size:1.2rem;max-width:34ch;color:var(--arena)">Sin aditivos ni conservantes. Resérvalo por teléfono y no te quedes sin el tuyo.</p></dd></div>
+        <div><dt><code>body</code>1.0625rem / 1.55</dt><dd><p style="max-width:60ch">Un negocio del pueblo, en la calle San José. El mismo pollo sazonado con hierbas naturales, sin aditivos ni conservantes, y una vitrina de platos caseros.</p></dd></div>
+        <div><dt><code>.carta-sec h3</code>1.15rem sans, 0.2em</dt><dd><p style="font-weight:700;font-size:1.15rem;letter-spacing:.2em;text-transform:uppercase">Calientes</p></dd></div>
+        <div><dt><code>.eyebrow</code>0.8rem 700, 0.16em</dt><dd><p class="eyebrow">Dúrcal · Granada · desde 1995</p></dd></div>
+        <div><dt><code>.status b</code>0.76rem 700, 0.18em</dt><dd><p style="font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--oro)">Abierto ahora</p></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SPACING, RADIUS, SHADOWS -->
+  <section class="doc-sec" aria-labelledby="h-space">
+    <div class="wrap">
+      <p class="eyebrow">Espaciado, radio y sombras</p>
+      <h2 id="h-space">Pocas medidas, repetidas</h2>
+      <p class="src">Fuentes: <code>src/styles/global.css</code>, <code>secciones.css</code>, <code>carta.css</code>, <code>galeria.css</code>, componentes de <code>src/components/</code>. Tokens: <code>--wrap</code>, <code>--pad</code>, <code>--top</code>, <code>--gh</code> y los radios <code>--r-xs</code>, <code>--r-sm</code>, <code>--r</code>, <code>--r-pill</code>; el resto del espaciado son valores literales.</p>
+      <div class="grid3">
+        <div class="tile">
+          <h3>Espaciado (a 1440px)</h3>
+          <div class="bars">
+            <div><code>--top</code><span style="width:72px" title="4.5rem"></span></div>
+            <div><code>section</code><span style="width:101px" title="clamp(3.5rem, 7vw, 6.5rem)"></span></div>
+            <div><code>col. gap</code><span style="width:72px" title="clamp(2rem, 5vw, 5rem)"></span></div>
+            <div><code>hero gap</code><span style="width:22px"></span></div>
+            <div><code>.btn pad</code><span style="width:21px"></span></div>
+            <div><code>photo gap</code><span style="width:16px"></span></div>
+          </div>
+          <p class="note"><code>--wrap</code> min(1280px, 100% − 2.5rem) · <code>section</code> clamp(3.5rem, 7vw, 6.5rem) · <code>--top</code> 4.5rem · <code>--gh</code> clamp(220px, 40vw, 400px)</p>
+          <div class="bps" aria-label="Puntos de corte">
+            <span style="left:30%">560</span><span style="left:48%">700</span><span style="left:64%">900 / 901</span><span style="left:84%">1100</span>
+          </div>
+          <p class="note">Puntos de corte (px): 560 · 700 · 900 (móvil) · 901 (galería fijada) · 1100. Objetivos táctiles: 48px botones, 44px píldoras, controles y «Llamar» de la cabecera.</p>
+        </div>
+        <div class="tile">
+          <h3>Radio</h3>
+          <ul class="radii">
+            <li><i style="border-radius:var(--r)"></i><code>--r</code> 6px · base</li>
+            <li><i style="border-radius:var(--r-sm)"></i><code>--r-sm</code> 4px · foco, chips</li>
+            <li><i style="border-radius:var(--r-xs)"></i><code>--r-xs</code> 3px · Novedad</li>
+            <li><i style="border-radius:var(--r-pill);height:44px;margin-top:14px;margin-bottom:calc(.4rem + 14px)"></i><code>--r-pill</code> 999px · píldora</li>
+            <li><i style="border-radius:50%"></i>50% · miniatura (literal)</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <h3>Sombras (la web es plana)</h3>
+          <div class="shadows">
+            <figure><div class="ring" aria-hidden="true"></div><figcaption><code>0 0 0 1px --oro-viejo</code><br>miniatura y visor</figcaption></figure>
+            <figure><div class="drop" aria-hidden="true"><b>Palacio</b></div><figcaption><code>drop-shadow(0 6px 18px var(--tinta-40))</code><br>logo grande</figcaption></figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTION -->
+  <section class="doc-sec" aria-labelledby="h-motion">
+    <div class="wrap">
+      <p class="eyebrow">Movimiento</p>
+      <h2 id="h-motion">Aparecer al hacer scroll, sin más</h2>
+      <p class="src">Fuentes: <code>src/styles/motion.css</code>, <code>src/js/reveal.js</code>, <code>src/styles/galeria.css</code>, <code>src/components/Header.astro</code>. Solo <code>transform</code> y <code>opacity</code>.</p>
+      <div class="motion">
+        <div class="tile">
+          <h3>Revelado · 0.6s · translateY(24px) · escalonado 70ms (carta)</h3>
+          <div class="reveal-row rv-demo play" id="rv-demo" aria-hidden="true">
+            <div style="--d:0ms">0ms</div><div style="--d:70ms">70ms</div><div style="--d:140ms">140ms</div><div style="--d:210ms">210ms</div><div style="--d:280ms">280ms</div><div style="--d:350ms">350ms</div>
+          </div>
+          <p class="note">Galería: escalonado 80ms (de 4 en 4). Segunda columna: 120ms. Logo de la cabecera: 0.35s <code>--ease-out</code>. Foto de portada: deriva con el scroll (scale 1.02 → 1.14). «1995»: escala 0.8 → 1. Galería: tira horizontal fijada con barra de progreso.</p>
+          <p class="note"><strong>Movimiento reducido:</strong> sin transiciones ni animaciones, todo en su estado final, galería como carrusel deslizable sin fijar, scroll sin suavizado. Sin JS no se oculta nada.</p>
+          <button type="button" class="btn btn-line replay" id="replay">Repetir revelado</button>
+        </div>
+        <div class="tile">
+          <h3>Curva <code>--ease-out</code></h3>
+          <svg class="curve" viewBox="-10 -10 120 120" role="img" aria-label="Curva cubic-bezier(0.22, 0.61, 0.36, 1)">
+            <path d="M0 100 L100 0" style="stroke:var(--oro-viejo-33)" stroke-dasharray="3 3" fill="none"/>
+            <path d="M0 100 C22 39 36 0 100 0" style="stroke:var(--oro)" stroke-width="3" fill="none"/>
+            <circle cx="22" cy="39" r="3" style="fill:var(--arena)"/><circle cx="36" cy="0" r="3" style="fill:var(--arena)"/>
+          </svg>
+          <p class="note"><code>cubic-bezier(0.22, 0.61, 0.36, 1)</code> — revelado, logo de la cabecera y zoom de las fotos de la galería (scale 1.03, 0.35s). Es la única curva de la web.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section class="doc-sec" aria-labelledby="h-comp">
+    <div class="wrap">
+      <p class="eyebrow">Componentes</p>
+      <h2 id="h-comp">Tal como se ven en la web</h2>
+      <p class="src">Fuentes: <code>src/components/*.astro</code>, <code>src/styles/carta.css</code>, <code>galeria.css</code>, <code>secciones.css</code>.</p>
+
+      <p class="label">Cabecera (Header) · logo pequeño visible tras pasar el logo grande</p>
+      <div class="top">
+        <div class="top-in">
+          <a class="wordmark" href="#h-comp">Asadero Palacio</a>
+          <nav aria-label="Principal (muestra)">
+            <ul>
+              <li><a href="#h-comp">La carta</a></li>
+              <li><a href="#h-comp">Galería</a></li>
+              <li><a href="#h-comp">Churros</a></li>
+              <li><a href="#h-comp">Desde 1995</a></li>
+              <li><a href="#h-comp">Cómo llegar</a></li>
+              <li><a class="lang" href="#h-comp" lang="en" hreflang="en" title="English">EN</a></li>
+            </ul>
+          </nav>
+          <a class="btn btn-oro" href="tel:+34958781360">Llamar</a>
+        </div>
+      </div>
+
+      <div class="comp-grid" style="margin-top:1.5rem">
+        <div class="stage on-granate">
+          <p class="label">Botones · reposo, hover, foco</p>
+          <div class="row">
+            <a class="btn btn-oro" href="tel:+34958781360"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Encargar · 958 78 13 60</a>
+            <a class="btn btn-line" href="tel:+34644473827">644 47 38 27</a>
+          </div>
+          <div class="row" style="margin-top:1rem" aria-hidden="true">
+            <span class="btn btn-oro is-hover">Hover</span>
+            <span class="btn btn-line is-hover">Hover</span>
+            <span class="btn btn-oro is-focus">Foco</span>
+          </div>
+        </div>
+        <div class="stage on-granate">
+          <p class="label">Línea de estado · sin borde ni insignia</p>
+          <div class="row" style="gap:2.5rem;align-items:flex-start">
+            <p class="status is-open"><b>Abierto ahora</b><span>Hasta las 16:00</span></p>
+            <p class="status"><b>Hoy abrimos</b><span>A las 8:00</span></p>
+            <p class="status is-closed"><b>Cerrado</b><span>Abrimos el viernes a las 8:00</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem">
+        <p class="label">Franja de información (InfoStrip)</p>
+        <div class="strip">
+          <dl>
+            <div><dt>Horario</dt><dd>8:00–16:00<small>Viernes a domingo y festivos</small></dd></div>
+            <div><dt>Churros y chocolate</dt><dd>8:00–12:00<small>Sábados, domingos y festivos</small></dd></div>
+            <div><dt>Dónde estamos</dt><dd>C/ San José, 21<small>Dúrcal, Granada</small></dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="stage on-crema" style="margin-top:1.5rem">
+        <p class="label">La carta · filtro de alérgenos, plato, Novedad (muestra de estados)</p>
+        <fieldset class="carta-filter">
+          <legend>No puedo tomar…</legend>
+          <div class="carta-opts">
+            <label class="carta-pill"><input type="checkbox" value="Gluten" checked><span>Gluten</span></label>
+            <label class="carta-pill"><input type="checkbox" value="Huevos"><span>Huevos</span></label>
+            <label class="carta-pill"><input type="checkbox" value="Lacteos"><span>Lácteos</span></label>
+            <label class="carta-pill"><input type="checkbox" value="Mostaza"><span class="is-pill-focus">Mostaza</span></label>
+            <label class="carta-pill"><input type="checkbox" value="Sulfitos"><span>Sulfitos</span></label>
+          </div>
+          <div class="carta-result">
+            <p>Mostrando <b>6 de 12</b> platos sin gluten (incluidas trazas).</p>
+            <button type="button">Quitar filtro</button>
+          </div>
+        </fieldset>
+        <p class="note" style="color:var(--tinta)">Píldoras: sin marcar · marcada (granate, «✕») · foco (contorno tinta 3px, «Mostaza»).</p>
+        <div class="carta-sec">
+          <h3>Calientes</h3>
+          <ul>
+            <li class="carta-item">
+              <div class="thumb" aria-hidden="true">foto<br>real</div>
+              <div>
+                <h4>Pollo asado</h4>
+                <p>Pollo asado sazonado con hierbas naturales sin aditivos ni conservantes. Entero o medio.</p>
+                <p class="carta-alg"><strong>Sin alérgenos</strong></p>
+              </div>
+            </li>
+            <li class="carta-item">
+              <div class="thumb" aria-hidden="true">foto<br>real</div>
+              <div>
+                <h4>Patatas asadas</h4>
+                <p>Patatas confitadas a baja temperatura y terminadas en el horno</p>
+                <p class="carta-alg"><strong>Puede contener trazas de:</strong> Gluten</p>
+              </div>
+            </li>
+            <li class="carta-item">
+              <div class="thumb" aria-hidden="true">foto<br>real</div>
+              <div>
+                <h4>Canelones de paté <em>Novedad</em></h4>
+                <p>Canelones rellenos de pollo, paté de oca y setas</p>
+                <p class="carta-alg"><strong>Contiene:</strong> Lácteos, Gluten, Sulfitos</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <p class="carta-call">No te quedes sin tu pedido: resérvalo llamando al <a href="tel:+34958781360">958 78 13 60</a></p>
+      </div>
+
+      <div class="comp-grid" style="margin-top:1.5rem">
+        <div class="stage">
+          <p class="label">Galería · progreso fijado y controles del visor</p>
+          <div class="gal-progress" aria-hidden="true"><span></span></div>
+          <div class="lb-nav" style="margin-top:1.25rem;justify-content:flex-end">
+            <p class="lb-count">5 / 12</p>
+            <button type="button" class="lb-btn" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="lb-btn" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <button type="button" class="lb-btn">Cerrar</button>
+          </div>
+        </div>
+        <div class="stage on-crema">
+          <p class="label">Churros · bloque de horario sin borde</p>
+          <div class="churros-when">
+            <span>Sábados, domingos y festivos</span>
+            <strong>8:00–12:00</strong>
+            <span>¿Dudas con un festivo? Llámanos al <a href="tel:+34958781360">958 78 13 60</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-grid" style="margin-top:1.5rem;align-items:start">
+        <div class="visita-card">
+          <h3>Ven a recogerlo</h3>
+          <dl>
+            <div><dt>Dirección</dt><dd>C/ San José, nº 21 · 18650 Dúrcal (Granada)</dd></div>
+            <div><dt>Horario</dt><dd>Viernes a domingo y festivos, de 8:00 a 16:00</dd></div>
+            <div><dt>Teléfonos</dt><dd><a href="tel:+34958781360">958 78 13 60</a><a href="tel:+34644473827">644 47 38 27</a></dd></div>
+          </dl>
+          <a class="btn btn-oro" href="#h-comp" style="width:fit-content">Cómo llegar</a>
+        </div>
+        <div>
+          <p class="label">Barra móvil (CallBar, ≤900px) y pie</p>
+          <div class="phone">
+            <div class="phone-body">Vista móvil · 390px</div>
+            <nav class="callbar" aria-label="Acciones rápidas (muestra)">
+              <a class="btn btn-oro" href="tel:+34958781360">Llamar</a>
+              <a class="btn btn-line" href="#h-comp">Cómo llegar</a>
+            </nav>
+          </div>
+          <footer class="site-footer" style="margin-top:1.5rem">
+            <p>Asadero Palacio · Dúrcal, Granada · desde 1995</p>
+            <p>Encargos solo por teléfono · <a href="#h-comp" lang="en">English</a></p>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  document.getElementById('replay').addEventListener('click', function () {
+    var row = document.getElementById('rv-demo');
+    row.classList.remove('play');
+    void row.offsetWidth;
+    row.classList.add('play');
+  });
+</script>
+</body>
+</html>
