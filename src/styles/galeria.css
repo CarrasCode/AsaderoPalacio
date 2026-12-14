@@ -6,7 +6,7 @@
 
 .gal {
   background: var(--tinta);
-  --gh: clamp(220px, 40vw, 400px);
+  --gh: clamp(180px, 40vw, 400px);
 }
 .gal-pin {
   display: flex;
@@ -27,8 +27,10 @@
 /* Swipe rail */
 .gal-viewport {
   overflow-x: auto;
+  /* Never a vertical scroller: otherwise it captures the page's vertical swipes. */
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scrollbar-color: var(--oro-viejo) transparent;
   scrollbar-width: thin;
 }

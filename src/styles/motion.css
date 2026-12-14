@@ -18,6 +18,10 @@
     opacity: 1;
     transform: none;
   }
+  /* Gallery photos only fade in: a vertical shift would overflow the swipe rail. */
+  .js .gal-track .rv {
+    transform: none;
+  }
 
   @supports (animation-timeline: view()) {
     /* Hero photo: slow drift + slight zoom while the hero scrolls away. */
