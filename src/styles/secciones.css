@@ -151,6 +151,56 @@
   text-decoration: underline;
 }
 
+/* ---------- Desktop scale (≥901px) ----------
+   Photos share --media-h (global.css) with the pinned gallery's cap, so after the gallery
+   Churros and Historia keep their weight: more air, photos as tall as --media-h and a larger
+   type scale. Churros leads (wider photo column). Visita photo matches the same height. */
+@media (min-width: 901px) {
+  .churros,
+  .historia {
+    padding-block: calc(var(--sec-y) * 1.25);
+  }
+  .churros .wrap {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .churros-pics {
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: var(--media-h);
+  }
+  .churros .eyebrow {
+    font-size: 0.95rem;
+  }
+  .churros h2 {
+    font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+  }
+  .churros-when {
+    margin-top: 2.25rem;
+    font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+  }
+  .churros-when strong {
+    font-size: clamp(2.4rem, 4.2vw, 3.8rem);
+  }
+  .historia .year {
+    font-size: clamp(5rem, 11vw, 10.5rem);
+  }
+  .historia h2 {
+    font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  }
+  .historia p.historia-text {
+    font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+  }
+  .historia-pics img {
+    aspect-ratio: auto;
+    height: calc(var(--media-h) - 3rem);
+  }
+  .visita .wrap {
+    min-height: var(--media-h);
+  }
+  .visita-card {
+    justify-content: center;
+  }
+}
+
 @media (max-width: 900px) {
   .churros .wrap,
   .historia .wrap,

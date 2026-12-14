@@ -85,6 +85,9 @@
   --pad: max(1.25rem, (100vw - 1280px) / 2);
   --top: 5.5rem; /* sticky header height: 148px logo (~68px) + 0.625rem above and below */
   --sec-y: clamp(3.5rem, 7vw, 6.5rem); /* vertical padding of every section */
+  /* Shared desktop (≥901px) photo height: Churros, Historia and Visita photos; the pinned
+     gallery caps its photos at 1.25 × this, so no section dwarfs the next one. */
+  --media-h: clamp(320px, min(40vw, 58vh), 600px);
 
   /* MOTION */
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);

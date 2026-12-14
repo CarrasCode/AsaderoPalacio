@@ -14,6 +14,7 @@
     --pad:max(1.25rem,(100vw - 1280px) / 2);
     --top:5.5rem; /* header height: logo 68px + 10px breathing room above and below */
     --sec-y:clamp(3.5rem,7vw,6.5rem); /* vertical padding of every section */
+    --media-h:clamp(320px,min(40vw,58vh),600px); /* shared desktop photo height: churros, historia, visita; pinned gallery caps at 1.25x */
     --ease-out:cubic-bezier(.22,.61,.36,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -157,12 +158,15 @@
 
   /* pinned, scroll-driven horizontal track (JS adds .is-pinned on wide screens without reduced motion) */
   /* photos take the height the pinned area has left: 100vh - header - 2 x --gal-y - --gal-chrome (eyebrow + h2 line,
-     2 flex gaps, figure gap + caption line, 3px progress), between 220px and min(70vh,720px); JS lowers it when a caption wraps */
+     2 flex gaps, figure gap + caption line, 3px progress), between 220px and min(1.25 x --media-h,720px); JS lowers it when a caption wraps;
+     spare height goes 3:2 above/below (::before/::after spacers; their negative margins cancel the flex gap) */
   .gal.is-pinned{--gal-y:clamp(1rem,4.5vh,3.5rem);--gal-chrome:calc(.8rem * 1.55 + clamp(2.2rem,4vw,3.4rem) * 1.08 + 2 * 1.75rem + .55rem + .9rem * 1.55 + 3px);padding:0;view-timeline-name:--gal;view-timeline-axis:block;view-timeline-inset:var(--top) 0}
-  .gal.is-pinned .gal-pin{position:sticky;top:var(--top);height:calc(100vh - var(--top));padding-block:var(--gal-y);justify-content:center;overflow:clip}
+  .gal.is-pinned .gal-pin{position:sticky;top:var(--top);height:calc(100vh - var(--top));padding-block:var(--gal-y);overflow:clip}
+  .gal.is-pinned .gal-pin::before,.gal.is-pinned .gal-pin::after{content:'';flex:3 1 0;margin-bottom:-1.75rem}
+  .gal.is-pinned .gal-pin::after{flex-grow:2;margin:-1.75rem 0 0}
   .gal.is-pinned .gal-pin>*{flex-shrink:0}
   .gal.is-pinned .gal-viewport{overflow:visible;scroll-snap-type:none}
-  .gal.is-pinned .gal-track{--gh:clamp(220px,100vh - var(--top) - 2 * var(--gal-y) - var(--gal-chrome),min(70vh,720px));padding-bottom:0;will-change:transform}
+  .gal.is-pinned .gal-track{--gh:clamp(220px,100vh - var(--top) - 2 * var(--gal-y) - var(--gal-chrome),min(var(--media-h) * 1.25,720px));padding-bottom:0;will-change:transform}
   .gal.is-pinned .gal-progress{display:block;width:var(--wrap);margin-inline:auto;height:3px;background:#ca9a4144;border-radius:3px;overflow:hidden}
   .gal-progress span{display:block;height:100%;background:var(--oro);transform-origin:0 50%;transform:scaleX(0)}
 
@@ -209,6 +213,24 @@
   .card dd{font-size:1.1rem}
   .card dd a{font-family:var(--serif);font-size:1.6rem;font-weight:700;text-decoration:none}
   .card dd a:hover{text-decoration:underline}
+
+  /* desktop scale: churros and historia keep their weight after the gallery (more air, --media-h photos, larger type) */
+  @media (min-width:901px){
+    .churros,.historia{padding-block:calc(var(--sec-y) * 1.25)}
+    .churros .wrap{grid-template-columns:1.25fr 1fr}
+    .churros .pics{grid-template-columns:3fr 2fr;grid-template-rows:var(--media-h)}
+    .churros .pics img{width:100%}
+    .churros .eyebrow{font-size:.95rem}
+    .churros h2{font-size:clamp(2.6rem,4.6vw,4.4rem)}
+    .when{margin-top:2.25rem;font-size:clamp(1.15rem,1.4vw,1.4rem)}
+    .when strong{font-size:clamp(2.4rem,4.2vw,3.8rem)}
+    .historia .year{font-size:clamp(5rem,11vw,10.5rem)}
+    .historia h2{font-size:clamp(2.2rem,3.6vw,3.4rem)}
+    .historia p{font-size:clamp(1.1rem,1.3vw,1.3rem)}
+    .historia .pics img{aspect-ratio:auto;height:calc(var(--media-h) - 3rem)}
+    .visita .wrap{min-height:var(--media-h)}
+    .card{justify-content:center}
+  }
 
   footer{border-top:1px solid #ca9a4144;padding:2rem 0;color:var(--arena);font-size:.9rem}
   footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem}

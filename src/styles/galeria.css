@@ -177,8 +177,11 @@
 
 /* Pinned, scroll-driven strip. The photos take the height the pinned area has left, so the
    heading + strip + progress block fills it with --gal-y above and below (no empty bands):
-   --gh = 100vh − header − 2 × --gal-y − --gal-chrome, between 220px and min(70vh, 720px)
-   (the source photos are ~574px tall; on taller screens the spare height is split evenly).
+   --gh = 100vh − header − 2 × --gal-y − --gal-chrome, between 220px and
+   min(1.25 × --media-h, 720px) (global.css: the shared desktop photo scale, so the gallery
+   stays the largest but never dwarfs Churros/Historia; the source photos are ~574px tall).
+   Spare height when the photos hit that cap goes 3 : 2 above / below the block (the
+   ::before / ::after spacers), so the band left after the pin releases stays short.
    --gal-chrome = eyebrow line + h2 line (keep in sync with .gal-head h2) + 2 flex gaps +
    figure gap + caption line + 3px progress bar. src/js/galeria.js lowers --gh when a caption
    wraps, then measures the track width (it follows --gh) for the pin length and travel. */
@@ -197,8 +200,19 @@
   top: var(--top);
   height: calc(100vh - var(--top));
   padding-block: var(--gal-y);
-  justify-content: center;
   overflow: clip;
+}
+/* Spacers for the spare height (3 : 2); their negative margins cancel the flex gap, so with
+   no spare height they take no room. */
+.gal.is-pinned .gal-pin::before,
+.gal.is-pinned .gal-pin::after {
+  content: '';
+  flex: 3 1 0;
+  margin-bottom: -1.75rem;
+}
+.gal.is-pinned .gal-pin::after {
+  flex-grow: 2;
+  margin: -1.75rem 0 0;
 }
 /* Never squeeze the heading, strip or progress bar (a 0px progress bar disappears). */
 .gal.is-pinned .gal-pin > * {
@@ -209,7 +223,11 @@
   scroll-snap-type: none;
 }
 .gal.is-pinned .gal-track {
-  --gh: clamp(220px, 100vh - var(--top) - 2 * var(--gal-y) - var(--gal-chrome), min(70vh, 720px));
+  --gh: clamp(
+    220px,
+    100vh - var(--top) - 2 * var(--gal-y) - var(--gal-chrome),
+    min(var(--media-h) * 1.25, 720px)
+  );
   padding-bottom: 0;
   will-change: transform;
 }
