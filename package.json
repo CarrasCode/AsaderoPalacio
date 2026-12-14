@@ -12,12 +12,9 @@
     "lint": "prettier --write  \"**/*.{js,jsx,ts,tsx,md,mdx,astro}\" && eslint --fix \"src/**/*.{js,ts,jsx,tsx,astro}\""
   },
   "dependencies": {
-    "@astrojs/preact": "^3.5.0",
     "@astrojs/sitemap": "^3.1.6",
     "astro": "^4.10.3",
-    "image-size": "^1.1.1",
-    "photoswipe": "^5.4.4",
-    "preact": "^10.22.0"
+    "image-size": "^1.1.1"
   },
   "devDependencies": {
     "@typescript-eslint/parser": "^7.13.1",

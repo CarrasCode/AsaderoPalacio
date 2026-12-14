@@ -1,6 +1,5 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import preact from "@astrojs/preact";
 
 // https://astro.build/config
 export default defineConfig({
@@ -11,7 +10,6 @@ export default defineConfig({
   },
   base: "/",
   integrations: [
-    preact(),
     // The old sub-pages are only redirects to sections of the home page: keep them out.
     sitemap({
       filter: (page) => !/^\/(en\/)?(about|gallery)\/?$/.test(new URL(page).pathname)
@@ -26,7 +24,6 @@ export default defineConfig({
       prefixDefaultLocale:false
     },
     fallback:{
-      en:'es',
       en:'es'
     }
   }
