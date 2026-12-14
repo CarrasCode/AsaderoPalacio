@@ -49,9 +49,9 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
 <style>
   .hero {
     display: grid;
-    /* Copy column = page gutter + 5/12 of the content width (5fr / 7fr up to 1320px), so on
-       wide screens the copy lines up with the header and the sections below. */
-    grid-template-columns: calc(var(--pad) + (100% - 2 * var(--pad)) * 5 / 12) 1fr;
+    /* Two equal halves split at the page centre: the centred copy sits in the middle of the
+       granate half and the info strip's middle cell lines up under the split. */
+    grid-template-columns: 1fr 1fr;
     /* Hero + info strip (~7rem) fill the first screen, capped on tall screens. The photo
        never sets the height (it is absolutely positioned). */
     min-height: min(calc(100vh - var(--top) - 7rem), 56rem);
@@ -61,7 +61,6 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
   .hero-copy {
     /* Height-aware padding and logo keep the CTAs above the fold on short laptops. */
     padding: clamp(2rem, min(5vw, 6vh), 5rem) clamp(1.25rem, 4vw, 4rem);
-    padding-left: max(clamp(1.25rem, 4vw, 4rem), var(--pad));
     display: flex;
     flex-direction: column;
     justify-content: center;
