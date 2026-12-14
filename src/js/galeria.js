@@ -14,6 +14,7 @@ function initPin(gal, carousel) {
   const pin = gal.querySelector('.gal-pin')
   const track = gal.querySelector('[data-gal-track]')
   const bar = gal.querySelector('.gal-progress span')
+  const head = gal.querySelector('.gal-head')
   const header = document.getElementById('top')
   const mqPin = matchMedia('(min-width: 901px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)')
   const topH = () => (header ? header.offsetHeight - 1 : 0)
@@ -28,11 +29,27 @@ function initPin(gal, carousel) {
     bar.style.transform = `scaleX(${p})`
   }
 
+  // The pinned photo height --gh (galeria.css) fills the pinned area with one caption line
+  // budgeted; when a caption wraps under a narrow portrait photo, the photos give that
+  // height back so heading + strip + progress still fit. Layout offsets, not rects: the
+  // heading's reveal transform must not count.
+  function fitHeight() {
+    track.style.removeProperty('--gh')
+    const cs = getComputedStyle(pin)
+    const avail = pin.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+    const progress = bar.parentElement
+    const over = progress.offsetTop + progress.offsetHeight - head.offsetTop - avail
+    const img = track.querySelector('img')
+    if (over > 0 && img) track.style.setProperty('--gh', `${Math.max(220, img.offsetHeight - over)}px`)
+  }
+
   function layout() {
     // Switch carousel mode first: its slide widths change what the strip measures.
     carousel.setMode(!mqPin.matches)
     if (mqPin.matches) {
       gal.classList.add('is-pinned')
+      fitHeight()
+      // The track width follows the photo height: measure it after fitting.
       dist = Math.max(0, track.offsetWidth - pin.clientWidth)
       track.style.setProperty('--dist', `${dist}px`)
       gal.style.height = `${pin.offsetHeight + dist * K}px`
@@ -42,6 +59,7 @@ function initPin(gal, carousel) {
       track.style.transform = ''
       bar.style.transform = ''
       track.style.removeProperty('--dist')
+      track.style.removeProperty('--gh')
       dist = 0
     }
     tick()
@@ -51,6 +69,8 @@ function initPin(gal, carousel) {
   addEventListener('resize', layout)
   mqPin.addEventListener('change', layout)
   layout()
+  // Web fonts change the heading and caption heights the pinned fit depends on.
+  document.fonts?.ready.then(() => mqPin.matches && layout())
 
   // Keyboard: focusing a photo in the pinned strip scrolls the page to where it is visible.
   track.addEventListener('focusin', (e) => {

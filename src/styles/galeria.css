@@ -175,8 +175,18 @@
   opacity: 1;
 }
 
-/* Pinned, scroll-driven strip */
+/* Pinned, scroll-driven strip. The photos take the height the pinned area has left, so the
+   heading + strip + progress block fills it with --gal-y above and below (no empty bands):
+   --gh = 100vh − header − 2 × --gal-y − --gal-chrome, between 220px and min(70vh, 720px)
+   (the source photos are ~574px tall; on taller screens the spare height is split evenly).
+   --gal-chrome = eyebrow line + h2 line (keep in sync with .gal-head h2) + 2 flex gaps +
+   figure gap + caption line + 3px progress bar. src/js/galeria.js lowers --gh when a caption
+   wraps, then measures the track width (it follows --gh) for the pin length and travel. */
 .gal.is-pinned {
+  --gal-y: clamp(1rem, 4.5vh, 3.5rem);
+  --gal-chrome: calc(
+    0.8rem * 1.55 + clamp(2.2rem, 4vw, 3.4rem) * 1.08 + 2 * 1.75rem + 0.55rem + 0.9rem * 1.55 + 3px
+  );
   padding: 0;
   view-timeline-name: --gal;
   view-timeline-axis: block;
@@ -186,15 +196,21 @@
   position: sticky;
   top: var(--top);
   height: calc(100vh - var(--top));
+  padding-block: var(--gal-y);
   justify-content: center;
   overflow: clip;
+}
+/* Never squeeze the heading, strip or progress bar (a 0px progress bar disappears). */
+.gal.is-pinned .gal-pin > * {
+  flex-shrink: 0;
 }
 .gal.is-pinned .gal-viewport {
   overflow: visible;
   scroll-snap-type: none;
 }
 .gal.is-pinned .gal-track {
-  --gh: min(50vh, 420px);
+  --gh: clamp(220px, 100vh - var(--top) - 2 * var(--gal-y) - var(--gal-chrome), min(70vh, 720px));
+  padding-bottom: 0;
   will-change: transform;
 }
 .gal.is-pinned .gal-progress {

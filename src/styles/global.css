@@ -84,6 +84,7 @@
   --wrap: min(1280px, 100% - 2.5rem);
   --pad: max(1.25rem, (100vw - 1280px) / 2);
   --top: 5.5rem; /* sticky header height: 148px logo (~68px) + 0.625rem above and below */
+  --sec-y: clamp(3.5rem, 7vw, 6.5rem); /* vertical padding of every section */
 
   /* MOTION */
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -141,9 +142,11 @@ h3 {
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.01em;
+  /* no orphan word on the last line ("…con hierbas / naturales") */
+  text-wrap: balance;
 }
 section {
-  padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+  padding: var(--sec-y) 0;
 }
 
 /* FOCUS: visible on every interactive element */
