@@ -29,10 +29,10 @@ Design tokens and business facts: `design/system.md`. Branch: `feat/redesign-com
 - T5 — S11, S12 — worker — single-page assembly, redirects, remove obsolete components/pages and unused deps, build — commit: 75225ef
 - T7 — S7 — worker — automatic gallery carousel on mobile/tablet (site + artboard 04) — commit: 1d98738
 - T8 — S7 — worker — carousel without buttons, integrated dots (site + artboard 04) — commit: dd8fa03
-- T10 — S10 — explore + parent — holidays 2025–2027 incl. Monday moves and Dúrcal local ones, with sources — commit: pending
-- T11 — S10, S14 — worker — closed days 24/25/31 Dec and 1 Jan in status logic + tests — commit: pending
-- T12 — — worker — remove unused deps (photoswipe, preact, @astrojs/preact) with CI-compatible lockfiles; fix duplicate i18n fallback — commit: pending
-- T13 — — parent — commit design/ (artboard 04 + design system) — commit: pending
+- T10 — S10 — explore + parent — holidays 2025–2027 incl. Monday moves and Dúrcal local ones, with sources — commit: 5b19351
+- T11 — S10, S14 — worker — closed days 24/25/31 Dec and 1 Jan in status logic + tests — commit: 3f5f723
+- T12 — — worker — remove unused deps (photoswipe, preact, @astrojs/preact) with CI-compatible lockfiles; fix duplicate i18n fallback — commit: 5f834cf (+ tests/README in HEAD)
+- T13 — — parent — commit design/ (artboard 04 + design system) — commit: 4ecfff8
 - T6 — S1–S12 — gentle-ai-verify — independent verification (Risk: item 6, no automated tests cover the site) — PASS S1–S12; tests in 3a2e3e7
 
 ## Log
@@ -64,3 +64,4 @@ Design tokens and business facts: `design/system.md`. Branch: `feat/redesign-com
 - L25 — User: "Y esta bien asi la pagina, podemos desplegar a al servidor de contabo, que es donde la tenemso alojada"; choice "Fusionar en main y subir ahora". RDD assess 928c505..f8cad95: medium, reviewDue false. main fast-forwarded to f8cad95 and pushed; GitHub Actions run 49322358955 success (install, build, scp). Production check https://asaderopalacio.es: /, /en/ 200 with new title and sections; /about/, /gallery/, /en/about/ redirect pages (noindex, url=/#historia); new fonts and carta thumbnails 200; mobile gallery swipe not trapped; hero split at 1914 as local. Pending: Dúrcal local holidays in src/data/festivos.ts; unused deps cleanup.
 
 - L26 — User: "haz lo pendieten busca tu festivos incluidos los que se pasan a lunes, unico que no abrimos es el 24,25,31 de diciembre ni el 1 de enero". New S14; tasks T10–T13 on branch feat/pendientes-festivos (from main 39c22e7). Real-device test stays with the owner.
+- L27 — T10: holidays from BOJA (decrees 99/2024, 101/2025, 84/2026; Dúrcal local 3 Feb + late Aug each year; Monday moves 2025-10-13, 2026-11-02, 2026-12-07, 2027-03-01, 2027-08-16); parent re-read the 2027 decree and Dúrcal 2027 locals in the BOJA. T11: closed days 24/25/31 Dec and 1 Jan override (RED→GREEN, 18 tests); checked Christmas 2026 by hand. T12: deps removed; RDD assess escalated item 5 → native review (risk, resilience; 2 model runs via pi_host_relay) approved and acknowledged (lineage review-3eee57ccfaf36284); independent verify PASS offline (identical HTML, lockfile parity) but could not reach the network; parent ran the network steps: clean `git archive 5f834cf` → pnpm@9.15.9 install --frozen-lockfile OK, lockfile unchanged, astro build 6 pages; npm ci + build + 18 tests OK. Added tests/deps.test.mjs (21 tests pass). T13: design/ tracked.
