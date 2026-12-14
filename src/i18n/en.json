@@ -100,6 +100,14 @@
     "PREV": "Previous photo",
     "NEXT": "Next photo",
     "CLOSE": "Close",
+    "CAROUSEL": "carousel",
+    "SLIDE": "photo",
+    "SLIDE_LABEL": "{n} of {total}",
+    "PAUSE": "Pause gallery",
+    "PLAY": "Play gallery",
+    "DOTS": "Choose photo",
+    "GOTO": "Go to photo {n} of {total}",
+    "LIVE": "Photo {n} of {total}: {title}",
     "PHOTOS": {
       "asador": {
         "ALT": "Rotisserie with several rows of chickens browning",

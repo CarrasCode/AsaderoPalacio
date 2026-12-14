@@ -2,8 +2,9 @@
 // Galería (S7, S12): real photos from public/images/galeria/ (webp, ~1020px, lazy).
 // Desktop (≥901px wide, ≥560px tall, no reduced motion): the section pins and vertical
 // scroll drives the strip sideways, with a progress bar (src/js/galeria.js adds
-// .is-pinned). Mobile and reduced motion: a swipe rail with scroll-snap, no pinning.
-// Each thumbnail is a button that opens the <dialog> lightbox.
+// .is-pinned). Everywhere else: an automatic carousel (src/js/carrusel.js adds
+// .is-carousel and shows the [hidden] controls: dots, prev, pause/play, next). Without JS:
+// a plain swipe rail with scroll-snap. Each thumbnail is a button that opens the lightbox.
 import '@/styles/galeria.css'
 import '@/styles/motion.css'
 import { getI18n } from '@/i18n/app'
@@ -31,6 +32,14 @@ const photos: { key: PhotoKey; file: string; width: number; height: number }[] =
 ]
 const total = photos.length
 const clientI18n = { COUNT: t.COUNT }
+const carouselI18n = {
+  CAROUSEL: t.CAROUSEL,
+  SLIDE: t.SLIDE,
+  SLIDE_LABEL: t.SLIDE_LABEL,
+  PAUSE: t.PAUSE,
+  PLAY: t.PLAY,
+  LIVE: t.LIVE
+}
 ---
 
 <section class='gal' id='galeria' aria-labelledby='gal-title' data-gal>
@@ -48,7 +57,7 @@ const clientI18n = { COUNT: t.COUNT }
           photos.map((p, i) => {
             const text = t.PHOTOS[p.key]
             return (
-              <li class='rv' style={`--d:${(i % 4) * 80}ms`}>
+              <li class='rv' style={`--d:${(i % 4) * 80}ms;--ar:${(p.width / p.height).toFixed(4)}`}>
                 <figure>
                   <button
                     type='button'
@@ -76,6 +85,44 @@ const clientI18n = { COUNT: t.COUNT }
         }
       </ul>
     </div>
+    <div class='gal-ctrl' data-car-ctrl data-i18n={JSON.stringify(carouselI18n)} hidden>
+      <div class='gal-dots' role='group' aria-label={t.DOTS} data-car-dots>
+        {
+          photos.map((_, i) => (
+            <button
+              type='button'
+              class='gal-dot'
+              aria-label={fill(t.GOTO, { n: i + 1, total })}
+              aria-current={i === 0 ? 'true' : undefined}
+            >
+              <span></span>
+            </button>
+          ))
+        }
+      </div>
+      <div class='gal-btns'>
+        <button type='button' class='gal-btn' aria-label={t.PREV} data-car-prev>
+          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' aria-hidden='true'
+            ><path d='M15 5l-7 7 7 7'></path></svg
+          >
+        </button>
+        <button type='button' class='gal-btn gal-toggle' aria-label={t.PAUSE} data-car-toggle>
+          <svg class='i-pause' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'
+            ><rect x='6' y='5' width='4' height='14' rx='1'></rect><rect x='14' y='5' width='4' height='14' rx='1'
+            ></rect></svg
+          >
+          <svg class='i-play' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'
+            ><path d='M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z'></path></svg
+          >
+        </button>
+        <button type='button' class='gal-btn' aria-label={t.NEXT} data-car-next>
+          <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' aria-hidden='true'
+            ><path d='M9 5l7 7-7 7'></path></svg
+          >
+        </button>
+      </div>
+    </div>
+    <p class='sr-only' aria-live='polite' data-car-live></p>
     <div class='gal-progress' aria-hidden='true'><span></span></div>
   </div>
 

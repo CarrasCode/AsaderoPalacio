@@ -1,14 +1,16 @@
 // Galería (S7): pinned horizontal strip on wide screens and the <dialog> lightbox.
 // - Pinned (≥901px wide, ≥560px tall, no reduced motion): the section gets the height
 //   the strip needs; CSS scroll-driven animations move it (rAF fallback otherwise).
-// - Otherwise the strip is a native swipe rail with scroll-snap (no JS needed).
+// - Otherwise the strip is an automatic carousel (src/js/carrusel.js); without JS it is
+//   a plain swipe rail with scroll-snap.
+import { initCarousel } from './carrusel.js'
 
 const SDA = Boolean(window.CSS?.supports?.('animation-timeline: view()'))
 const K = 0.5 // px of vertical scroll per px of horizontal travel: keeps the pinned stretch short
 
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m))
 
-function initPin(gal) {
+function initPin(gal, carousel) {
   const pin = gal.querySelector('.gal-pin')
   const track = gal.querySelector('[data-gal-track]')
   const bar = gal.querySelector('.gal-progress span')
@@ -27,6 +29,8 @@ function initPin(gal) {
   }
 
   function layout() {
+    // Switch carousel mode first: its slide widths change what the strip measures.
+    carousel.setMode(!mqPin.matches)
     if (mqPin.matches) {
       gal.classList.add('is-pinned')
       dist = Math.max(0, track.offsetWidth - pin.clientWidth)
@@ -104,6 +108,6 @@ function initLightbox(gal) {
 }
 
 document.querySelectorAll('[data-gal]').forEach((gal) => {
-  initPin(gal)
+  initPin(gal, initCarousel(gal))
   initLightbox(gal)
 })

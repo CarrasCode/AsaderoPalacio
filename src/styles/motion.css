@@ -22,6 +22,10 @@
   .js .gal-track .rv {
     transform: none;
   }
+  /* Carousel slides fade in as soon as they slide into view, without the stagger. */
+  .js .gal.is-carousel .gal-track .rv {
+    transition-delay: 0ms;
+  }
 
   @supports (animation-timeline: view()) {
     /* Hero photo: slow drift + slight zoom while the hero scrolls away. */

@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Galería (artboard 04): swipe rail by default; pinned, scroll-driven horizontal
+   Galería (artboard 04): swipe rail without JS; pinned, scroll-driven horizontal
    strip when src/js/galeria.js adds .is-pinned (≥901px wide, ≥560px tall, no reduced
-   motion). Lightbox is a <dialog>.
+   motion); automatic carousel everywhere else (.is-carousel, src/js/carrusel.js).
+   Lightbox is a <dialog>.
    ========================================================================== */
 
 .gal {
@@ -78,6 +79,136 @@
 }
 .gal-progress {
   display: none;
+}
+
+/* Carousel: one photo per view, never cropped (portrait photos stand centred on the
+   tinta ground) and capped at --ch tall. Slides stretch to the tallest one, so the
+   controls never jump; the caption sits right under each photo. */
+.gal.is-carousel {
+  --ch: max(200px, min(58vw, 60vh, 520px));
+}
+.gal.is-carousel .gal-viewport {
+  overflow-x: auto;
+  /* L16: never a vertical scroller. */
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.gal.is-carousel .gal-viewport::-webkit-scrollbar {
+  display: none;
+}
+.gal.is-carousel .gal-track {
+  width: auto;
+  gap: 0;
+  padding: 0;
+}
+.gal.is-carousel .gal-track li {
+  flex: 0 0 100%;
+  padding-inline: var(--pad);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  scroll-margin-inline: 0;
+}
+.gal.is-carousel .gal-track figure {
+  align-content: start;
+  justify-items: center;
+}
+/* Contain-fit from the photo's ratio (--ar, set per slide) so slides have their size
+   before the lazy image loads. */
+.gal.is-carousel .gal-open {
+  width: min(100%, var(--ch) * var(--ar, 1.7778));
+}
+.gal.is-carousel .gal-open img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.gal.is-carousel .gal-track figcaption {
+  width: auto;
+  min-width: 0;
+  text-align: center;
+}
+.gal-ctrl {
+  width: var(--wrap);
+  margin: -0.75rem auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+}
+.gal-ctrl[hidden],
+.gal-btn[hidden] {
+  display: none;
+}
+/* 12 dots: 44px targets where they fit; on phones they share the row (≥24px wide, 44px tall). */
+.gal-dots {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+}
+.gal-dot {
+  flex: 0 1 44px;
+  min-width: 24px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.gal-dot span {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  border: 2px solid var(--arena);
+}
+.gal-dot:hover span {
+  background: var(--arena);
+}
+.gal-dot[aria-current='true'] span {
+  background: var(--oro);
+  border-color: var(--oro);
+  transform: scale(1.3);
+}
+.gal-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+.gal-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--crema);
+  border-radius: var(--r);
+  background: none;
+  color: var(--crema);
+  cursor: pointer;
+}
+.gal-btn:hover {
+  background: var(--crema);
+  color: var(--granate);
+}
+.gal-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.gal-toggle .i-play,
+.gal-toggle.is-paused .i-pause {
+  display: none;
+}
+.gal-toggle.is-paused .i-play {
+  display: block;
+}
+/* Dots and buttons share one row once 12 × 44px dots fit beside the buttons. */
+@media (min-width: 740px) {
+  .gal-dots {
+    justify-content: flex-start;
+  }
 }
 
 /* Pinned, scroll-driven strip */
@@ -203,6 +334,9 @@
   .gal-open:hover img,
   .gal-open:focus-visible img {
     transform: scale(1.03);
+  }
+  .gal-dot span {
+    transition: transform 0.2s var(--ease-out);
   }
   @supports (animation-timeline: view()) {
     /* Vertical scroll drives the strip while the section is pinned. */

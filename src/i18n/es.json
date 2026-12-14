@@ -100,6 +100,14 @@
     "PREV": "Foto anterior",
     "NEXT": "Foto siguiente",
     "CLOSE": "Cerrar",
+    "CAROUSEL": "carrusel",
+    "SLIDE": "foto",
+    "SLIDE_LABEL": "{n} de {total}",
+    "PAUSE": "Pausar galería",
+    "PLAY": "Reproducir galería",
+    "DOTS": "Elegir foto",
+    "GOTO": "Ir a la foto {n} de {total}",
+    "LIVE": "Foto {n} de {total}: {title}",
     "PHOTOS": {
       "asador": {
         "ALT": "Asador con varias filas de pollos dorándose",
