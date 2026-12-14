@@ -65,7 +65,9 @@ La salida es estática, por lo que puedes desplegar en cualquier hosting de siti
 
 ## Notas del desarrollador
 
-- Integraciones incluidas: `@astrojs/preact`, `@astrojs/sitemap`.
+- Integraciones incluidas: `@astrojs/sitemap`.
+- Pruebas: `npm test` (aviso de horario y festivos, galería, carrusel y dependencias).
+- Festivos y días cerrados: `src/data/festivos.ts` y `src/data/cerrados.ts` (instrucciones dentro de cada archivo).
 - Linting y formateo con Prettier y ESLint están configurados en `package.json`.
 
 
