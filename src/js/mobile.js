@@ -1,43 +1,31 @@
-function openMobile(menu, overlay) {
-  menu.classList.add('show')
-  if (overlay) overlay.classList.add('show')
-  document.body.style.overflow = 'hidden'
+// Header behaviour: small logo appears once the big hero logo scrolls away,
+// and the mobile "Menú" toggle (aria-expanded, Escape closes and returns focus).
+const top = document.getElementById('top')
+
+if (top) {
+  // Small header logo: hidden while the hero logo is visible.
+  const big = document.querySelector('[data-hero-logo]')
+  if (big && 'IntersectionObserver' in window) {
+    new IntersectionObserver(
+      ([entry]) => top.classList.toggle('show-logo', !entry.isIntersecting),
+      { rootMargin: `-${top.offsetHeight}px 0px 0px 0px` }
+    ).observe(big)
+  } else {
+    top.classList.add('show-logo')
+  }
+
+  // Mobile menu.
+  const button = top.querySelector('.menu-btn')
+  const setOpen = (open) => {
+    top.classList.toggle('open', open)
+    button?.setAttribute('aria-expanded', String(open))
+  }
+  button?.addEventListener('click', () => setOpen(!top.classList.contains('open')))
+  top.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)))
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && top.classList.contains('open')) {
+      setOpen(false)
+      button?.focus()
+    }
+  })
 }
-
-function closeMobile(menu, overlay) {
-  menu.classList.remove('show')
-  if (overlay) overlay.classList.remove('show')
-  document.body.style.overflow = ''
-}
-
-document.addEventListener('astro:page-load', () => {
-  const menu = document.getElementById('mobile__navbar')
-  const openButton = document.getElementById('openMobile')
-  const closeButton = document.getElementById('closeMobile')
-  const overlay = document.getElementById('mobile__overlay')
-
-  if (menu && openButton) {
-    openButton.addEventListener('click', () => {
-      if (menu.classList.contains('show')) {
-        closeMobile(menu, overlay)
-      } else {
-        openMobile(menu, overlay)
-      }
-    })
-  }
-
-  if (closeButton) {
-    closeButton.addEventListener('click', () => {
-      closeMobile(menu, overlay)
-    })
-  }
-
-  if (overlay) {
-    overlay.addEventListener('click', () => {
-      closeMobile(menu, overlay)
-    })
-  }
-
-  const mobileLinks = document.querySelectorAll('.mobile__btn')
-  mobileLinks.forEach(link => link.addEventListener('click', () => closeMobile(menu, overlay)))
-})

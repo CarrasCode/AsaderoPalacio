@@ -1,0 +1,57 @@
+---
+// Live opening status (S10). Server-rendered fallback is the plain schedule;
+// the client script swaps in the live state computed in Europe/Madrid time.
+import { getI18n } from '@/i18n/app'
+
+const i18 = getI18n(Astro.currentLocale ?? 'es')
+const t = i18.STATUS
+---
+
+<p class='status' data-status data-i18n={JSON.stringify(t)}>
+  <b data-status-label>{t.FALLBACK_LABEL}</b>
+  <span data-status-text>{t.FALLBACK_TEXT}</span>
+</p>
+
+<script>
+  import { shopStatus } from '../js/status.js'
+
+  document.querySelectorAll<HTMLElement>('[data-status]').forEach((box) => {
+    const t = JSON.parse(box.dataset.i18n ?? '{}')
+    const label = box.querySelector('[data-status-label]')
+    const text = box.querySelector('[data-status-text]')
+    const render = () => {
+      const s = shopStatus(new Date(), t)
+      box.classList.toggle('is-open', s.state === 'open')
+      box.classList.toggle('is-closed', s.state !== 'open')
+      if (label) label.textContent = s.label
+      if (text) text.textContent = s.text
+    }
+    render()
+    setInterval(render, 60_000)
+  })
+</script>
+
+<style>
+  .status {
+    display: grid;
+    gap: 0.15rem;
+    width: fit-content;
+  }
+  .status b {
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+  .status span {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--crema);
+    line-height: 1.2;
+  }
+  .status.is-closed b {
+    color: var(--arena);
+  }
+</style>

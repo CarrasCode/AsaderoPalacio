@@ -1,0 +1,75 @@
+---
+import { getI18n } from '@/i18n/app'
+
+const i18 = getI18n(Astro.currentLocale ?? 'es')
+---
+
+<div class='strip'>
+  <dl class='wrap'>
+    <div>
+      <dt>{i18.STRIP__HOURS}</dt>
+      <dd>{i18.STRIP__HOURS_TIME}<small>{i18.STRIP__HOURS_DAYS}</small></dd>
+    </div>
+    <div>
+      <dt>{i18.STRIP__CHURROS}</dt>
+      <dd>{i18.STRIP__CHURROS_TIME}<small>{i18.STRIP__CHURROS_DAYS}</small></dd>
+    </div>
+    <div>
+      <dt>{i18.STRIP__WHERE}</dt>
+      <dd>{i18.STRIP__ADDRESS}<small>{i18.STRIP__TOWN}</small></dd>
+    </div>
+  </dl>
+</div>
+
+<style>
+  .strip {
+    background: var(--oro);
+    color: var(--tinta);
+    position: relative;
+    z-index: 1;
+  }
+  .strip .wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .strip div {
+    padding: 1.4rem 1.5rem;
+    border-left: 2px solid #2c1a0722;
+  }
+  .strip div:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+  dt {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+  dd {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  dd small {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .strip .wrap {
+      grid-template-columns: 1fr;
+    }
+    .strip div {
+      border-left: 0;
+      border-top: 2px solid #2c1a0722;
+      padding: 1rem 0;
+    }
+    .strip div:first-child {
+      border-top: 0;
+    }
+  }
+</style>

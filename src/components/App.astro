@@ -1,83 +1,40 @@
 ---
+// Single page shared by / (ES) and /en/ (EN). Header, footer and the mobile call bar
+// come from the Layout.
 import Layout from '@/layouts/Layout.astro'
-import Novedades from '@/components/Novedades.astro'
+import Hero from '@/components/Hero.astro'
+import InfoStrip from '@/components/InfoStrip.astro'
 import Productos from '@/components/Productos.astro'
-import Desayunos from '@/components/Desayunos.astro'
-import Horario from '@components/Horario.astro'
 ---
 
-<Layout
-  title='Asadero Palacio -Dúrcal'
-  description='Los mejores pollos asados desde hace mas de 30 años, en Dúrcal-Granada'
->
-  <main class='container main'>
-    <section class='main__element novedades'>
-      <Novedades />
-    </section>
-    <section id='productos' class='main__element productos'>
+<Layout>
+  <Hero />
+  <InfoStrip />
+
+  {/* ===== T3 · La carta (#carta) goes here and replaces the legacy products block below ===== */}
+  <div class='legacy wrap' id='carta'>
+    <div class='legacy__box'>
       <Productos />
-    </section>
-    <section class='main__element desayunos'>
-      <Desayunos />
-    </section>
-    <section class='main__element extra'>
-      <Horario />
-    </section>
-  </main>
+    </div>
+  </div>
+
+  {/* ===== T4 · Galería (#galeria) goes here ===== */}
+  {/* ===== T4 · Churros (#churros) goes here ===== */}
+  {/* ===== T4 · Historia / Desde 1995 (#historia) goes here ===== */}
+  {/* ===== T4 · Visita / Cómo llegar (#visita) goes here ===== */}
 </Layout>
+
 <style>
-  .main {
-    font-family: var(--font-secundary);
-    margin-top: 2rem;
-    display: grid;
-    grid-template-columns: minmax(300px, 1fr);
-    gap: 1rem;
+  /* Temporary frame for the legacy product card until T3 replaces it (not restyled). */
+  .legacy {
+    padding-block: 2rem;
   }
-  .main__element {
+  .legacy__box {
     padding: 1rem;
     border: 1px solid #0f0e0e;
     border-radius: 6px;
     color: var(--clr-primary);
     background-color: var(--clr-terciary);
+    font-family: var(--font-secondary);
   }
-
-  /* MOBILE FIRST  */
-
-  /* xs */
-  /* @media (min-width: 475px){} */
-
-  /* sm */
-  /* @media (min-width: 640px){} */
-
-  /* md */
-  /* @media (min-width: 768px){} */
-
-  /* lg */
-  @media (min-width: 1024px) {
-    .main {
-      grid-template-areas:
-        'productos productos productos novedades'
-        'desayunos desayunos extra      extra';
-      grid-template-columns: 1fr 1fr 1fr 1fr;
-    }
-
-    .novedades {
-      grid-area: novedades;
-    }
-    .productos {
-      grid-area: productos;
-    }
-    .desayunos {
-      grid-area: desayunos;
-    }
-    .extra {
-      grid-area: extra;
-    }
-  }
-
-  /* xl */
-  /* @media (min-width: 1280px){} */
-
-  /* 2xl */
-  /* @media (min-width: 1536px){} */
 </style>

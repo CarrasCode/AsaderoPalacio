@@ -1,40 +1,60 @@
 ---
-import ViewTransitions from 'astro/components/ViewTransitions.astro'
-
 import '../styles/normalizer.css'
 import '../styles/global.css'
 import '../styles/utility.css'
 
-interface Props {
-  title: string
-  description: string
-}
-import Header from '../components/Header.astro'
+import Header from '@/components/Header.astro'
 import Footer from '@/components/Footer.astro'
-const { title, description } = Astro.props
+import CallBar from '@/components/CallBar.astro'
+import { getI18n } from '@/i18n/app'
+import { getLocaleLinks } from '@/i18n/links'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const links = getLocaleLinks(Astro.currentLocale, Astro.url.pathname)
+const i18 = getI18n(links.current)
+const { title = i18.PAGE__TITLE, description = i18.PAGE__DESC } = Astro.props
+const site = Astro.site ?? new URL('https://asaderopalacio.es')
 ---
 
 <!doctype html>
-<html lang='es'>
+<html lang={links.current}>
   <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <meta
       name='google-site-verification'
       content='4oaMcTGTwK7aCWO50KAmOHMu7SEZkvM2vpaR13Qiipc'
     />
-    <meta charset='UTF-8' />
-    <meta name='description' content={description} />
-    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
-    <link rel='icon' type='image/x-icon' href='/images/favicon.ico' />
-    <meta name='generator' content={Astro.generator} />
-
-    <link rel='sitemap' href='/sitemap-index.xml' />
-
     <title>{title}</title>
-    <ViewTransitions />
+    <meta name='description' content={description} />
+    <meta name='theme-color' content='#681515' />
+    <link rel='icon' type='image/x-icon' href='/images/favicon.ico' />
+    <link rel='canonical' href={new URL(Astro.url.pathname, site)} />
+    <link rel='alternate' hreflang='es' href={new URL(links.alternates.es, site)} />
+    <link rel='alternate' hreflang='en' href={new URL(links.alternates.en, site)} />
+    <link rel='alternate' hreflang='x-default' href={new URL(links.alternates.es, site)} />
+    <link
+      rel='preload'
+      href='/fonts/lora-latin-700-normal.woff2'
+      as='font'
+      type='font/woff2'
+      crossorigin
+    />
+    <link rel='sitemap' href='/sitemap-index.xml' />
+    <meta name='generator' content={Astro.generator} />
   </head>
   <body>
+    <a class='skip' href='#inicio'>{i18.SKIP}</a>
     <Header />
-    <slot />
+    <main id='inicio'>
+      <slot />
+    </main>
     <Footer />
+    <CallBar />
   </body>
 </html>

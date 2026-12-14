@@ -23,7 +23,8 @@
   margin-inline: auto;
   padding-inline: 0.5rem;
 }
-.btn {
+/* Legacy product list buttons (old ProductoCard); the site-wide .btn lives in global.css */
+.producto.btn {
   cursor: pointer;
   display: inline-block;
   background-color: var(--clr-terciary);
@@ -37,12 +38,9 @@
     color 0.3s,
     background-color 0.3s;
 }
-.btn:hover {
+.producto.btn:hover {
   background-color: var(--clr-secundary);
   color: var(--clr-text);
-}
-.btn:focus-visible {
-  outline: solid var(--clr-light);
 }
 .section {
   margin-top: 5rem;

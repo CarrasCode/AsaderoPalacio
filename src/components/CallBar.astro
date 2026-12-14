@@ -1,0 +1,34 @@
+---
+import { getI18n } from '@/i18n/app'
+
+const i18 = getI18n(Astro.currentLocale ?? 'es')
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Asadero+Palacio+Calle+San+Jos%C3%A9+21+D%C3%BArcal'
+---
+
+<nav class='callbar' aria-label={i18.CALLBAR__LABEL}>
+  <a class='btn btn-oro' href='tel:+34958781360'>{i18.CALLBAR__CALL}</a>
+  <a class='btn btn-line' href={MAPS_URL}>{i18.CALLBAR__MAP}</a>
+</nav>
+
+<style>
+  .callbar {
+    display: none;
+  }
+  @media (max-width: 900px) {
+    .callbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      position: fixed;
+      inset: auto 0 0;
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: var(--tinta);
+      border-top: 1px solid var(--oro-viejo);
+      z-index: 20;
+    }
+    .btn {
+      justify-content: center;
+    }
+  }
+</style>

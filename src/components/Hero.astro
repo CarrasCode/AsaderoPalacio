@@ -1,0 +1,128 @@
+---
+import Status from '@/components/Status.astro'
+import { getI18n } from '@/i18n/app'
+
+const i18 = getI18n(Astro.currentLocale ?? 'es')
+---
+
+<section class='hero' aria-labelledby='hero-title'>
+  <div class='hero-copy'>
+    <img
+      class='hero-logo'
+      data-hero-logo
+      src='/images/logo-900.webp'
+      srcset='/images/logo-900.webp 900w, /images/logo.webp 1739w'
+      sizes='(max-width: 560px) min(78vw, 320px), clamp(260px, 30vw, 460px)'
+      alt={i18.LOGO__ALT}
+      width='900'
+      height='411'
+      loading='eager'
+    />
+    <p class='eyebrow'>{i18.HERO__EYEBROW}</p>
+    <h1 id='hero-title'>{i18.HERO__TITLE} <em>{i18.HERO__TITLE_EM}</em></h1>
+    <p class='lede'>{i18.HERO__LEDE}</p>
+    <Status />
+    <div class='ctas'>
+      <a class='btn btn-oro' href='tel:+34958781360'>
+        <svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'
+          ><path
+            d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z'
+          ></path></svg
+        >{i18.HERO__CTA_MAIN}
+      </a>
+      <a class='btn btn-line' href='tel:+34644473827'>{i18.HERO__CTA_ALT}</a>
+    </div>
+  </div>
+  <figure class='hero-photo'>
+    <img
+      src='/images/galeria/Pollo%20Asado.webp'
+      alt={i18.HERO__PHOTO_ALT}
+      width='1046'
+      height='765'
+      loading='eager'
+      fetchpriority='high'
+    />
+    <figcaption>{i18.HERO__PHOTO_CAPTION}</figcaption>
+  </figure>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    min-height: min(calc(100vh - var(--top)), 760px);
+    background: var(--granate);
+    padding: 0;
+  }
+  .hero-copy {
+    padding: clamp(2rem, 5vw, 5rem) clamp(1.25rem, 4vw, 4rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.4rem;
+  }
+  .hero-logo {
+    width: clamp(260px, 30vw, 460px);
+    height: auto;
+    margin-bottom: 0.4rem;
+    filter: drop-shadow(0 6px 18px #2c1a0766);
+  }
+  h1 {
+    /* Lora is wider than the artboard's fallback serif: slightly smaller so the title keeps two lines */
+    font-size: clamp(2.4rem, 3.7vw, 3.5rem);
+    color: var(--crema);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--oro);
+  }
+  .lede {
+    font-size: 1.2rem;
+    max-width: 34ch;
+    color: var(--arena);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero-photo {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: 50% 50%;
+  }
+  .hero-photo figcaption {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    background: var(--tinta);
+    color: var(--crema);
+    font-size: 0.85rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .hero-photo {
+      order: -1;
+      aspect-ratio: 4/3;
+    }
+  }
+  @media (max-width: 560px) {
+    .hero-logo {
+      width: min(78vw, 320px);
+    }
+    h1 {
+      font-size: 2.4rem;
+    }
+  }
+</style>
