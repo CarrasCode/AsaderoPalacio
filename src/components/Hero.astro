@@ -59,6 +59,9 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
     display: flex;
     flex-direction: column;
     justify-content: center;
+    /* Centred at every width: the big logo sits on the column axis and the text follows it. */
+    align-items: center;
+    text-align: center;
     gap: 1.4rem;
   }
   .hero-logo {
@@ -79,11 +82,13 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
   .lede {
     font-size: 1.2rem;
     max-width: 34ch;
+    margin-inline: auto;
     color: var(--arena);
   }
   .ctas {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.75rem;
   }
   .hero-photo {
@@ -112,9 +117,20 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
       grid-template-columns: 1fr;
       min-height: 0;
     }
+    /* Name first, then a smaller photo inside the page gutters. */
+    .hero-copy {
+      padding-bottom: 2rem;
+    }
     .hero-photo {
-      order: -1;
-      aspect-ratio: 4/3;
+      width: var(--wrap);
+      margin: 0 auto 2rem;
+      aspect-ratio: 16/9;
+      max-height: 320px;
+      border-radius: var(--r);
+    }
+    .hero-photo figcaption {
+      left: 0.75rem;
+      bottom: 0.75rem;
     }
   }
   @media (max-width: 560px) {

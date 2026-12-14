@@ -20,8 +20,25 @@ const nav = [
     <a class='logo' href='#inicio' aria-label={i18.NAV__HOME}>
       <img src='/images/logo-300.webp' alt={i18.LOGO__ALT} width='300' height='137' />
     </a>
-    <button class='menu-btn' type='button' aria-expanded='false' aria-controls='nav'>
-      {i18.NAV__MENU}
+    <button
+      class='menu-btn'
+      type='button'
+      aria-expanded='false'
+      aria-controls='nav'
+      aria-label={i18.NAV__MENU_OPEN}
+      data-label-open={i18.NAV__MENU_OPEN}
+      data-label-close={i18.NAV__MENU_CLOSE}>
+      <svg
+        viewBox='0 0 24 24'
+        fill='none'
+        stroke='currentColor'
+        stroke-width='2.2'
+        stroke-linecap='round'
+        aria-hidden='true'>
+        <line x1='4' y1='6' x2='20' y2='6'></line>
+        <line x1='4' y1='12' x2='20' y2='12'></line>
+        <line x1='4' y1='18' x2='20' y2='18'></line>
+      </svg>
     </button>
     <nav id='nav' aria-label={i18.NAV__LABEL}>
       <ul>
@@ -63,11 +80,14 @@ const nav = [
     gap: 2rem;
     min-height: var(--top);
   }
+  /* Logo with breathing room above and below (owner: "muy apretado"):
+     148px logo (~68px tall) + 2 × 0.625rem = 5.5rem (--top). */
   .logo {
     display: block;
+    padding-block: 0.625rem;
   }
   .logo img {
-    width: 150px;
+    width: 148px;
   }
   /* The small logo hides while the big hero logo is on screen (JS adds .show-logo).
      Without JS the .js class is missing, so the header logo stays visible. */
@@ -120,6 +140,27 @@ const nav = [
   .menu-btn {
     display: none;
   }
+  .menu-btn svg {
+    width: 24px;
+    height: 24px;
+    overflow: visible;
+  }
+  /* Burger → X when open (reduced motion: global.css removes the transition). */
+  .menu-btn line {
+    transform-origin: 12px 12px;
+    transition:
+      transform 0.25s var(--ease-out),
+      opacity 0.2s var(--ease-out);
+  }
+  .menu-btn[aria-expanded='true'] line:nth-child(1) {
+    transform: rotate(45deg) translateY(6px);
+  }
+  .menu-btn[aria-expanded='true'] line:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-btn[aria-expanded='true'] line:nth-child(3) {
+    transform: rotate(-45deg) translateY(-6px);
+  }
 
   @media (max-width: 1100px) {
     nav ul {
@@ -138,15 +179,18 @@ const nav = [
       display: inline-flex;
       margin-left: auto;
       align-items: center;
-      gap: 0.4rem;
-      font: inherit;
-      font-weight: 700;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
       color: var(--crema);
       background: none;
       border: 1px solid var(--crema);
       border-radius: var(--r-sm);
-      padding: 0.45rem 0.75rem;
-      min-height: 44px;
+    }
+    .menu-btn:hover {
+      background: var(--crema);
+      color: var(--granate);
     }
     .top.open nav {
       display: block;
@@ -172,6 +216,15 @@ const nav = [
       margin-top: 0.5rem;
       min-height: 44px;
       line-height: 1.9;
+    }
+  }
+  @media (max-width: 560px) {
+    /* 124px logo (~57px tall) + 2 × 0.5rem fits --top 4.75rem */
+    .logo {
+      padding-block: 0.5rem;
+    }
+    .logo img {
+      width: 124px;
     }
   }
 </style>

@@ -83,10 +83,16 @@
   /* LAYOUT */
   --wrap: min(1280px, 100% - 2.5rem);
   --pad: max(1.25rem, (100vw - 1280px) / 2);
-  --top: 4.5rem; /* sticky header height */
+  --top: 5.5rem; /* sticky header height: 148px logo (~68px) + 0.625rem above and below */
 
   /* MOTION */
   --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (max-width: 560px) {
+  :root {
+    --top: 4.75rem; /* 124px logo (~57px) + 0.5rem above and below */
+  }
 }
 
 /* BASE */
