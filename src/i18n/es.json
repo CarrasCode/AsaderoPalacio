@@ -90,6 +90,105 @@
       "Moluscos": "Moluscos"
     }
   },
+  "GALERIA": {
+    "EYEBROW": "Galería",
+    "TITLE": "Nuestra cocina, en fotos",
+    "DESC": "{total} fotos del asadero y de nuestros platos.",
+    "OPEN": "Ampliar foto: {alt}",
+    "COUNT": "Foto {n} de {total}",
+    "PREV": "Foto anterior",
+    "NEXT": "Foto siguiente",
+    "CLOSE": "Cerrar",
+    "PHOTOS": {
+      "asador": {
+        "ALT": "Asador con varias filas de pollos dorándose",
+        "TITLE": "El asador",
+        "NOTE": "cargado desde primera hora"
+      },
+      "paella": {
+        "ALT": "Paellera grande de paella de pollo con judías verdes",
+        "TITLE": "Paella",
+        "NOTE": "de pollo y verduras"
+      },
+      "croquetas": {
+        "ALT": "Croquetas caseras friéndose en la cesta de la freidora",
+        "TITLE": "Croquetas",
+        "NOTE": "caseras"
+      },
+      "muslos": {
+        "ALT": "Bandeja de muslos rellenos de jamón y queso recién horneados",
+        "TITLE": "Muslos rellenos",
+        "NOTE": "de jamón serrano y queso"
+      },
+      "vitrina": {
+        "ALT": "Vitrina refrigerada con ensaladas y platos fríos listos para llevar",
+        "TITLE": "La vitrina de fríos",
+        "NOTE": ""
+      },
+      "caracoles": {
+        "ALT": "Bandeja de caracoles en salsa con almendras por encima",
+        "TITLE": "Caracoles",
+        "NOTE": "con salsa picante y almendras"
+      },
+      "pollos": {
+        "ALT": "Asador lleno de pollos girando",
+        "TITLE": "Pollos",
+        "NOTE": "girando en el asador"
+      },
+      "empanadillas": {
+        "ALT": "Empanadillas argentinas doradas recién salidas del horno",
+        "TITLE": "Empanadillas argentinas",
+        "NOTE": "novedad"
+      },
+      "paella2": {
+        "ALT": "Paella de pollo con judías verdes vista de cerca",
+        "TITLE": "Paella",
+        "NOTE": "de cerca"
+      },
+      "churros": {
+        "ALT": "Preparando churros en el obrador",
+        "TITLE": "Churros",
+        "NOTE": "sábados, domingos y festivos"
+      },
+      "muslos2": {
+        "ALT": "Muslos rellenos atados con hilo y dorados en la bandeja",
+        "TITLE": "Muslos rellenos",
+        "NOTE": "atados a mano"
+      },
+      "interior": {
+        "ALT": "Interior del Asadero Palacio con el mostrador",
+        "TITLE": "El mostrador",
+        "NOTE": "C/ San José, 21"
+      }
+    }
+  },
+  "CHURROS": {
+    "EYEBROW": "Fines de semana y festivos",
+    "TITLE": "Churros y chocolate para llevar o tomar",
+    "DAYS": "Sábados, domingos y festivos",
+    "TIME": "8:00–12:00",
+    "STATUS_FALLBACK": "¿Dudas con un festivo? Llámanos al",
+    "PHOTO_ALT": "Rueda de churros recién fritos",
+    "PHOTO2_ALT": "Preparando churros en el obrador"
+  },
+  "HISTORIA": {
+    "YEAR_PREFIX": "Desde",
+    "YEAR": "1995",
+    "TITLE": "Más de 30 años asando pollos en Dúrcal",
+    "TEXT": "Un negocio del pueblo, en la calle San José. El mismo pollo sazonado con hierbas naturales, sin aditivos ni conservantes, y una vitrina de platos caseros.",
+    "PHOTO_ALT": "Asador lleno de pollos girando",
+    "PHOTO2_ALT": "Interior del Asadero Palacio con el mostrador"
+  },
+  "VISITA": {
+    "PHOTO_ALT": "Fachada del Asadero Palacio con su toldo rojo",
+    "TITLE": "Ven a recogerlo",
+    "ADDRESS_LABEL": "Dirección",
+    "ADDRESS": "C/ San José, nº 21 · 18650 Dúrcal (Granada)",
+    "HOURS_LABEL": "Horario",
+    "HOURS": "Viernes a domingo y festivos, de 8:00 a 16:00",
+    "PHONES_LABEL": "Teléfonos",
+    "MAP": "Cómo llegar"
+  },
   "FOOTER__LINE": "Asadero Palacio · Dúrcal, Granada · desde 1995",
   "FOOTER__ORDERS": "Encargos solo por teléfono",
   "FOOTER__LANG": "English",

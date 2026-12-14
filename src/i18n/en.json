@@ -90,6 +90,105 @@
       "Moluscos": "Molluscs"
     }
   },
+  "GALERIA": {
+    "EYEBROW": "Gallery",
+    "TITLE": "Our kitchen, in photos",
+    "DESC": "{total} photos of the shop and our dishes.",
+    "OPEN": "Enlarge photo: {alt}",
+    "COUNT": "Photo {n} of {total}",
+    "PREV": "Previous photo",
+    "NEXT": "Next photo",
+    "CLOSE": "Close",
+    "PHOTOS": {
+      "asador": {
+        "ALT": "Rotisserie with several rows of chickens browning",
+        "TITLE": "The rotisserie",
+        "NOTE": "loaded from first thing"
+      },
+      "paella": {
+        "ALT": "Large pan of chicken paella with green beans",
+        "TITLE": "Paella",
+        "NOTE": "chicken and vegetables"
+      },
+      "croquetas": {
+        "ALT": "Homemade croquettes frying in the fryer basket",
+        "TITLE": "Croquettes",
+        "NOTE": "homemade"
+      },
+      "muslos": {
+        "ALT": "Tray of chicken thighs stuffed with ham and cheese, fresh from the oven",
+        "TITLE": "Stuffed chicken thighs",
+        "NOTE": "with Serrano ham and cheese"
+      },
+      "vitrina": {
+        "ALT": "Refrigerated display with salads and cold dishes ready to take away",
+        "TITLE": "The cold display",
+        "NOTE": ""
+      },
+      "caracoles": {
+        "ALT": "Tray of snails in sauce topped with almonds",
+        "TITLE": "Snails",
+        "NOTE": "in a spicy sauce with almonds"
+      },
+      "pollos": {
+        "ALT": "Rotisserie full of turning chickens",
+        "TITLE": "Chickens",
+        "NOTE": "turning on the spit"
+      },
+      "empanadillas": {
+        "ALT": "Golden Argentine empanadas fresh from the oven",
+        "TITLE": "Argentine empanadas",
+        "NOTE": "new"
+      },
+      "paella2": {
+        "ALT": "Close-up of chicken paella with green beans",
+        "TITLE": "Paella",
+        "NOTE": "up close"
+      },
+      "churros": {
+        "ALT": "Making churros in the kitchen",
+        "TITLE": "Churros",
+        "NOTE": "Saturdays, Sundays and public holidays"
+      },
+      "muslos2": {
+        "ALT": "Stuffed chicken thighs tied with string, browned on the tray",
+        "TITLE": "Stuffed chicken thighs",
+        "NOTE": "tied by hand"
+      },
+      "interior": {
+        "ALT": "Inside Asadero Palacio, with the counter",
+        "TITLE": "The counter",
+        "NOTE": "C/ San José, 21"
+      }
+    }
+  },
+  "CHURROS": {
+    "EYEBROW": "Weekends and public holidays",
+    "TITLE": "Churros and hot chocolate to take away or eat in",
+    "DAYS": "Saturdays, Sundays and public holidays",
+    "TIME": "8:00–12:00",
+    "STATUS_FALLBACK": "Not sure about a holiday? Call us on",
+    "PHOTO_ALT": "Wheel of freshly fried churros",
+    "PHOTO2_ALT": "Making churros in the kitchen"
+  },
+  "HISTORIA": {
+    "YEAR_PREFIX": "Since",
+    "YEAR": "1995",
+    "TITLE": "Over 30 years roasting chickens in Dúrcal",
+    "TEXT": "A local business on Calle San José. The same chicken seasoned with natural herbs, with no additives or preservatives, and a display of homemade dishes.",
+    "PHOTO_ALT": "Rotisserie full of turning chickens",
+    "PHOTO2_ALT": "Inside Asadero Palacio, with the counter"
+  },
+  "VISITA": {
+    "PHOTO_ALT": "Front of Asadero Palacio with its red awning",
+    "TITLE": "Come and pick it up",
+    "ADDRESS_LABEL": "Address",
+    "ADDRESS": "C/ San José, nº 21 · 18650 Dúrcal (Granada)",
+    "HOURS_LABEL": "Opening hours",
+    "HOURS": "Friday to Sunday and public holidays, 8:00 to 16:00",
+    "PHONES_LABEL": "Phone numbers",
+    "MAP": "Get directions"
+  },
   "FOOTER__LINE": "Asadero Palacio · Dúrcal, Granada · since 1995",
   "FOOTER__ORDERS": "Orders by phone only",
   "FOOTER__LANG": "Español",

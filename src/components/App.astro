@@ -1,19 +1,27 @@
 ---
 // Single page shared by / (ES) and /en/ (EN). Header, footer and the mobile call bar
-// come from the Layout.
+// come from the Layout. Scroll animations: src/styles/motion.css + src/js/reveal.js.
+import '@/styles/motion.css'
 import Layout from '@/layouts/Layout.astro'
 import Hero from '@/components/Hero.astro'
 import InfoStrip from '@/components/InfoStrip.astro'
 import Carta from '@/components/Carta.astro'
+import Galeria from '@/components/Galeria.astro'
+import Churros from '@/components/Churros.astro'
+import Historia from '@/components/Historia.astro'
+import Visita from '@/components/Visita.astro'
 ---
 
 <Layout>
   <Hero />
   <InfoStrip />
   <Carta />
-
-  {/* ===== T4 · Galería (#galeria) goes here ===== */}
-  {/* ===== T4 · Churros (#churros) goes here ===== */}
-  {/* ===== T4 · Historia / Desde 1995 (#historia) goes here ===== */}
-  {/* ===== T4 · Visita / Cómo llegar (#visita) goes here ===== */}
+  <Galeria />
+  <Churros />
+  <Historia />
+  <Visita />
 </Layout>
+
+<script>
+  import '../js/reveal.js'
+</script>

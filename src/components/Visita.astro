@@ -1,0 +1,44 @@
+---
+// Visita / Cómo llegar (S3, S4, S12): photo of the shop front and the pick-up card.
+// No embedded map: the button opens Google Maps.
+import '@/styles/secciones.css'
+import { getI18n } from '@/i18n/app'
+
+const t = getI18n(Astro.currentLocale === 'en' ? 'en' : 'es').VISITA
+const maps = 'https://www.google.com/maps/search/?api=1&query=Asadero+Palacio+Calle+San+Jos%C3%A9+21+D%C3%BArcal'
+---
+
+<section class='visita' id='visita' aria-labelledby='visita-title'>
+  <div class='wrap'>
+    <img
+      class='visita-photo rv'
+      src='/images/galeria/Puerta.webp'
+      alt={t.PHOTO_ALT}
+      width='1200'
+      height='675'
+      loading='lazy'
+      decoding='async'
+    />
+    <div class='visita-card rv' style='--d:120ms'>
+      <h2 id='visita-title'>{t.TITLE}</h2>
+      <dl>
+        <div>
+          <dt>{t.ADDRESS_LABEL}</dt>
+          <dd>{t.ADDRESS}</dd>
+        </div>
+        <div>
+          <dt>{t.HOURS_LABEL}</dt>
+          <dd>{t.HOURS}</dd>
+        </div>
+        <div>
+          <dt>{t.PHONES_LABEL}</dt>
+          <dd>
+            <a href='tel:+34958781360'>958 78 13 60</a>
+            <a href='tel:+34644473827'>644 47 38 27</a>
+          </dd>
+        </div>
+      </dl>
+      <a class='btn btn-oro' href={maps}>{t.MAP}</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Churros, Historia (Desde 1995) and Visita (Cómo llegar) — artboard 04.
+   ========================================================================== */
+
+/* ---------- Churros ---------- */
+.churros {
+  background: var(--crema);
+  color: var(--tinta);
+}
+.churros .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.churros-pics {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+}
+.churros-pics img {
+  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.churros h2 {
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  color: var(--granate);
+}
+.churros .eyebrow {
+  color: var(--granate);
+}
+/* The global focus ring is oro, too faint on crema. */
+.churros :focus-visible {
+  outline-color: var(--granate);
+}
+/* Hours block: no border (S8). */
+.churros-when {
+  margin-top: 1.75rem;
+  display: inline-grid;
+  gap: 0.15rem;
+  font-size: 1.1rem;
+}
+.churros-when strong {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--granate);
+  line-height: 1.1;
+}
+.churros-status {
+  margin-top: 0.2rem;
+}
+.churros-status a {
+  color: var(--granate);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Historia ---------- */
+.historia {
+  background: var(--granate);
+}
+.historia .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+.historia .year {
+  font-family: var(--serif);
+  font-size: clamp(5rem, 11vw, 9rem);
+  color: var(--oro);
+  line-height: 0.9;
+  font-weight: 700;
+  transform-origin: 0 100%;
+}
+.historia h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  margin-top: 0.5rem;
+}
+.historia p.historia-text {
+  margin-top: 1rem;
+  color: var(--arena);
+  max-width: 46ch;
+  font-size: 1.1rem;
+}
+.historia-pics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.historia-pics img {
+  border-radius: 6px;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  width: 100%;
+}
+.historia-pics img:last-child {
+  margin-top: 3rem;
+}
+
+/* ---------- Visita ---------- */
+.visita .wrap {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: stretch;
+}
+.visita-photo {
+  border-radius: 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.visita-card {
+  background: var(--granate);
+  border-radius: 6px;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.visita-card h2 {
+  font-size: 2.4rem;
+}
+.visita-card dl {
+  display: grid;
+  gap: 1rem;
+}
+.visita-card dt {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--oro);
+}
+.visita-card dd {
+  font-size: 1.1rem;
+}
+.visita-card dd a {
+  display: block;
+  width: fit-content;
+  min-height: 44px;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.visita-card dd a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .churros .wrap,
+  .historia .wrap,
+  .visita .wrap {
+    grid-template-columns: 1fr;
+  }
+}

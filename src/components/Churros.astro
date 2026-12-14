@@ -1,0 +1,47 @@
+---
+// Churros (S8, S12). The live line comes from churrosStatus (src/js/status.js) in
+// Europe/Madrid time; without JS a fallback line with the phone is shown.
+import '@/styles/secciones.css'
+import { getI18n } from '@/i18n/app'
+
+const i18 = getI18n(Astro.currentLocale === 'en' ? 'en' : 'es')
+const t = i18.CHURROS
+---
+
+<section class='churros' id='churros' aria-labelledby='churros-title'>
+  <div class='wrap'>
+    <div class='churros-pics rv'>
+      <img
+        src='/images/galeria/Churros.webp'
+        alt={t.PHOTO_ALT}
+        width='1020'
+        height='574'
+        loading='lazy'
+        decoding='async'
+      />
+      <img
+        src='/images/galeria/Churros2.webp'
+        alt={t.PHOTO2_ALT}
+        width='574'
+        height='1020'
+        loading='lazy'
+        decoding='async'
+      />
+    </div>
+    <div class='rv' style='--d:120ms'>
+      <p class='eyebrow'>{t.EYEBROW}</p>
+      <h2 id='churros-title'>{t.TITLE}</h2>
+      <div class='churros-when'>
+        <span>{t.DAYS}</span>
+        <strong>{t.TIME}</strong>
+        <span class='churros-status' data-churros-status data-i18n={JSON.stringify(i18.STATUS)}>
+          {t.STATUS_FALLBACK} <a href='tel:+34958781360'>958 78 13 60</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../js/churros.js'
+</script>

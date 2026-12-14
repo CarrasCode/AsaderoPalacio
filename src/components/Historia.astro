@@ -1,0 +1,38 @@
+---
+// Historia / Desde 1995 (S9, S12). "1995" scales in with a scroll-driven animation
+// (src/styles/motion.css); without support it uses the plain reveal.
+import '@/styles/secciones.css'
+import { getI18n } from '@/i18n/app'
+
+const t = getI18n(Astro.currentLocale === 'en' ? 'en' : 'es').HISTORIA
+---
+
+<section class='historia' id='historia' aria-labelledby='historia-title'>
+  <div class='wrap'>
+    <div>
+      <p class='year' data-year><span class='sr-only'>{t.YEAR_PREFIX} </span>{t.YEAR}</p>
+      <div class='rv'>
+        <h2 id='historia-title'>{t.TITLE}</h2>
+        <p class='historia-text'>{t.TEXT}</p>
+      </div>
+    </div>
+    <div class='historia-pics rv' style='--d:120ms'>
+      <img
+        src='/images/galeria/Maquina%20Pollos.webp'
+        alt={t.PHOTO_ALT}
+        width='576'
+        height='1024'
+        loading='lazy'
+        decoding='async'
+      />
+      <img
+        src='/images/galeria/Interior1.webp'
+        alt={t.PHOTO2_ALT}
+        width='1020'
+        height='574'
+        loading='lazy'
+        decoding='async'
+      />
+    </div>
+  </div>
+</section>

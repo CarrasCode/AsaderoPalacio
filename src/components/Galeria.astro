@@ -1,102 +1,109 @@
 ---
-import 'photoswipe/style.css'
-import galeria from '@/data/galeria.json'
+// Galería (S7, S12): real photos from public/images/galeria/ (webp, ~1020px, lazy).
+// Desktop (≥901px wide, ≥560px tall, no reduced motion): the section pins and vertical
+// scroll drives the strip sideways, with a progress bar (src/js/galeria.js adds
+// .is-pinned). Mobile and reduced motion: a swipe rail with scroll-snap, no pinning.
+// Each thumbnail is a button that opens the <dialog> lightbox.
+import '@/styles/galeria.css'
+import '@/styles/motion.css'
 import { getI18n } from '@/i18n/app'
 
-const local = Astro.currentLocale
-const i18 = getI18n(local)
+const lang = Astro.currentLocale === 'en' ? 'en' : 'es'
+const t = getI18n(lang).GALERIA
+const fill = (s: string, v: Record<string, string | number>) =>
+  s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m))
+
+type PhotoKey = keyof typeof t.PHOTOS
+// Same 12 photos and order as the approved artboard (04-combinada).
+const photos: { key: PhotoKey; file: string; width: number; height: number }[] = [
+  { key: 'asador', file: 'Maquina Pollos 2.webp', width: 1020, height: 574 },
+  { key: 'paella', file: 'Paella Grande 1.webp', width: 1020, height: 574 },
+  { key: 'croquetas', file: 'Croquetas2.webp', width: 576, height: 1024 },
+  { key: 'muslos', file: 'Muslos Rellenos.webp', width: 1020, height: 574 },
+  { key: 'vitrina', file: 'Vitrina frio.webp', width: 1020, height: 574 },
+  { key: 'caracoles', file: 'Caracoles.webp', width: 1020, height: 574 },
+  { key: 'pollos', file: 'Maquina Pollos.webp', width: 576, height: 1024 },
+  { key: 'empanadillas', file: 'Empanadilas.webp', width: 1020, height: 574 },
+  { key: 'paella2', file: 'Paella Grande 2.webp', width: 1020, height: 574 },
+  { key: 'churros', file: 'Churros2.webp', width: 574, height: 1020 },
+  { key: 'muslos2', file: 'Muslos Rellenos2.webp', width: 1033, height: 765 },
+  { key: 'interior', file: 'Interior1.webp', width: 1020, height: 574 }
+]
+const total = photos.length
+const clientI18n = { COUNT: t.COUNT }
 ---
 
-<section class='galeria container'>
-  <h2 class='galeria--title'>{i18.GALLERY__TITLE}</h2>
-  <div class='gridGaleria' id='galeria-imgs'>
-    {
-      galeria.map((foto) => (
-        <a
-          href={foto.jpgSrc}
-          data-pswp-width={foto.width}
-          data-pswp-height={foto.height}
-          data-cropped='true'
-          target='_blank'
-        >
-          <img
-            loading='lazy'
-            decoding='async'
-            class='imagenGaleria'
-            src={foto.webpSrc}
-            alt={foto.description}
-          />
-        </a>
-      ))
-    }
+<section class='gal' id='galeria' aria-labelledby='gal-title' data-gal>
+  <div class='gal-pin'>
+    <div class='wrap gal-head rv'>
+      <div>
+        <p class='eyebrow'>{t.EYEBROW}</p>
+        <h2 id='gal-title'>{t.TITLE}</h2>
+        <p class='sr-only'>{fill(t.DESC, { total })}</p>
+      </div>
+    </div>
+    <div class='gal-viewport'>
+      <ul class='gal-track' role='list' data-gal-track>
+        {
+          photos.map((p, i) => {
+            const text = t.PHOTOS[p.key]
+            return (
+              <li class='rv' style={`--d:${(i % 4) * 80}ms`}>
+                <figure>
+                  <button
+                    type='button'
+                    class='gal-open'
+                    aria-label={fill(t.OPEN, { alt: text.ALT })}
+                    aria-haspopup='dialog'
+                  >
+                    <img
+                      src={`/images/galeria/${encodeURIComponent(p.file)}`}
+                      alt={text.ALT}
+                      width={p.width}
+                      height={p.height}
+                      loading='lazy'
+                      decoding='async'
+                    />
+                  </button>
+                  <figcaption>
+                    <b>{text.TITLE}</b>
+                    {text.NOTE && ` · ${text.NOTE}`}
+                  </figcaption>
+                </figure>
+              </li>
+            )
+          })
+        }
+      </ul>
+    </div>
+    <div class='gal-progress' aria-hidden='true'><span></span></div>
   </div>
+
+  <dialog class='lb' aria-labelledby='lb-cap' data-lb data-i18n={JSON.stringify(clientI18n)}>
+    <div class='lb-inner'>
+      <img alt='' data-lb-img />
+      <div class='lb-bar'>
+        <p class='lb-cap' id='lb-cap' data-lb-cap></p>
+        <div class='lb-nav'>
+          <p class='lb-count' aria-live='polite' data-lb-count></p>
+          <button type='button' aria-label={t.PREV} data-lb-prev>
+            <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' aria-hidden='true'
+              ><path d='M15 5l-7 7 7 7'></path></svg
+            >
+          </button>
+          <button type='button' aria-label={t.NEXT} data-lb-next>
+            <svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' aria-hidden='true'
+              ><path d='M9 5l7 7-7 7'></path></svg
+            >
+          </button>
+          <button type='button' data-lb-close autofocus>{t.CLOSE}</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </section>
 
 <script>
-  import PhotoSwipeLightbox from 'photoswipe/lightbox'
-
-  const lightbox = new PhotoSwipeLightbox({
-    gallery: '#galeria-imgs',
-    children: 'a',
-    pswpModule: () => import('photoswipe')
-  })
-  document.addEventListener(
-    'astro:page-load',
-    () => {
-      if (lightbox) lightbox.init()
-    },
-    { once: false }
-  )
+  import '../js/reveal.js'
+  import '../js/galeria.js'
 </script>
-
-<style>
-  .galeria {
-    margin-top: var(--size-xl);
-  }
-  .galeria--title {
-    font-family: var(--font-primary);
-    font-size: var(--size-2xl);
-    margin-bottom: var(--size-base);
-  }
-  .gridGaleria {
-    columns: 4 320px;
-    column-gap: 0.5rem;
-  }
-  .imagenGaleria {
-    max-width: 100%;
-    display: block;
-    margin-bottom: 0.5em;
-    border-radius: 6px;
-    transition: box-shadow 0.8s ease;
-  }
-  .imagenGaleria:hover {
-    box-shadow: 0px 0px 0px 2px #ffff;
-  }
-
-  /* xs */
-  /* @media (min-width: 475px){} */
-
-  /* sm */
-  @media (min-width: 640px) {
-    .galeria--title {
-      font-size: var(--size-3xl);
-    }
-  }
-
-  /* md */
-  @media (min-width: 768px) {
-    .galeria--title {
-      font-size: var(--size-4xl);
-      margin-bottom: var(--size-xl);
-    }
-  }
-
-  /* lg */
-  /* @media (min-width: 1024px){} */
-
-  /* xl */
-  /* @media (min-width: 1280px){} */
-
-  /* 2xl */
-  /* @media (min-width: 1536px){} */
-</style>

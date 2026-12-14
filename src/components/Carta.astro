@@ -35,12 +35,12 @@ const clientI18n = {
 
 <section class='carta' id='carta' aria-labelledby='carta-title'>
   <div class='wrap'>
-    <div class='carta-head'>
+    <div class='carta-head rv'>
       <p class='eyebrow'>{t.EYEBROW}</p>
       <h2 id='carta-title'>{t.TITLE}</h2>
     </div>
 
-    <fieldset class='carta-filter' data-carta-filter data-i18n={JSON.stringify(clientI18n)}>
+    <fieldset class='carta-filter rv' data-carta-filter data-i18n={JSON.stringify(clientI18n)}>
       <legend>{t.FILTER_LEGEND}</legend>
       <div class='carta-opts'>
         {
@@ -66,8 +66,8 @@ const clientI18n = {
             <ul role='list' data-carta-list>
               {productos
                 .filter((p) => p.category === category)
-                .map((p) => (
-                  <li class='carta-item' data-a={codes(p)}>
+                .map((p, i) => (
+                  <li class='carta-item rv' style={`--d:${(i % 6) * 70}ms`} data-a={codes(p)}>
                     <img
                       src={encodeURI(p.image)}
                       alt=''
@@ -108,7 +108,7 @@ const clientI18n = {
       }
     </div>
 
-    <p class='carta-call'>
+    <p class='carta-call rv'>
       {t.CALL_LINE} <a href='tel:+34958781360'>{t.CALL_PHONE}</a>
     </p>
   </div>
