@@ -49,8 +49,8 @@ export const productos: Product[] = [
     image: '/images/galeria/Pollo Asado.webp',
     category: 'Caliente',
     description: {
-      es: 'Pollo asado sazonado con hierbas naturales sin aditivos ni conservantes. Entero o medio.',
-      en: 'Roast chicken seasoned with natural herbs and without any additives or preservatives. Whole or half.'
+      es: 'Pollo asado sazonado con especias naturales sin aditivos ni conservantes. Entero o medio.',
+      en: 'Roast chicken seasoned with natural spices and without any additives or preservatives. Whole or half.'
     }
   },
   {
@@ -96,7 +96,8 @@ export const productos: Product[] = [
       es: 'Muslo de pollo deshuesado y relleno de jamón serrano y queso',
       en: 'Boneless chicken thigh stuffed with Serrano ham and cheese'
     },
-    alergenos: ['Lacteos']
+    // Sulfitos: the stuffing is cooked with wine.
+    alergenos: ['Lacteos', 'Sulfitos']
   },
   {
     id: 5,
@@ -111,7 +112,8 @@ export const productos: Product[] = [
       es: 'Caracoles cabrilla con salsa picante y almendras',
       en: 'Goat snails with spicy sauce and almonds'
     },
-    alergenos: ['Pescado', 'Sulfitos', 'Moluscos', 'Frutos de cascara']
+    // Gluten: the sauce has bread in it.
+    alergenos: ['Pescado', 'Sulfitos', 'Moluscos', 'Frutos de cascara', 'Gluten']
   },
   {
     id: 6,

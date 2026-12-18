@@ -2,6 +2,10 @@
 // short screens, reduced motion) the photo rail becomes an automatic carousel with no buttons.
 // - One photo per view, native swipe + scroll-snap to go forward or back; the active photo
 //   follows the scroll. Dots over the bottom of the photo only indicate (aria-hidden, no taps).
+//   Photos are not buttons here (no lightbox, L31): tapping does nothing, the person swipes.
+// - Swipe hints: a small chevron at each side of the photo (aria-hidden, pointer-events none)
+//   shows where a swipe can go (hintState): no back hint on the first photo and no forward
+//   hint on the last, because a swipe does not loop (only autoplay wraps).
 // - Advances every INTERVAL ms in a loop while nothing stops it (shouldAutoplay): it stops
 //   off screen (<50% visible), with the tab hidden, while the lightbox is open, while a
 //   finger/mouse is down, with keyboard focus inside, on mouse hover, and always with
@@ -44,6 +48,9 @@ export function autoplayStep(i, n) {
   return { slot, index: slot % n, wrap: slot === n }
 }
 
+/** Which side hints show on photo `i` of `n`: only where a swipe can go (swipes do not loop). */
+export const hintState = (i, n) => ({ prev: i > 0, next: i < n - 1 })
+
 /** True only when the carousel may advance on its own. */
 export const shouldAutoplay = (s) =>
   Boolean(
@@ -58,6 +65,9 @@ export function initCarousel(gal) {
   const viewport = gal.querySelector('.gal-viewport')
   const track = gal.querySelector('[data-gal-track]')
   const dotsBox = gal.querySelector('[data-car-dots]')
+  const hintsBox = gal.querySelector('[data-car-hints]')
+  const hintPrev = hintsBox?.querySelector('[data-car-hint="prev"]')
+  const hintNext = hintsBox?.querySelector('[data-car-hint="next"]')
   const live = gal.querySelector('[data-car-live]')
   if (!stage || !viewport || !track || !dotsBox || !live) return { setMode() {} }
   const t = JSON.parse(stage.dataset.i18n ?? '{}')
@@ -97,6 +107,9 @@ export function initCarousel(gal) {
 
   function paint() {
     dots.forEach((d, k) => d.classList.toggle('is-on', k === index))
+    const h = hintState(index, n)
+    hintPrev?.classList.toggle('is-off', !h.prev)
+    hintNext?.classList.toggle('is-off', !h.next)
   }
 
   function sync() {
@@ -266,6 +279,7 @@ export function initCarousel(gal) {
     dropClone()
     gal.classList.toggle('is-carousel', on)
     dotsBox.hidden = !on
+    if (hintsBox) hintsBox.hidden = !on
     labelSlides(on)
     if (on) {
       gal.setAttribute('aria-roledescription', t.CAROUSEL)
@@ -323,7 +337,7 @@ export function initCarousel(gal) {
   viewport.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && set('hovered', true))
   viewport.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && set('hovered', false))
 
-  // Keyboard focus inside: Tab moves through the photos (the browser scrolls the rail to each).
+  // Keyboard focus on the rail (its one Tab stop, see galeria.js setPhotoButtons): arrow keys scroll it.
   const updateFocus = () => {
     const a = document.activeElement
     let visible = false

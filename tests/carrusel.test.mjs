@@ -9,7 +9,8 @@ import {
   indexFromScroll,
   shouldAutoplay,
   easeInOut,
-  autoplayStep
+  autoplayStep,
+  hintState
 } from '../src/js/carrusel.js'
 
 const read = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8')
@@ -120,6 +121,50 @@ test('carousel rail hides its scrollbar and never scrolls vertically', () => {
   assert.match(css, /\.gal\.is-carousel \.gal-viewport::-webkit-scrollbar\s*\{[^}]*display:\s*none/)
 })
 
+// S7 (L31): on mobile/tablet tapping a photo does not open the lightbox; the person just swipes.
+test('carousel photos are not buttons and never open the lightbox', () => {
+  const astro = read('components/Galeria.astro')
+  const track = astro.slice(astro.indexOf('data-gal-track'), astro.indexOf('</ul>'))
+  assert.doesNotMatch(track, /<button|aria-haspopup|role=/)
+  // photo buttons exist only in the pinned desktop strip, and only buttons open the lightbox
+  const js = readFileSync(new URL('../src/js/galeria.js', import.meta.url), 'utf8')
+  assert.match(js, /setPhotoButtons\(\s*mqPin\.matches\s*\)/)
+  assert.match(js, /closest\('button\.gal-open'\)/)
+  assert.doesNotMatch(js, /querySelectorAll\('\.gal-open'\)/)
+  // zoom cursor only where a photo opens the lightbox
+  const css = read('styles/galeria.css')
+  for (const [, sel] of css.matchAll(/([^{}]+)\{[^}]*cursor:\s*zoom-in/g)) {
+    assert.match(sel, /\.is-pinned|button\.gal-open/, sel.trim())
+  }
+})
+
+test('swipe hints sit at both sides of the photo, decorative only', () => {
+  const astro = read('components/Galeria.astro')
+  const box = astro.match(/<div[^>]*data-car-hints[^>]*>/)?.[0] ?? ''
+  assert.match(box, /aria-hidden='true'/)
+  assert.match(box, /\shidden[\s>]/) // without JS there is no carousel
+  const block = astro.slice(astro.indexOf(box), astro.indexOf('</div>', astro.indexOf(box)))
+  assert.match(block, /data-car-hint='prev'/)
+  assert.match(block, /data-car-hint='next'/)
+  assert.doesNotMatch(block, /<button|tabindex/)
+  const css = read('styles/galeria.css')
+  const rule = css.match(/\.gal-hint\s*\{([^}]*)\}/)?.[1] ?? ''
+  assert.match(rule, /position:\s*absolute/)
+  assert.match(rule, /pointer-events:\s*none/)
+  assert.match(rule, /background:\s*var\(--tinta-\d+\)/)
+  // the rail itself is the one keyboard stop in the carousel (arrow keys scroll it)
+  const vp = astro.match(/<div[^>]*class='gal-viewport'[^>]*>/)?.[0] ?? ''
+  assert.match(vp, /tabindex='0'/)
+  assert.match(vp, /aria-label=/)
+})
+
+test('hints show only where a swipe can go: no back on the first photo, no forward on the last', () => {
+  assert.deepEqual(hintState(0, 12), { prev: false, next: true })
+  assert.deepEqual(hintState(5, 12), { prev: true, next: true })
+  assert.deepEqual(hintState(11, 12), { prev: true, next: false })
+  assert.deepEqual(hintState(0, 1), { prev: false, next: false })
+})
+
 test('carousel strings exist in Spanish and English and unused control strings are gone', () => {
   const es = JSON.parse(read('i18n/es.json')).GALERIA
   const en = JSON.parse(read('i18n/en.json')).GALERIA
@@ -136,4 +181,11 @@ test('carousel strings exist in Spanish and English and unused control strings a
   // the lightbox still uses its prev/next labels
   assert.equal(es.PREV, 'Foto anterior')
   assert.equal(en.NEXT, 'Next photo')
+  // the asador photo caption is just its title (L31)
+  assert.equal(es.PHOTOS.asador.TITLE, 'El asador')
+  assert.equal(es.PHOTOS.asador.NOTE, '')
+  assert.equal(en.PHOTOS.asador.TITLE, 'The rotisserie')
+  assert.equal(en.PHOTOS.asador.NOTE, '')
+  assert.equal(es.RAIL, 'Fotos de la galería')
+  assert.equal(en.RAIL, 'Gallery photos')
 })

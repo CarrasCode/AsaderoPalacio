@@ -1,16 +1,14 @@
 # Asadero Palacio
 
-Sitio web estático de un asador (Asadero Palacio) construido con Astro y Preact.
+Sitio web estático de un asador (Asadero Palacio) construido con Astro.
 
 ## Descripción
 
-Este repositorio contiene la web de Asadero Palacio. Está implementada con Astro  y componentes Preact para UI interactivas. Incluye contenidos en español e inglés, una galería de imágenes, listado de productos y páginas informativas.
+Este repositorio contiene la web de Asadero Palacio. Está implementada con Astro (salida estática) y JavaScript sin frameworks para las partes interactivas. Es una sola página en español e inglés con portada, aviso de horario en vivo, carta con filtro de alérgenos, galería, churros, historia y cómo llegar.
 
 ## Tecnologías
 
-- Astro 
-- Preact (para componentes interactivos)
-- Photoswipe (galería/lightbox)
+- Astro
 - image-size (utilidad para leer dimensiones de imágenes)
 - Prettier + ESLint para formateo y linting
 
@@ -46,7 +44,7 @@ Los scripts definidos en `package.json` son:
 ## Estructura del proyecto (resumen)
 
 - `src/` - Código fuente del sitio
-  - `components/` - Componentes Astro/Preact usados en las páginas
+  - `components/` - Componentes Astro de cada sección de la página
   - `data/` - Datos locales (productos, galería)
   - `i18n/` - Archivos de traducción (`es.json`, `en.json`)
   - `pages/` - Páginas del sitio (`index.astro`, `about.astro`, `gallery.astro`, ...)
@@ -66,7 +64,7 @@ La salida es estática, por lo que puedes desplegar en cualquier hosting de siti
 ## Notas del desarrollador
 
 - Integraciones incluidas: `@astrojs/sitemap`.
-- Pruebas: `npm test` (aviso de horario y festivos, galería, carrusel y dependencias).
+- Pruebas: `npm test` (aviso de horario y festivos, carta y filtro de alérgenos, galería, carrusel y dependencias).
 - Festivos y días cerrados: `src/data/festivos.ts` y `src/data/cerrados.ts` (instrucciones dentro de cada archivo).
 - Linting y formateo con Prettier y ESLint están configurados en `package.json`.
 

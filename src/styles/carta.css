@@ -188,6 +188,20 @@ html:not(.js) .carta-filter {
 .carta-alg strong {
   color: var(--granate);
 }
+/* Trace mark (filter active and the dish only has traces of a checked allergen). */
+.carta-star {
+  margin-left: 0.1em;
+}
+.carta-star[hidden],
+.carta-note[hidden] {
+  display: none;
+}
+.carta-note {
+  display: block;
+  margin-top: 0.2rem;
+  font-weight: 700;
+  color: var(--granate);
+}
 .carta-empty {
   grid-column: 1 / -1;
   padding: 1.25rem 0;

@@ -3,7 +3,8 @@
    strip when src/js/galeria.js adds .is-pinned (≥901px wide, ≥560px tall, no reduced
    motion); automatic carousel without buttons everywhere else (.is-carousel,
    src/js/carrusel.js).
-   Lightbox is a <dialog>.
+   Lightbox is a <dialog>, opened only from the pinned strip (there each photo is a
+   button); in the carousel and without JS the photos are plain figures.
    ========================================================================== */
 
 .gal {
@@ -58,8 +59,14 @@
   background: var(--granate);
   border-radius: var(--r);
   overflow: hidden;
-  cursor: zoom-in;
   color: inherit;
+}
+/* Rail focus (carousel / no JS: the rail is the Tab stop and arrow keys scroll it). */
+.gal-viewport:focus-visible {
+  outline-offset: -3px;
+}
+.gal.is-pinned button.gal-open {
+  cursor: zoom-in;
 }
 .gal-open img {
   height: var(--gh);
@@ -159,8 +166,42 @@
   backdrop-filter: blur(6px) brightness(0.7);
   pointer-events: none;
 }
-.gal-dots[hidden] {
+.gal-dots[hidden],
+.gal-hints[hidden] {
   display: none;
+}
+/* Swipe hints (L31): a slim chevron tab hugging each side of the photo, on the same soft
+   --tinta-40 pill as the dots, so it reads as "more this way", not as a button. Decorative
+   only (aria-hidden, no taps: swipes go through to the photo). Hidden on the side a swipe
+   cannot go (no back on the first photo, no forward on the last: swipes do not loop). */
+.gal-hint {
+  position: absolute;
+  top: calc(var(--ph) / 2);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 2.75rem;
+  color: var(--crema);
+  background: var(--tinta-40);
+  -webkit-backdrop-filter: blur(6px) brightness(0.7);
+  backdrop-filter: blur(6px) brightness(0.7);
+  pointer-events: none;
+}
+.gal-hint[data-car-hint='prev'] {
+  left: var(--pad);
+  border-radius: 0 var(--r-pill) var(--r-pill) 0;
+}
+.gal-hint[data-car-hint='next'] {
+  right: var(--pad);
+  border-radius: var(--r-pill) 0 0 var(--r-pill);
+}
+.gal-hint.is-off {
+  opacity: 0;
+}
+.gal-hint svg {
+  width: 16px;
+  height: 16px;
 }
 .gal-dots span {
   width: 6px;
@@ -329,11 +370,12 @@
   .gal-open img {
     transition: transform 0.35s var(--ease-out);
   }
-  .gal-open:hover img,
-  .gal-open:focus-visible img {
+  .gal.is-pinned button.gal-open:hover img,
+  .gal.is-pinned button.gal-open:focus-visible img {
     transform: scale(1.03);
   }
-  .gal-dots span {
+  .gal-dots span,
+  .gal-hint {
     transition: opacity 0.3s var(--ease-out);
   }
   @supports (animation-timeline: view()) {

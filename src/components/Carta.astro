@@ -1,10 +1,12 @@
 ---
 // La carta (S2, S6, S12): server-rendered menu with the "No puedo tomar…" allergen filter.
+// Dishes that contain a checked allergen are hidden; dishes with only traces of it stay,
+// marked "*" with a trace note (data-a = contains, data-t = traces).
 // Without JS every dish stays visible and the filter is hidden (it needs JS to work);
 // see src/js/carta.js for the filter and src/styles/carta.css for the styles.
 // No prices are rendered (S2) even though the data keeps them.
 import '@/styles/carta.css'
-import { productos, type Alergeno, type Category, type Product } from '@/data/products'
+import { productos, type Alergeno, type Category } from '@/data/products'
 import { getI18n } from '@/i18n/app'
 
 const lang = Astro.currentLocale === 'en' ? 'en' : 'es'
@@ -31,7 +33,6 @@ const thumb = (src: string) =>
     .toLowerCase()
     .replace(/\s+/g, '-')}.webp`
 
-const codes = (p: Product) => [...(p.alergenos ?? []), ...(p.trazas ?? [])].join('|')
 const names = (list: Alergeno[] = []) => list.map(label).join(', ')
 
 // Strings the filter script needs at runtime (same keys as es.json / en.json).
@@ -39,6 +40,8 @@ const clientI18n = {
   lang,
   RESULT: t.RESULT,
   RESULT_COUNT: t.RESULT_COUNT,
+  RESULT_TRACES: t.RESULT_TRACES,
+  TRACE_NOTE: t.TRACE_NOTE,
   ALLERGENS: t.ALLERGENS
 }
 ---
@@ -77,7 +80,12 @@ const clientI18n = {
               {productos
                 .filter((p) => p.category === category)
                 .map((p, i) => (
-                  <li class='carta-item rv' style={`--d:${(i % 6) * 70}ms`} data-a={codes(p)}>
+                  <li
+                    class='carta-item rv'
+                    style={`--d:${(i % 6) * 70}ms`}
+                    data-a={(p.alergenos ?? []).join('|')}
+                    data-t={(p.trazas ?? []).join('|')}
+                  >
                     <img
                       src={thumb(p.image)}
                       alt=''
@@ -88,7 +96,10 @@ const clientI18n = {
                     />
                     <div>
                       <h4>
-                        {p.name[lang]}
+                        {/* "*" only while a checked allergen is a trace of this dish (src/js/carta.js) */}
+                        <span>
+                          {p.name[lang]}<span class='carta-star' aria-hidden='true' hidden>*</span>
+                        </span>
                         {p.isNew && <em>{t.NEW}</em>}
                       </h4>
                       <p>{p.description[lang]}</p>
@@ -105,6 +116,7 @@ const clientI18n = {
                           </>
                         ) : null}
                         {!p.alergenos?.length && !p.trazas?.length && <strong>{t.NONE}</strong>}
+                        <span class='carta-note' data-carta-note hidden />
                       </p>
                     </div>
                   </li>

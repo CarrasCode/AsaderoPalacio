@@ -1,6 +1,6 @@
 {
   "PAGE__TITLE": "Asadero Palacio · Pollos asados en Dúrcal desde 1995",
-  "PAGE__DESC": "Pollos asados con hierbas naturales, sin aditivos ni conservantes, y platos caseros para llevar en Dúrcal (Granada) desde 1995. Encargos por teléfono.",
+  "PAGE__DESC": "Pollos asados con especias naturales, sin aditivos ni conservantes, y platos caseros para llevar en Dúrcal (Granada) desde 1995. Encargos por teléfono.",
   "SKIP": "Saltar al contenido",
   "LOGO__ALT": "Asadero Palacio",
   "NAV__LABEL": "Principal",
@@ -18,7 +18,7 @@
   "LANG__CODE": "en",
   "HERO__EYEBROW": "Dúrcal · Granada · desde 1995",
   "HERO__TITLE": "Pollos asados con",
-  "HERO__TITLE_EM": "hierbas naturales",
+  "HERO__TITLE_EM": "especias naturales",
   "HERO__LEDE": "Sin aditivos ni conservantes. Resérvalo por teléfono y no te quedes sin el tuyo.",
   "HERO__CTA_MAIN": "Encargar · 958 78 13 60",
   "HERO__CTA_ALT": "644 47 38 27",
@@ -63,7 +63,9 @@
     "EYEBROW": "Para llevar",
     "TITLE": "La carta",
     "FILTER_LEGEND": "No puedo tomar…",
-    "RESULT": "Mostrando {count} platos sin {list} (incluidas trazas).",
+    "RESULT": "Mostrando {count} platos sin {list}.",
+    "RESULT_TRACES": "Puede contener trazas.",
+    "TRACE_NOTE": "Puede contener trazas de {list}",
     "RESULT_COUNT": "{shown} de {total}",
     "CLEAR": "Quitar filtro",
     "HOT": "Calientes",
@@ -97,6 +99,7 @@
     "TITLE": "Nuestra cocina",
     "DESC": "{total} fotos del asadero y de nuestros platos.",
     "OPEN": "Ampliar foto: {alt}",
+    "RAIL": "Fotos de la galería",
     "COUNT": "Foto {n} de {total}",
     "PREV": "Foto anterior",
     "NEXT": "Foto siguiente",
@@ -109,7 +112,7 @@
       "asador": {
         "ALT": "Asador con varias filas de pollos dorándose",
         "TITLE": "El asador",
-        "NOTE": "cargado desde primera hora"
+        "NOTE": ""
       },
       "paella": {
         "ALT": "Paellera grande de paella de pollo con judías verdes",
@@ -181,7 +184,7 @@
     "YEAR_PREFIX": "Desde",
     "YEAR": "1995",
     "TITLE": "Más de 30 años asando pollos en Dúrcal",
-    "TEXT": "Un negocio del pueblo, en la calle San José. El mismo pollo sazonado con hierbas naturales, sin aditivos ni conservantes, y una vitrina de platos caseros.",
+    "TEXT": "Un negocio del pueblo, en la calle San José. El mismo pollo sazonado con especias naturales, sin aditivos ni conservantes, y una vitrina de platos caseros.",
     "PHOTO_ALT": "Asador lleno de pollos girando",
     "PHOTO2_ALT": "Interior del Asadero Palacio con el mostrador"
   },

@@ -3,6 +3,10 @@
 //   the strip needs; CSS scroll-driven animations move it (rAF fallback otherwise).
 // - Otherwise the strip is an automatic carousel (src/js/carrusel.js); without JS it is
 //   a plain swipe rail with scroll-snap.
+// - The lightbox only exists in the pinned strip: setPhotoButtons(true) turns each photo
+//   into a button that opens it. In the carousel (and without JS) photos are plain figures:
+//   tapping does nothing (L31), and the rail is the one keyboard stop (tabindex=0, arrow
+//   keys scroll it) instead of twelve photo buttons.
 import { initCarousel } from './carrusel.js'
 
 const SDA = Boolean(window.CSS?.supports?.('animation-timeline: view()'))
@@ -10,7 +14,7 @@ const K = 0.5 // px of vertical scroll per px of horizontal travel: keeps the pi
 
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m))
 
-function initPin(gal, carousel) {
+function initPin(gal, carousel, setPhotoButtons) {
   const pin = gal.querySelector('.gal-pin')
   const track = gal.querySelector('[data-gal-track]')
   const bar = gal.querySelector('.gal-progress span')
@@ -44,6 +48,8 @@ function initPin(gal, carousel) {
   }
 
   function layout() {
+    // Photos are buttons (lightbox) only while pinned.
+    setPhotoButtons(mqPin.matches)
     // Switch carousel mode first: its slide widths change what the strip measures.
     carousel.setMode(!mqPin.matches)
     if (mqPin.matches) {
@@ -83,35 +89,67 @@ function initPin(gal, carousel) {
   })
 }
 
+/** Wires the lightbox; returns setPhotoButtons(on): photos are buttons that open it only when on. */
 function initLightbox(gal) {
   const lb = gal.querySelector('[data-lb]')
-  if (!lb || typeof lb.showModal !== 'function') return
-  const t = JSON.parse(lb.dataset.i18n ?? '{}')
+  const track = gal.querySelector('[data-gal-track]')
+  const viewport = gal.querySelector('.gal-viewport')
+  const canOpen = Boolean(lb && typeof lb.showModal === 'function')
+  const t = JSON.parse(lb?.dataset.i18n ?? '{}')
+  const figures = [...track.querySelectorAll('figure')]
+  let buttons = false
+  let cur = 0
+
+  function setPhotoButtons(on) {
+    on = on && canOpen
+    if (on === buttons) return
+    buttons = on
+    if (!on && lb?.open) lb.close()
+    for (const fig of figures) {
+      const old = fig.querySelector('.gal-open')
+      const img = old?.querySelector('img')
+      if (!img) continue
+      const el = document.createElement(on ? 'button' : 'span')
+      el.className = 'gal-open'
+      if (on) {
+        el.type = 'button'
+        el.setAttribute('aria-label', fill(t.OPEN ?? '{alt}', { alt: img.alt }))
+        el.setAttribute('aria-haspopup', 'dialog')
+      }
+      el.append(img) // the same <img> node: no reload
+      old.replaceWith(el)
+    }
+    // Pinned: the photo buttons are the Tab stops. Carousel: the rail is.
+    if (on) viewport?.removeAttribute('tabindex')
+    else viewport?.setAttribute('tabindex', '0')
+  }
+  if (!canOpen) return setPhotoButtons
+
   const img = lb.querySelector('[data-lb-img]')
   const cap = lb.querySelector('[data-lb-cap]')
   const count = lb.querySelector('[data-lb-count]')
-  const buttons = [...gal.querySelectorAll('.gal-open')]
-  let cur = 0
 
   function show() {
-    const thumb = buttons[cur].querySelector('img')
+    const thumb = figures[cur].querySelector('img')
     img.src = thumb.currentSrc || thumb.src
     img.alt = thumb.alt
-    cap.textContent = buttons[cur].closest('figure').querySelector('figcaption').textContent.replace(/\s+/g, ' ').trim()
-    count.textContent = fill(t.COUNT ?? '{n} / {total}', { n: cur + 1, total: buttons.length })
+    cap.textContent = figures[cur].querySelector('figcaption').textContent.replace(/\s+/g, ' ').trim()
+    count.textContent = fill(t.COUNT ?? '{n} / {total}', { n: cur + 1, total: figures.length })
   }
   const step = (d) => {
-    cur = (cur + d + buttons.length) % buttons.length
+    cur = (cur + d + figures.length) % figures.length
     show()
   }
 
-  buttons.forEach((b, i) =>
-    b.addEventListener('click', () => {
-      cur = i
-      show()
-      lb.showModal()
-    })
-  )
+  // Only photo buttons open it, and they only exist in the pinned strip.
+  track.addEventListener('click', (e) => {
+    const b = e.target.closest('button.gal-open')
+    const i = b ? figures.indexOf(b.closest('figure')) : -1
+    if (i < 0) return
+    cur = i
+    show()
+    lb.showModal()
+  })
   lb.querySelector('[data-lb-prev]').addEventListener('click', () => step(-1))
   lb.querySelector('[data-lb-next]').addEventListener('click', () => step(1))
   lb.querySelector('[data-lb-close]').addEventListener('click', () => lb.close())
@@ -123,11 +161,12 @@ function initLightbox(gal) {
   lb.addEventListener('click', (e) => {
     if (e.target === lb) lb.close()
   })
-  // Escape closes natively; focus always returns to the current photo's thumbnail.
-  lb.addEventListener('close', () => buttons[cur].focus())
+  // Escape closes natively; focus returns to the current photo's button (if still pinned).
+  lb.addEventListener('close', () => figures[cur].querySelector('button.gal-open')?.focus())
+  return setPhotoButtons
 }
 
 document.querySelectorAll('[data-gal]').forEach((gal) => {
-  initPin(gal, initCarousel(gal))
-  initLightbox(gal)
+  const setPhotoButtons = initLightbox(gal)
+  initPin(gal, initCarousel(gal), setPhotoButtons)
 })

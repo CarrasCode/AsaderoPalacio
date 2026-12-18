@@ -1,6 +1,6 @@
 {
   "PAGE__TITLE": "Asadero Palacio · Rotisserie chicken in Dúrcal since 1995",
-  "PAGE__DESC": "Rotisserie chicken seasoned with natural herbs, with no additives or preservatives, and homemade dishes to take away in Dúrcal (Granada) since 1995. Orders by phone.",
+  "PAGE__DESC": "Rotisserie chicken seasoned with natural spices, with no additives or preservatives, and homemade dishes to take away in Dúrcal (Granada) since 1995. Orders by phone.",
   "SKIP": "Skip to content",
   "LOGO__ALT": "Asadero Palacio",
   "NAV__LABEL": "Main",
@@ -18,7 +18,7 @@
   "LANG__CODE": "es",
   "HERO__EYEBROW": "Dúrcal · Granada · since 1995",
   "HERO__TITLE": "Roast chicken with",
-  "HERO__TITLE_EM": "natural herbs",
+  "HERO__TITLE_EM": "natural spices",
   "HERO__LEDE": "No additives or preservatives. Reserve yours by phone so you don’t miss out.",
   "HERO__CTA_MAIN": "Order · 958 78 13 60",
   "HERO__CTA_ALT": "644 47 38 27",
@@ -63,7 +63,9 @@
     "EYEBROW": "To take away",
     "TITLE": "Our menu",
     "FILTER_LEGEND": "I can’t have…",
-    "RESULT": "Showing {count} dishes without {list} (traces included).",
+    "RESULT": "Showing {count} dishes without {list}.",
+    "RESULT_TRACES": "May contain traces.",
+    "TRACE_NOTE": "May contain traces of {list}",
     "RESULT_COUNT": "{shown} of {total}",
     "CLEAR": "Clear filter",
     "HOT": "Hot dishes",
@@ -97,6 +99,7 @@
     "TITLE": "Our kitchen",
     "DESC": "{total} photos of the shop and our dishes.",
     "OPEN": "Enlarge photo: {alt}",
+    "RAIL": "Gallery photos",
     "COUNT": "Photo {n} of {total}",
     "PREV": "Previous photo",
     "NEXT": "Next photo",
@@ -109,7 +112,7 @@
       "asador": {
         "ALT": "Rotisserie with several rows of chickens browning",
         "TITLE": "The rotisserie",
-        "NOTE": "loaded from first thing"
+        "NOTE": ""
       },
       "paella": {
         "ALT": "Large pan of chicken paella with green beans",
@@ -181,7 +184,7 @@
     "YEAR_PREFIX": "Since",
     "YEAR": "1995",
     "TITLE": "Over 30 years roasting chickens in Dúrcal",
-    "TEXT": "A local business on Calle San José. The same chicken seasoned with natural herbs, with no additives or preservatives, and a display of homemade dishes.",
+    "TEXT": "A local business on Calle San José. The same chicken seasoned with natural spices, with no additives or preservatives, and a display of homemade dishes.",
     "PHOTO_ALT": "Rotisserie full of turning chickens",
     "PHOTO2_ALT": "Inside Asadero Palacio, with the counter"
   },
