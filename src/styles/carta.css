@@ -192,15 +192,16 @@ html:not(.js) .carta-filter {
 .carta-star {
   margin-left: 0.1em;
 }
-.carta-star[hidden],
-.carta-note[hidden] {
+.carta-star[hidden] {
   display: none;
 }
-.carta-note {
-  display: block;
-  margin-top: 0.2rem;
+/* The dish's own traces line, marked while a checked allergen is one of its traces. */
+.carta-traces.is-marked {
   font-weight: 700;
   color: var(--granate);
+}
+.carta-traces.is-marked::before {
+  content: '* ';
 }
 .carta-empty {
   grid-column: 1 / -1;

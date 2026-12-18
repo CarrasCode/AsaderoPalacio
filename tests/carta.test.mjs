@@ -57,15 +57,16 @@ test('Sulfitos selected: Muslo relleno is hidden', () => {
   assert.deepEqual(visible(['Sulfitos']), ['Pollo asado', 'Patatas asadas', 'Patatas fritas', 'Croquetas', 'Paella', 'Alioli'])
 })
 
-test('filter strings: short result, trace note and asterisk note in both languages', () => {
+test('filter strings: short result and asterisk note in both languages', () => {
   const es = JSON.parse(read('i18n/es.json')).CARTA
   const en = JSON.parse(read('i18n/en.json')).CARTA
   assert.equal(es.RESULT, 'Mostrando {count} platos sin {list}.')
   assert.equal(es.RESULT_TRACES, 'Puede contener trazas.')
-  assert.equal(es.TRACE_NOTE, 'Puede contener trazas de {list}')
   assert.equal(en.RESULT, 'Showing {count} dishes without {list}.')
   assert.equal(en.RESULT_TRACES, 'May contain traces.')
-  assert.equal(en.TRACE_NOTE, 'May contain traces of {list}')
+  // L33: traces are said once, so there is no second trace note string.
+  assert.equal(es.TRACE_NOTE, undefined)
+  assert.equal(en.TRACE_NOTE, undefined)
 })
 
 // S5 (L31): "especias naturales" instead of "hierbas naturales" (EN "natural spices").
@@ -83,10 +84,18 @@ test('wording says natural spices, never herbs', () => {
   }
 })
 
-test('each dish renders its contains and traces lists apart, with a hidden "*" and note', () => {
+test('each dish renders its contains and traces lists apart, with a hidden "*"', () => {
   const astro = read('components/Carta.astro')
   assert.match(astro, /data-a=\{/)
   assert.match(astro, /data-t=\{/)
   assert.match(astro, /class='carta-star'[^>]*aria-hidden='true'[^>]*hidden/)
-  assert.match(astro, /class='carta-note'[^>]*data-carta-note[^>]*hidden/)
+})
+
+// L33: "Lo de las trazas repetidas que salga solo una vez si" — the dish's own traces
+// line is the one that gets marked; no extra note repeats it.
+test('traces are shown once: the traces line is marked, no separate note', () => {
+  const astro = read('components/Carta.astro')
+  assert.match(astro, /class='carta-traces'[^>]*data-carta-traces/)
+  assert.doesNotMatch(astro, /data-carta-note/)
+  assert.doesNotMatch(read('js/carta.js'), /TRACE_NOTE|data-carta-note/)
 })

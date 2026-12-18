@@ -65,7 +65,6 @@
     "FILTER_LEGEND": "I can’t have…",
     "RESULT": "Showing {count} dishes without {list}.",
     "RESULT_TRACES": "May contain traces.",
-    "TRACE_NOTE": "May contain traces of {list}",
     "RESULT_COUNT": "{shown} of {total}",
     "CLEAR": "Clear filter",
     "HOT": "Hot dishes",

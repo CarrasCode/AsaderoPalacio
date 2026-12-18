@@ -111,12 +111,11 @@ const clientI18n = {
                         ) : null}
                         {p.alergenos?.length && p.trazas?.length ? ' · ' : null}
                         {p.trazas?.length ? (
-                          <>
+                          <span class='carta-traces' data-carta-traces>
                             <strong>{t.TRACES}</strong> {names(p.trazas)}
-                          </>
+                          </span>
                         ) : null}
                         {!p.alergenos?.length && !p.trazas?.length && <strong>{t.NONE}</strong>}
-                        <span class='carta-note' data-carta-note hidden />
                       </p>
                     </div>
                   </li>

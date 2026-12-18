@@ -65,7 +65,6 @@
     "FILTER_LEGEND": "No puedo tomar…",
     "RESULT": "Mostrando {count} platos sin {list}.",
     "RESULT_TRACES": "Puede contener trazas.",
-    "TRACE_NOTE": "Puede contener trazas de {list}",
     "RESULT_COUNT": "{shown} de {total}",
     "CLEAR": "Quitar filtro",
     "HOT": "Calientes",

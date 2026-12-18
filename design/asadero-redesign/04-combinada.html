@@ -119,8 +119,8 @@
   .item.hidden{display:none}
   /* trace mark: only while a checked allergen is just a trace of the dish (dishes that contain it are hidden) */
   .item .star{margin-left:.1em}
-  .item .star[hidden],.item .note[hidden]{display:none}
-  .item .note{display:block;margin-top:.2rem;font-weight:700;color:var(--granate)}
+  .item .star[hidden]{display:none}
+  .item .tr.marked{font-weight:700;color:var(--granate)}.item .tr.marked::before{content:'* '}
   .empty{grid-column:1/-1;padding:1.25rem 0;font-style:italic;font-family:var(--serif)}
   .call-line{margin-top:2.5rem;text-align:center;font-family:var(--serif);font-size:1.5rem}
   .call-line a{color:var(--granate);font-weight:700;white-space:nowrap}
@@ -516,14 +516,14 @@ function churrosHoy(now){
   function line(p){
     const parts=[];
     if(p.alg.length) parts.push('<strong>Contiene:</strong> '+p.alg.join(', '));
-    if(p.traz.length) parts.push('<strong>Puede contener trazas de:</strong> '+p.traz.join(', '));
+    if(p.traz.length) parts.push('<span class="tr"><strong>Puede contener trazas de:</strong> '+p.traz.join(', ')+'</span>');
     return parts.length?parts.join(' · '):'<strong>Sin alérgenos</strong>';
   }
   document.querySelectorAll('[data-list]').forEach(ul=>{
     ul.innerHTML=PRODUCTOS.filter(p=>p.cat===ul.dataset.list).map((p,i)=>`
       <li class="item rv" style="--d:${(i%6)*70}ms" data-a="${p.alg.join('|')}" data-t="${p.traz.join('|')}">
         <img src="${IMG[p.img]}" alt="" loading="lazy">
-        <div><h4><span>${p.name}<span class="star" aria-hidden="true" hidden>*</span></span>${p.nuevo?'<em>Novedad</em>':''}</h4><p>${p.desc}</p><p class="a">${line(p)}<span class="note" hidden></span></p></div>
+        <div><h4><span>${p.name}<span class="star" aria-hidden="true" hidden>*</span></span>${p.nuevo?'<em>Novedad</em>':''}</h4><p>${p.desc}</p><p class="a">${line(p)}</p></div>
       </li>`).join('')+'<li class="empty" hidden>Ningún plato de esta sección evita todo lo que has marcado.</li>';
   });
   const result=document.querySelector('[data-result]');
@@ -537,8 +537,7 @@ function churrosHoy(now){
       li.classList.toggle('hidden',hide); if(!hide) shown++;
       const on=!!(tr&&tr.length); if(on) traced++;
       li.querySelector('.star').hidden=!on;
-      const note=li.querySelector('.note'); note.hidden=!on;
-      note.innerHTML=on?'<span aria-hidden="true">*</span> Puede contener trazas de '+tr.join(', ').toLowerCase():'';
+      const trl=li.querySelector('.tr'); if(trl) trl.classList.toggle('marked',on);
     });
     document.querySelectorAll('[data-list]').forEach(ul=>{ul.querySelector('.empty').hidden=!!ul.querySelector('.item:not(.hidden)')});
     result.innerHTML=sel.length

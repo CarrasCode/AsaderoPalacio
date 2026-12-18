@@ -50,7 +50,7 @@ function initCarta(section) {
     el,
     dish: { alergenos: codes(el.dataset.a), trazas: codes(el.dataset.t) },
     star: el.querySelector('.carta-star'),
-    note: el.querySelector('[data-carta-note]')
+    traceLine: el.querySelector('[data-carta-traces]')
   }))
   const lists = [...section.querySelectorAll('[data-carta-list]')]
   const name = (a) => (t.ALLERGENS?.[a] ?? a).toLocaleLowerCase(lang)
@@ -59,21 +59,15 @@ function initCarta(section) {
     const selected = boxes.filter((b) => b.checked).map((b) => b.value)
     let shown = 0
     let traced = 0
-    for (const { el, dish, star: mark, note } of items) {
+    for (const { el, dish, star: mark, traceLine } of items) {
       const kind = classify(dish, selected)
       el.hidden = kind === 'hide'
       if (kind !== 'hide') shown++
       const traces = kind === 'traces'
       if (traces) traced++
       if (mark) mark.hidden = !traces
-      if (note) {
-        note.hidden = !traces
-        note.replaceChildren()
-        if (traces) {
-          const list = selected.filter((a) => dish.trazas.includes(a)).map(name)
-          note.append(star(), ' ', fill(t.TRACE_NOTE, { list: joinList(list, lang) }))
-        }
-      }
+      // Traces are said once (L33): the dish's own traces line gets the "*" and emphasis.
+      if (traceLine) traceLine.classList.toggle('is-marked', traces)
     }
     for (const list of lists) {
       const empty = list.querySelector('[data-carta-empty]')
