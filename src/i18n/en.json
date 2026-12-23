@@ -45,8 +45,11 @@
     "CLOSED_LABEL": "Closed",
     "CLOSED_TEXT": "We open {day} at {open}",
     "CLOSED_TODAY_TEXT": "Closed today · We open {day} at {open}",
+    "CLOSED_TEMPORARILY_TEXT": "Temporarily",
     "TOMORROW": "tomorrow",
     "ON_DAY": "{day}",
+    "ON_DATE": "{day} {date} {month}",
+    "MONTHS": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     "HOLIDAY": "{day} (public holiday)",
     "DAYS": [
       "Sunday",

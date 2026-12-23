@@ -66,6 +66,7 @@ La salida es estática, por lo que puedes desplegar en cualquier hosting de siti
 - Integraciones incluidas: `@astrojs/sitemap`.
 - Pruebas: `npm test` (aviso de horario y festivos, carta y filtro de alérgenos, galería, carrusel y dependencias).
 - Festivos y días cerrados: `src/data/festivos.ts` y `src/data/cerrados.ts` (instrucciones dentro de cada archivo).
+- Horario de Google: `node scripts/google-hours.mjs <respuesta.json>` convierte la respuesta de la API de Business Profile en `src/data/horario-google.ts` (generado, no editar). La descarga automática está pendiente de que Google apruebe el acceso; mientras tanto ese archivo no cambia nada. Solo afecta al aviso en vivo y a los churros: los textos fijos del horario están en `src/i18n/`.
 - Tema navideño (luces, nieve, gorro en el logo y felicitación con los días de cierre): aparece solo del 1 de diciembre al 6 de enero; las fechas están en `src/js/navidad.js` (`START` y `END`).
 - Linting y formateo con Prettier y ESLint están configurados en `package.json`.
 

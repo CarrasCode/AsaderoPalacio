@@ -1,0 +1,23 @@
+{
+  "name": "locations/123",
+  "openInfo": { "status": "OPEN" },
+  "regularHours": {
+    "periods": [
+      { "openDay": "FRIDAY", "openTime": { "hours": 8 }, "closeDay": "FRIDAY", "closeTime": { "hours": 16 } },
+      { "openDay": "SATURDAY", "openTime": { "hours": 8 }, "closeDay": "SATURDAY", "closeTime": { "hours": 16, "minutes": 30 } },
+      { "openDay": "SUNDAY", "openTime": { "hours": 8 }, "closeDay": "SUNDAY", "closeTime": { "hours": 16 } }
+    ]
+  },
+  "specialHours": {
+    "specialHourPeriods": [
+      { "startDate": { "year": 2027, "month": 1, "day": 16 }, "closed": true },
+      { "startDate": { "year": 2027, "month": 1, "day": 15 }, "closed": true },
+      {
+        "startDate": { "year": 2027, "month": 1, "day": 19 },
+        "openTime": { "hours": 9 },
+        "endDate": { "year": 2027, "month": 1, "day": 19 },
+        "closeTime": { "hours": 14 }
+      }
+    ]
+  }
+}
