@@ -18,8 +18,9 @@
 //   re-enabling it would jump) and, once the finger lifts and the scroll rests, it eases to
 //   the nearest photo.
 // - After a swipe it waits RESUME ms before advancing again.
-// - WAI-ARIA carousel: the section gets aria-roledescription, slides are labelled groups
-//   ("N de 12"), a polite live region announces only user-initiated changes (off while rotating).
+// - Accessibility: the section gets aria-roledescription; the photos stay a native list, which
+//   already gives their position (role="group" is not allowed on <li>); a polite live region
+//   announces only user-initiated changes (off while rotating).
 // Without JS the dots stay [hidden] and the gallery is the plain swipe rail.
 
 export const INTERVAL = 4000
@@ -144,9 +145,6 @@ export function initCarousel(gal) {
     clone = slides[0].cloneNode(true)
     clone.classList.remove('rv') // never waits for the reveal observer
     clone.classList.add('in')
-    clone.removeAttribute('role')
-    clone.removeAttribute('aria-roledescription')
-    clone.removeAttribute('aria-label')
     clone.setAttribute('aria-hidden', 'true')
     clone.inert = true
     clone.dataset.clone = ''
@@ -255,21 +253,6 @@ export function initCarousel(gal) {
     settleTimer = setTimeout(settle, 150)
   }
 
-  function labelSlides(on) {
-    track.setAttribute('role', on ? 'none' : 'list')
-    slides.forEach((li, k) => {
-      if (on) {
-        li.setAttribute('role', 'group')
-        li.setAttribute('aria-roledescription', t.SLIDE)
-        li.setAttribute('aria-label', fill(t.SLIDE_LABEL, { n: k + 1, total: n }))
-      } else {
-        li.removeAttribute('role')
-        li.removeAttribute('aria-roledescription')
-        li.removeAttribute('aria-label')
-      }
-    })
-  }
-
   function setMode(on) {
     if (on === s.carousel) {
       // Same mode (resize): keep the current photo aligned to the new width.
@@ -282,7 +265,6 @@ export function initCarousel(gal) {
     gal.classList.toggle('is-carousel', on)
     dotsBox.hidden = !on
     if (hintsBox) hintsBox.hidden = !on
-    labelSlides(on)
     if (on) {
       gal.setAttribute('aria-roledescription', t.CAROUSEL)
       index = rest = current()

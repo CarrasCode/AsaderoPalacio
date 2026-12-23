@@ -5,7 +5,7 @@
 // .is-pinned); only there each photo becomes a button that opens the lightbox.
 // Everywhere else: an automatic carousel without buttons (src/js/carrusel.js adds
 // .is-carousel and shows the [hidden] dots and side swipe hints over the photo; they only
-// indicate, so they are aria-hidden and the slide labels + live region do the
+// indicate, so they are aria-hidden and the native list + live region do the
 // accessibility job). Photos are plain figures there: tapping does nothing, the person
 // swipes; the rail itself is the one keyboard stop (arrow keys scroll it). Without JS: a
 // plain swipe rail with scroll-snap and no lightbox.
@@ -38,8 +38,6 @@ const total = photos.length
 const clientI18n = { COUNT: t.COUNT, OPEN: t.OPEN }
 const carouselI18n = {
   CAROUSEL: t.CAROUSEL,
-  SLIDE: t.SLIDE,
-  SLIDE_LABEL: t.SLIDE_LABEL,
   LIVE: t.LIVE
 }
 ---

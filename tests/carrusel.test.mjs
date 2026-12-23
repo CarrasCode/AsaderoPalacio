@@ -165,16 +165,21 @@ test('hints show only where a swipe can go: no back on the first photo, no forwa
   assert.deepEqual(hintState(0, 1), { prev: false, next: false })
 })
 
+// PageSpeed / axe aria-allowed-role: role="group" is not allowed on <li>. The photos stay a
+// native list, which already announces the position ("1 of 12").
+test('carousel keeps the photos as a native list, without role overrides', () => {
+  assert.match(read('components/Galeria.astro'), /<ul class='gal-track' role='list'/)
+  assert.doesNotMatch(read('js/carrusel.js'), /setAttribute\(\s*'role'/)
+})
+
 test('carousel strings exist in Spanish and English and unused control strings are gone', () => {
   const es = JSON.parse(read('i18n/es.json')).GALERIA
   const en = JSON.parse(read('i18n/en.json')).GALERIA
   assert.equal(es.CAROUSEL, 'carrusel')
-  assert.equal(es.SLIDE_LABEL, '{n} de {total}')
   assert.equal(es.LIVE, 'Foto {n} de {total}: {title}')
   assert.equal(en.CAROUSEL, 'carousel')
-  assert.equal(en.SLIDE_LABEL, '{n} of {total}')
   assert.equal(en.LIVE, 'Photo {n} of {total}: {title}')
-  for (const key of ['PAUSE', 'PLAY', 'GOTO', 'DOTS']) {
+  for (const key of ['PAUSE', 'PLAY', 'GOTO', 'DOTS', 'SLIDE', 'SLIDE_LABEL']) {
     assert.equal(es[key], undefined, `es ${key}`)
     assert.equal(en[key], undefined, `en ${key}`)
   }

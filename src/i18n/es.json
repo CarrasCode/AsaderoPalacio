@@ -109,8 +109,6 @@
     "NEXT": "Foto siguiente",
     "CLOSE": "Cerrar",
     "CAROUSEL": "carrusel",
-    "SLIDE": "foto",
-    "SLIDE_LABEL": "{n} de {total}",
     "LIVE": "Foto {n} de {total}: {title}",
     "PHOTOS": {
       "asador": {
