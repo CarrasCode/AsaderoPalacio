@@ -7,16 +7,25 @@ import Footer from '@/components/Footer.astro'
 import CallBar from '@/components/CallBar.astro'
 import { getI18n } from '@/i18n/app'
 import { getLocaleLinks } from '@/i18n/links'
+import { businessJsonLd, toInlineJson } from '@/js/negocio.js'
+import { madridNow } from '@/js/status.js'
 
 interface Props {
   title?: string
   description?: string
+  /** 404 page: not indexed, without canonical/alternates/share tags, nav links go to the home page. */
+  notFound?: boolean
 }
 
 const links = getLocaleLinks(Astro.currentLocale)
 const i18 = getI18n(links.current)
-const { title = i18.PAGE__TITLE, description = i18.PAGE__DESC } = Astro.props
+const { title = i18.PAGE__TITLE, description = i18.PAGE__DESC, notFound = false } = Astro.props
 const site = Astro.site ?? new URL('https://asaderopalacio.es')
+const canonical = new URL(Astro.url.pathname, site)
+// Open Graph locales (language_TERRITORY).
+const ogLocales = { es: 'es_ES', en: 'en_GB' }
+// 1200×630 JPEG: WhatsApp does not show every WebP.
+const ogImage = new URL('/images/og-pollo-asado.jpg', site)
 ---
 
 <!doctype html>
@@ -33,10 +42,38 @@ const site = Astro.site ?? new URL('https://asaderopalacio.es')
     <meta name='description' content={description} />
     <meta name='theme-color' content='#681515' />
     <link rel='icon' type='image/x-icon' href='/images/favicon.ico' />
-    <link rel='canonical' href={new URL(Astro.url.pathname, site)} />
-    <link rel='alternate' hreflang='es' href={new URL(links.alternates.es, site)} />
-    <link rel='alternate' hreflang='en' href={new URL(links.alternates.en, site)} />
-    <link rel='alternate' hreflang='x-default' href={new URL(links.alternates.es, site)} />
+    {
+      notFound ? (
+        <meta name='robots' content='noindex' />
+      ) : (
+        <>
+          <link rel='canonical' href={canonical} />
+          <link rel='alternate' hreflang='es' href={new URL(links.alternates.es, site)} />
+          <link rel='alternate' hreflang='en' href={new URL(links.alternates.en, site)} />
+          <link rel='alternate' hreflang='x-default' href={new URL(links.alternates.es, site)} />
+          <meta property='og:type' content='website' />
+          <meta property='og:site_name' content='Asadero Palacio' />
+          <meta property='og:title' content={title} />
+          <meta property='og:description' content={description} />
+          <meta property='og:url' content={canonical} />
+          <meta property='og:locale' content={ogLocales[links.current]} />
+          <meta property='og:locale:alternate' content={ogLocales[links.other]} />
+          <meta property='og:image' content={ogImage} />
+          <meta property='og:image:type' content='image/jpeg' />
+          <meta property='og:image:width' content='1200' />
+          <meta property='og:image:height' content='630' />
+          <meta property='og:image:alt' content={i18.HERO__PHOTO_ALT} />
+          <meta name='twitter:card' content='summary_large_image' />
+          <script
+            type='application/ld+json'
+            is:inline
+            set:html={toInlineJson(
+              businessJsonLd({ url: canonical.href, image: ogImage.href, ymd: madridNow().ymd })
+            )}
+          />
+        </>
+      )
+    }
     <link
       rel='preload'
       href='/fonts/lora-latin-700-normal.woff2'
@@ -49,7 +86,7 @@ const site = Astro.site ?? new URL('https://asaderopalacio.es')
   </head>
   <body>
     <a class='skip' href='#inicio'>{i18.SKIP}</a>
-    <Header />
+    <Header sectionBase={notFound ? links.home : ''} />
     <main id='inicio'>
       <slot />
     </main>

@@ -2,7 +2,13 @@
 import { getI18n } from '@/i18n/app'
 import { getLocaleLinks } from '@/i18n/links'
 
+interface Props {
+  /** Home URL to put before the #section links; empty on the home page itself. */
+  sectionBase?: string
+}
+
 // Single page: every nav link is a section of the current-language home page.
+const { sectionBase = '' } = Astro.props
 const links = getLocaleLinks(Astro.currentLocale)
 const i18 = getI18n(links.current)
 
@@ -17,7 +23,7 @@ const nav = [
 
 <header class='top' id='top'>
   <div class='wrap'>
-    <a class='logo' href='#inicio' aria-label={i18.NAV__HOME}>
+    <a class='logo' href={`${sectionBase}#inicio`} aria-label={i18.NAV__HOME}>
       <span data-logo-hat>
         <img src='/images/logo-300.webp' alt={i18.LOGO__ALT} width='300' height='137' />
       </span>
@@ -46,7 +52,7 @@ const nav = [
       <ul>
         {nav.map((item) => (
           <li>
-            <a href={item.href}>{item.label}</a>
+            <a href={`${sectionBase}${item.href}`}>{item.label}</a>
           </li>
         ))}
         <li>
