@@ -220,6 +220,8 @@ html:not(.js) .carta-filter {
   color: var(--granate);
   font-weight: 700;
   white-space: nowrap;
+  /* 44px+ tap area; inline padding does not move the line */
+  padding-block: 0.65rem;
 }
 
 @media (max-width: 900px) {

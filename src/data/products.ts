@@ -202,8 +202,8 @@ export const productos: Product[] = [
     image: '/images/galeria/alioli.webp',
     category: 'Frio',
     description: {
-      es: 'Salsa alioli poco picante hecha con ajo y aceite',
-      en: 'Mild aioli sauce made with garlic and oil'
+      es: 'Salsa alioli poco picante hecha con leche, ajo y aceite',
+      en: 'Mild aioli sauce made with milk, garlic and oil'
     },
     alergenos: ['Lacteos']
   }

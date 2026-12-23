@@ -110,6 +110,8 @@ export function initCarousel(gal) {
     const h = hintState(index, n)
     hintPrev?.classList.toggle('is-off', !h.prev)
     hintNext?.classList.toggle('is-off', !h.next)
+    // The hints hug the current photo, whose width depends on its ratio (galeria.css).
+    hintsBox?.style.setProperty('--ar', slides[index].style.getPropertyValue('--ar'))
   }
 
   function sync() {

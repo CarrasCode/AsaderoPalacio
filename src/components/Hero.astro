@@ -3,6 +3,15 @@ import Status from '@/components/Status.astro'
 import { getI18n } from '@/i18n/app'
 
 const i18 = getI18n(Astro.currentLocale ?? 'es')
+// "Encargar · 958 78 13 60": one line on desktop, word over number on mobile.
+const [ctaWord, ctaPhone] = i18.HERO__CTA_MAIN.split(' · ')
+// Mobile: the photo spans the gutters (cover crops only its height). 3x phones are asked for
+// 2x, which looks the same and stays on the small file. Desktop: always the full photo.
+const photoSizes = [
+  '(max-width: 560px) and (min-resolution: 2.5dppx) calc((100vw - 2.5rem) * 0.67)',
+  '(max-width: 900px) calc(100vw - 2.5rem)',
+  '1046px'
+].join(', ')
 ---
 
 <section class='hero' aria-labelledby='hero-title'>
@@ -11,8 +20,8 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
       <img
         data-hero-logo
         src='/images/logo-900.webp'
-        srcset='/images/logo-900.webp 900w, /images/logo.webp 1739w'
-        sizes='(max-width: 560px) min(78vw, 320px), clamp(260px, min(30vw, 44vh), 460px)'
+        srcset='/images/logo-600.webp 600w, /images/logo-900.webp 900w, /images/logo.webp 1739w'
+        sizes='(max-width: 560px) min(78vw, 300px, 36vh), clamp(260px, min(30vw, 44vh), 460px)'
         alt={i18.LOGO__ALT}
         width='900'
         height='411'
@@ -33,7 +42,7 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
           ><path
             d='M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z'
           ></path></svg
-        >{i18.HERO__CTA_MAIN}
+        ><span><span class='cta-word'>{ctaWord}<span class='cta-sep'> · </span></span>{ctaPhone}</span>
       </a>
       <a class='btn btn-line' href='tel:+34644473827'>{i18.HERO__CTA_ALT}</a>
     </div>
@@ -41,6 +50,8 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
   <figure class='hero-photo'>
     <img
       src='/images/galeria/Pollo%20Asado.webp'
+      srcset='/images/pollo-asado-800.webp 800w, /images/galeria/Pollo%20Asado.webp 1046w'
+      sizes={photoSizes}
       alt={i18.HERO__PHOTO_ALT}
       width='1046'
       height='765'
@@ -136,8 +147,37 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
       min-height: 0;
     }
     /* Name first, then a smaller photo inside the page gutters. */
+    /* Compact, so both phones clear the fixed call bar on the first screen. */
     .hero-copy {
-      padding-bottom: 2rem;
+      padding-block: 1.25rem;
+      gap: 0.8rem;
+    }
+    .hero-logo {
+      margin-bottom: 0;
+    }
+    .lede {
+      font-size: 1.05rem;
+      line-height: 1.45;
+    }
+    /* Two equal buttons side by side: word over number, and the second number. */
+    .ctas {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      width: min(100%, 26rem);
+    }
+    .ctas .btn {
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.4rem 0.5rem;
+      white-space: nowrap;
+    }
+    .cta-word {
+      display: block;
+      font-size: 0.85rem;
+    }
+    .cta-sep {
+      display: none;
     }
     .hero-photo {
       width: var(--wrap);
@@ -153,10 +193,10 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
   }
   @media (max-width: 560px) {
     .hero-logo {
-      width: min(78vw, 320px);
+      width: min(78vw, 300px, 36vh);
     }
     h1 {
-      font-size: 2.4rem;
+      font-size: clamp(1.9rem, 10vw, 2.2rem);
     }
   }
 </style>

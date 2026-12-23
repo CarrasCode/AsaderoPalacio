@@ -173,7 +173,19 @@
 /* Swipe hints (L31): a slim chevron tab hugging each side of the photo, on the same soft
    --tinta-40 pill as the dots, so it reads as "more this way", not as a button. Decorative
    only (aria-hidden, no taps: swipes go through to the photo). Hidden on the side a swipe
-   cannot go (no back on the first photo, no forward on the last: swipes do not loop). */
+   cannot go (no back on the first photo, no forward on the last: swipes do not loop).
+   --hint-x = distance from the stage side to the photo: a 16:9 photo by default; on wide
+   screens the real width of the current photo (--ar, set by src/js/carrusel.js), because
+   there a portrait photo leaves the hints far away. */
+.gal-hints {
+  --hint-ar: 1.7778;
+  --hint-x: calc(50% - min(var(--ph) * var(--hint-ar), 100% - 2 * var(--pad)) / 2);
+}
+@media (min-width: 901px) {
+  .gal-hints {
+    --hint-ar: var(--ar, 1.7778);
+  }
+}
 .gal-hint {
   position: absolute;
   top: calc(var(--ph) / 2);
@@ -189,11 +201,11 @@
   pointer-events: none;
 }
 .gal-hint[data-car-hint='prev'] {
-  left: var(--pad);
+  left: var(--hint-x);
   border-radius: 0 var(--r-pill) var(--r-pill) 0;
 }
 .gal-hint[data-car-hint='next'] {
-  right: var(--pad);
+  right: var(--hint-x);
   border-radius: var(--r-pill) 0 0 var(--r-pill);
 }
 .gal-hint.is-off {
@@ -377,6 +389,9 @@
   .gal-dots span,
   .gal-hint {
     transition: opacity 0.3s var(--ease-out);
+  }
+  .gal-hint {
+    transition-property: opacity, left, right;
   }
   @supports (animation-timeline: view()) {
     /* Vertical scroll drives the strip while the section is pinned. */

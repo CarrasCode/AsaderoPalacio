@@ -150,6 +150,9 @@
 .visita-card dd a:hover {
   text-decoration: underline;
 }
+.visita-card .btn {
+  justify-content: center;
+}
 
 /* ---------- Desktop scale (≥901px) ----------
    Photos share --media-h (global.css) with the pinned gallery's cap, so after the gallery
