@@ -87,6 +87,7 @@ function addSnow() {
   if (!ctx) return
   document.body.append(canvas)
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  const lightSections = [...document.querySelectorAll('.carta, .churros')]
   let width = 0
   let height = 0
   let flakes = []
@@ -109,18 +110,21 @@ function addSnow() {
     const dt = Math.min((time - last) / 1000, 0.05)
     last = time
     ctx.clearRect(0, 0, width, height)
+    const light = lightSections.map((el) => el.getBoundingClientRect())
     for (const f of flakes) {
       f.y += f.speed * dt
       if (f.y > height + 5) {
         f.y = -5
         f.x = random(0, width)
       }
-      ctx.globalAlpha = f.alpha
-      ctx.beginPath()
       const x = f.x + Math.sin(time / 1800 + f.phase) * f.sway
-      ctx.arc(x, f.y, f.r, 0, Math.PI * 2)
+      // White alone is lost on cream: there the flake is bigger, opaque and outlined.
+      const onLight = light.some((box) => f.y >= box.top && f.y < box.bottom)
+      ctx.globalAlpha = onLight ? Math.min(1, f.alpha + 0.35) : f.alpha
+      ctx.beginPath()
+      ctx.arc(x, f.y, onLight ? f.r + 0.8 : f.r, 0, Math.PI * 2)
       ctx.fill()
-      ctx.stroke()
+      if (onLight) ctx.stroke()
     }
     frame = requestAnimationFrame(tick)
   }
@@ -133,9 +137,8 @@ function addSnow() {
     canvas.height = height * ratio
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
     ctx.fillStyle = '#fffdf6'
-    // Thin garnet rim: invisible on the garnet sections, outlines the flake on light ones.
-    ctx.strokeStyle = 'rgb(104 21 21 / 45%)'
-    ctx.lineWidth = 0.8
+    ctx.strokeStyle = '#7f9db0'
+    ctx.lineWidth = 1.4
     // Mobile browsers change only the height when their bar hides: keep the same flakes.
     if (width !== oldWidth) {
       flakes = Array.from({ length: width < 560 ? 20 : 45 }, createFlake)
