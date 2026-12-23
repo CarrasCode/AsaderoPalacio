@@ -1,0 +1,105 @@
+/* Christmas theme (1 December to 6 January). The elements are added by src/js/navidad.js;
+   the rest of the year these rules match nothing. Purely decorative: never takes clicks. */
+.xmas-hat,
+.xmas-lights,
+.xmas-snow {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Hat resting on the "O" of the logo; percentages follow the logo size. */
+.xmas-hat {
+  left: 83.5%;
+  top: 20%;
+  width: 17%;
+  transform: rotate(14deg);
+}
+.xmas-hat svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.xmas-lights {
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.xmas-lights svg {
+  flex: 0 0 200px;
+  width: 200px;
+  height: 64px;
+  overflow: visible;
+}
+.xmas-lights .wire {
+  fill: none;
+  stroke: #1d2b1c;
+  stroke-width: 2.5;
+}
+.xmas-lights .cap {
+  fill: #1d2b1c;
+}
+.xmas-lights .glow {
+  opacity: 0.45;
+}
+@media (max-width: 560px) {
+  .xmas-lights svg {
+    flex-basis: 150px;
+    width: 150px;
+    height: 48px;
+  }
+}
+/* Every other bulb lights up in turn: 1.2s even, 1.2s odd. Reduced motion: all stay on. */
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-lights .light {
+    animation: xmas-blink 2.4s ease-in-out infinite;
+  }
+  .xmas-lights .light-odd {
+    animation-delay: -1.2s;
+  }
+}
+@keyframes xmas-blink {
+  0%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  90% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Over the page content, under the header (10) and the mobile call bar (20). */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+}
+.xmas-snow[hidden] {
+  display: none;
+}
+
+/* Greeting under the opening status. */
+.xmas-greeting:not([hidden]) {
+  display: grid;
+  gap: 0.2rem;
+}
+.xmas-greeting em {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--oro);
+}
+.xmas-greeting span {
+  font-size: 0.95rem;
+  text-wrap: balance;
+  color: var(--arena);
+}

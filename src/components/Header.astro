@@ -18,7 +18,9 @@ const nav = [
 <header class='top' id='top'>
   <div class='wrap'>
     <a class='logo' href='#inicio' aria-label={i18.NAV__HOME}>
-      <img src='/images/logo-300.webp' alt={i18.LOGO__ALT} width='300' height='137' />
+      <span data-logo-hat>
+        <img src='/images/logo-300.webp' alt={i18.LOGO__ALT} width='300' height='137' />
+      </span>
     </a>
     <button
       class='menu-btn'
@@ -85,6 +87,10 @@ const nav = [
   .logo {
     display: block;
     padding-block: 0.625rem;
+  }
+  .logo span {
+    position: relative;
+    display: block;
   }
   .logo img {
     width: 148px;

@@ -7,21 +7,26 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
 
 <section class='hero' aria-labelledby='hero-title'>
   <div class='hero-copy'>
-    <img
-      class='hero-logo'
-      data-hero-logo
-      src='/images/logo-900.webp'
-      srcset='/images/logo-900.webp 900w, /images/logo.webp 1739w'
-      sizes='(max-width: 560px) min(78vw, 320px), clamp(260px, min(30vw, 44vh), 460px)'
-      alt={i18.LOGO__ALT}
-      width='900'
-      height='411'
-      loading='eager'
-    />
+    <span class='hero-logo' data-logo-hat>
+      <img
+        data-hero-logo
+        src='/images/logo-900.webp'
+        srcset='/images/logo-900.webp 900w, /images/logo.webp 1739w'
+        sizes='(max-width: 560px) min(78vw, 320px), clamp(260px, min(30vw, 44vh), 460px)'
+        alt={i18.LOGO__ALT}
+        width='900'
+        height='411'
+        loading='eager'
+      />
+    </span>
     <p class='eyebrow'>{i18.HERO__EYEBROW}</p>
     <h1 id='hero-title'>{i18.HERO__TITLE} <em>{i18.HERO__TITLE_EM}</em></h1>
     <p class='lede'>{i18.HERO__LEDE}</p>
     <Status />
+    <p class='xmas-greeting' data-xmas-greeting hidden>
+      <em>{i18.XMAS__GREETING}</em>
+      <span data-xmas-closed>{i18.XMAS__CLOSED}</span>
+    </p>
     <div class='ctas'>
       <a class='btn btn-oro' href='tel:+34958781360'>
         <svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'
@@ -48,6 +53,7 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
 
 <style>
   .hero {
+    position: relative;
     display: grid;
     /* Two equal halves split at the page centre: the centred copy sits in the middle of the
        granate half and the info strip's middle cell lines up under the split. */
@@ -70,9 +76,14 @@ const i18 = getI18n(Astro.currentLocale ?? 'es')
     gap: 1.4rem;
   }
   .hero-logo {
+    position: relative;
     width: clamp(260px, min(30vw, 44vh), 460px);
-    height: auto;
     margin-bottom: 0.4rem;
+  }
+  .hero-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
     filter: drop-shadow(0 6px 18px var(--tinta-40));
   }
   h1 {

@@ -2,6 +2,7 @@
 // Single page shared by / (ES) and /en/ (EN). Header, footer and the mobile call bar
 // come from the Layout. Scroll animations: src/styles/motion.css + src/js/reveal.js.
 import '@/styles/motion.css'
+import '@/styles/navidad.css'
 import Layout from '@/layouts/Layout.astro'
 import Hero from '@/components/Hero.astro'
 import InfoStrip from '@/components/InfoStrip.astro'
@@ -24,4 +25,6 @@ import Visita from '@/components/Visita.astro'
 
 <script>
   import '../js/reveal.js'
+  import { decorate, isChristmas } from '../js/navidad.js'
+  if (isChristmas()) decorate()
 </script>
