@@ -73,7 +73,10 @@ La build genera `dist/404.html` para las direcciones que no existen. El servidor
 - Integraciones incluidas: `@astrojs/sitemap`.
 - Pruebas: `npm test` (aviso de horario y festivos, carta y filtro de alérgenos, galería, carrusel, datos para Google, imágenes y dependencias).
 - Festivos y días cerrados: `src/data/festivos.ts` y `src/data/cerrados.ts` (instrucciones dentro de cada archivo).
-- Horario de Google: `node scripts/google-hours.mjs <respuesta.json>` convierte la respuesta de la API de Business Profile en `src/data/horario-google.ts` (generado, no editar). La descarga automática está pendiente de que Google apruebe el acceso; mientras tanto ese archivo no cambia nada. Solo afecta al aviso en vivo, a los churros y al JSON-LD: los textos fijos del horario están en `src/i18n/`.
+- Horario de Google: `.github/workflows/horario.yml` lee cada madrugada el horario de la ficha (solo lectura) y, si ha cambiado, guarda `src/data/horario-google.ts` (generado, no editar) y publica la web. Si algo falla, se queda el horario anterior. Para no esperar: _Actions > Horario de Google > Run workflow_.
+  - Solo afecta al aviso en vivo, a los churros y al JSON-LD: los textos fijos del horario están en `src/i18n/`.
+  - Usa los secretos `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y `GOOGLE_REFRESH_TOKEN` del repositorio. Si Google retira el permiso (`invalid_grant`), ejecuta `node scripts/google-auth.mjs`, acepta con la cuenta que administra la ficha y actualiza `GOOGLE_REFRESH_TOKEN`.
+  - Proyecto de Google Cloud: `whatsapp-rewind-devices` (358756887472, «Asadero API Horario OK»). El acceso a la API está aprobado solo para ese proyecto: no lo borres.
 - Tema navideño (luces, nieve, gorro en el logo y felicitación con los días de cierre): aparece solo del 1 de diciembre al 6 de enero; las fechas están en `src/js/navidad.js` (`START` y `END`).
 - Linting y formateo con Prettier y ESLint están configurados en `package.json`.
 
