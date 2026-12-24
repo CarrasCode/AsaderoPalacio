@@ -41,6 +41,14 @@ test('the texts follow the weekly hours of Google', () => {
   assert.deepEqual(lines(CHURROS, noSunday), ['Sábados y festivos, 8:30–12:00'])
 })
 
+test('the churros text follows the breakfast hours of Google', () => {
+  const both = google({ breakfast: week({ 6: h(8, 12), 0: h(8, 12) }) })
+  assert.deepEqual(lines(CHURROS, both), ['Sábados, domingos y festivos, 8:30–12:00'])
+  const different = google({ breakfast: week({ 6: h(9, 12), 0: h(9, 13) }) })
+  assert.deepEqual(lines(CHURROS, different), ['Sábados, 9:00–12:00', 'Domingos y festivos, 9:00–13:00'])
+  assert.deepEqual(lines(SHOP, both), ['Viernes a domingo y festivos, 8:30–16:00'])
+})
+
 test('holidays open with the usual hours of Google, not with fixed ones', () => {
   const g = google({ weekly: week({ 5: h(9, 15), 6: h(9, 15), 0: h(9, 15) }) })
   // 2027-02-03 is a Wednesday and a local holiday.

@@ -33,7 +33,7 @@ test('reads the location with a fresh access token and never writes to Google', 
   })
   const url = new URL(calls[1].url)
   assert.equal(url.origin + url.pathname, 'https://mybusinessbusinessinformation.googleapis.com/v1/locations/123')
-  assert.equal(url.searchParams.get('readMask'), 'name,regularHours,specialHours,openInfo')
+  assert.equal(url.searchParams.get('readMask'), 'name,regularHours,specialHours,moreHours,openInfo')
   assert.equal(calls[1].method ?? 'GET', 'GET')
   assert.equal(calls[1].headers.authorization, 'Bearer abc')
 })

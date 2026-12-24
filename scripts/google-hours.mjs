@@ -1,5 +1,5 @@
 // Turns a Google Business Profile location (Business Information API v1, fields
-// regularHours, specialHours and openInfo) into src/data/horario-google.ts, the data the
+// regularHours, specialHours, moreHours and openInfo) into src/data/horario-google.ts, the data the
 // live status uses. On any error the previous file is kept.
 //
 // Usage: node scripts/google-hours.mjs <location.json> [output file]
@@ -28,19 +28,26 @@ function isoDate({ year, month, day } = {}) {
   return ymd
 }
 
-/** Google location → { temporarilyClosed, weekly: 7 days from Sunday, special: by date }. */
-export function convert(location) {
-  const periods = location?.regularHours?.periods
-  if (!periods?.length) throw new Error('Google sent no regular hours')
-
-  const weekly = Array(7).fill(null)
+/** Google periods → 7 days from Sunday (null = no hours that day). */
+function week(periods) {
+  const days = Array(7).fill(null)
   for (const p of periods) {
     const day = DAYS.indexOf(p.openDay)
     if (day < 0) throw new Error(`Google sent an unknown day (${p.openDay})`)
     if (p.closeDay !== p.openDay) throw new Error(`Google sent overnight hours for ${p.openDay}`)
-    if (weekly[day]) throw new Error(`Google sent more than one period for ${p.openDay}`)
-    weekly[day] = hours(p, p.openDay)
+    if (days[day]) throw new Error(`Google sent more than one period for ${p.openDay}`)
+    days[day] = hours(p, p.openDay)
   }
+  return days
+}
+
+/** Google location → { temporarilyClosed, weekly, special: by date, breakfast: weekly or null }. */
+export function convert(location) {
+  const periods = location?.regularHours?.periods
+  if (!periods?.length) throw new Error('Google sent no regular hours')
+
+  const weekly = week(periods)
+  const breakfast = location.moreHours?.find((m) => m.hoursTypeId === 'BREAKFAST')?.periods
 
   const special = new Map()
   for (const p of location.specialHours?.specialHourPeriods ?? []) {
@@ -53,7 +60,8 @@ export function convert(location) {
   return {
     temporarilyClosed: location.openInfo?.status === 'CLOSED_TEMPORARILY',
     weekly,
-    special: Object.fromEntries([...special].sort(([a], [b]) => a.localeCompare(b)))
+    special: Object.fromEntries([...special].sort(([a], [b]) => a.localeCompare(b))),
+    breakfast: breakfast?.length ? week(breakfast) : null
   }
 }
 
@@ -68,12 +76,15 @@ const HEADER = `/**
  *   (null = cerrado). Si weekly entero es null, se usa el horario de src/js/status.js.
  * - special: días especiales por fecha (null = cerrado). Mandan sobre weekly y sobre
  *   festivos.ts, pero nunca abren un día de cerrados.ts.
+ * - breakfast: horario de «Desayuno» de la ficha, que es el de los churros (null = el de
+ *   src/js/status.js).
  */
 export type Horas = { open: number; close: number } | null
 export type HorarioGoogle = {
   temporarilyClosed: boolean
   weekly: Horas[] | null
   special: Record<string, Horas>
+  breakfast?: Horas[] | null
 }
 
 `

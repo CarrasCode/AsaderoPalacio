@@ -3,7 +3,7 @@
 // the next closure (computed in the browser, with the Madrid date). Pure functions.
 import { FESTIVOS } from '../data/festivos.ts'
 import { HORARIO_GOOGLE } from '../data/horario-google.ts'
-import { CLOSED, SHOP, addDays, dayOfWeek, fill, hhmm, hoursOn, isClosedDay, madridNow, usualHours } from './status.js'
+import { CLOSED, SHOP, addDays, churrosHours, dayOfWeek, fill, hhmm, hoursOn, isClosedDay, madridNow, usualHours } from './status.js'
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0]
 const HOLIDAY = 'holiday'
@@ -12,11 +12,7 @@ const HOLIDAY = 'holiday'
 function hoursOf(rule, day, google) {
   const week = google.weekly ?? Array.from({ length: 7 }, (_, d) => (SHOP.days.includes(d) ? SHOP : null))
   const shop = day === HOLIDAY ? usualHours(google) : week[day]
-  if (rule === SHOP || !shop) return shop
-  if (day !== HOLIDAY && !rule.days.includes(day)) return null
-  const open = Math.max(rule.open, shop.open)
-  const close = Math.min(rule.close, shop.close)
-  return open < close ? { open, close } : null
+  return rule === SHOP ? shop : churrosHours(day, day === HOLIDAY, shop, google)
 }
 
 /** 'Viernes a domingo y festivos': three or more days in a row become a range. */

@@ -8,7 +8,7 @@ import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const FIELDS = 'name,regularHours,specialHours,openInfo'
+const FIELDS = 'name,regularHours,specialHours,moreHours,openInfo'
 const TIMEOUT_MS = 30_000
 
 export async function downloadLocation(env, fetch = globalThis.fetch) {

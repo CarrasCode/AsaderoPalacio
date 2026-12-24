@@ -29,11 +29,36 @@ test('convert: weekly hours, special dates (sorted) and temporary closure', () =
   assert.deepEqual(data, {
     temporarilyClosed: false,
     weekly: [h(8, 16), null, null, null, null, h(8, 16), h(8, 16.5)],
-    special: { '2027-01-15': null, '2027-01-16': null, '2027-01-19': h(9, 14) }
+    special: { '2027-01-15': null, '2027-01-16': null, '2027-01-19': h(9, 14) },
+    breakfast: null
   })
   assert.deepEqual(Object.keys(data.special), ['2027-01-15', '2027-01-16', '2027-01-19'])
   assert.equal(convert({ ...sample(), openInfo: { status: 'CLOSED_TEMPORARILY' } }).temporarilyClosed, true)
   assert.deepEqual(convert({ ...sample(), specialHours: undefined }).special, {})
+})
+
+test('convert: the breakfast hours of Google are the churros hours', () => {
+  const day = (openDay, open, close) => ({ openDay, openTime: { hours: open }, closeDay: openDay, closeTime: { hours: close } })
+  const moreHours = [
+    { hoursTypeId: 'KITCHEN', periods: [day('FRIDAY', 9, 15)] },
+    { hoursTypeId: 'BREAKFAST', periods: [day('SUNDAY', 8, 12), day('SATURDAY', 9, 13)] }
+  ]
+  assert.deepEqual(convert({ ...sample(), moreHours }).breakfast, [h(8, 12), null, null, null, null, null, h(9, 13)])
+  assert.equal(convert({ ...sample(), moreHours: moreHours.slice(0, 1) }).breakfast, null)
+  assert.equal(convert({ ...sample(), moreHours: [{ hoursTypeId: 'BREAKFAST' }] }).breakfast, null)
+  moreHours[1].periods.push(day('SUNDAY', 13, 14))
+  assert.throws(() => convert({ ...sample(), moreHours }), /more than one period for SUNDAY/)
+})
+
+test('churros follow the breakfast hours of Google', () => {
+  const week = [h(8, 13), null, null, null, null, null, h(9, 12)]
+  const g = { temporarilyClosed: false, weekly: null, special: { '2027-01-16': null }, breakfast: week }
+  assert.equal(c('2027-01-10T12:30:00+01:00', g), 'Hoy hay churros hasta las 13:00')
+  assert.equal(c('2027-01-10T08:10:00+01:00', g), 'Hoy hay churros desde las 8:30') // never before the shop opens
+  assert.equal(c('2027-01-10T14:00:00+01:00', g), 'Próximos churros: el domingo 17 de enero a las 8:30') // the 16th is closed
+  assert.equal(c('2027-02-03T10:00:00+01:00', g), 'Hoy hay churros hasta las 13:00') // holiday on a Wednesday
+  const friday = { ...g, breakfast: [null, null, null, null, null, h(9, 12), null] }
+  assert.equal(c('2027-01-14T10:00:00+01:00', friday), 'Próximos churros: mañana a las 9:00')
 })
 
 test('convert rejects data the site cannot show', () => {
@@ -122,5 +147,5 @@ test('temporarily closed on Google', () => {
 
 test('the repository keeps no Google data: only the neutral default', async () => {
   const source = read('../src/data/horario-google.ts')
-  assert.match(source, /HORARIO_GOOGLE: HorarioGoogle = \{\s*"temporarilyClosed": false,\s*"weekly": null,\s*"special": \{\}\s*\}\s*$/)
+  assert.match(source, /HORARIO_GOOGLE: HorarioGoogle = \{\s*"temporarilyClosed": false,\s*"weekly": null,\s*"special": \{\},\s*"breakfast": null\s*\}\s*$/)
 })
