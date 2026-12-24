@@ -77,3 +77,12 @@ jobs:
           port: ${{ secrets.DEPLOY_PORT }}
           source: 'dist/'
           target: ${{secrets.DEPLOY_PATH}}
+
+      - name: Note the published hours
+        run: cp src/data/horario-google.ts horario-publicado.ts
+
+      - name: Save the published hours
+        uses: actions/cache/save@v4
+        with:
+          path: horario-publicado.ts
+          key: publicado-${{ github.run_id }}-${{ github.run_attempt }}
