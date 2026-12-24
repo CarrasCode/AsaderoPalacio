@@ -15,10 +15,14 @@ const ATTEMPTS = 3
 const PAUSE_MS = 20_000
 const TIMEOUT_MS = 20_000
 const CERTIFICATE_DAYS = 10
+// GitHub disables the scheduled tasks of a public repository after 60 days without activity.
+const INACTIVITY_DAYS = 60
+const INACTIVITY_WARNING = 10
 const RECOVERED = {
   web: 'La web vuelve a funcionar.',
   certificado: 'El certificado ya está renovado.',
-  horario: 'El horario de Google vuelve a sincronizarse.'
+  horario: 'El horario de Google vuelve a sincronizarse.',
+  actividad: 'El repositorio vuelve a tener actividad.'
 }
 
 export function originProblem({ status, body }) {
@@ -43,6 +47,15 @@ export function syncProblem(runs, told = false) {
   const failed = (runs ?? []).slice(0, 2).map((r) => r.conclusion !== 'success')
   const problem = told ? failed[0] !== false : failed.length > 1 && failed.every(Boolean)
   return problem ? 'El horario de Google no se sincroniza (dos fallos seguidos). La web conserva el último horario.' : null
+}
+
+/** `lastCommit`: date of the newest commit, or null when GitHub did not answer. */
+export function activityProblem(lastCommit, now = new Date(), told = false) {
+  if (!lastCommit) return told ? 'GitHub parará pronto las tareas automáticas.' : null
+  const left = INACTIVITY_DAYS - Math.floor((now - new Date(lastCommit)) / 86_400_000)
+  if (left > INACTIVITY_WARNING) return null
+  const when = left > 0 ? `en ${left} ${left === 1 ? 'día' : 'días'}` : 'en cualquier momento'
+  return `GitHub parará ${when} la sincronización del horario y esta vigilancia, por falta de actividad en el repositorio. Hace falta publicar algún cambio.`
 }
 
 /** Messages to send: problems that were not in `before` (keys) and the ones that ended. */
@@ -108,13 +121,19 @@ const readOrigin = (host) =>
 
 const readPublic = () => fetch(`https://${DOMAIN}/`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
 
-async function readSyncRuns({ GITHUB_REPOSITORY, GITHUB_TOKEN }) {
-  const response = await fetch(
-    `https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/horario.yml/runs?status=completed&per_page=2`,
-    { headers: { authorization: `Bearer ${GITHUB_TOKEN}` }, signal: AbortSignal.timeout(TIMEOUT_MS) }
-  )
-  if (!response.ok) throw new Error(`GitHub did not list the sync runs (${response.status})`)
-  return (await response.json()).workflow_runs
+/** Answer of the GitHub API about this repository, or null (with a log line) when it fails. */
+async function readGitHub(path, { GITHUB_REPOSITORY, GITHUB_TOKEN }) {
+  try {
+    const response = await fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}/${path}`, {
+      headers: { authorization: `Bearer ${GITHUB_TOKEN}` },
+      signal: AbortSignal.timeout(TIMEOUT_MS)
+    })
+    if (!response.ok) throw new Error(`status ${response.status}`)
+    return await response.json()
+  } catch (error) {
+    console.error(`GitHub did not answer ${path} (${error.message})`)
+    return null
+  }
 }
 
 async function main([stateFile], env) {
@@ -123,12 +142,11 @@ async function main([stateFile], env) {
   if (!env.DEPLOY_HOST) throw new Error('Missing DEPLOY_HOST')
   const before = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : []
   const site = await siteProblems({ origin: () => readOrigin(env.DEPLOY_HOST), public: readPublic }, before)
-  const runs = await readSyncRuns(env).catch((error) => {
-    console.error(error.message)
-    return null
-  })
-  const horario = syncProblem(runs, before.includes('horario'))
-  const now = { ...site, ...(horario && { horario }) }
+  const runs = await readGitHub('actions/workflows/horario.yml/runs?status=completed&per_page=2', env)
+  const horario = syncProblem(runs?.workflow_runs ?? null, before.includes('horario'))
+  const commits = await readGitHub('commits?sha=main&per_page=1', env)
+  const actividad = activityProblem(commits?.[0]?.commit.committer.date, new Date(), before.includes('actividad'))
+  const now = { ...site, ...(horario && { horario }), ...(actividad && { actividad }) }
   const messages = changes(before, now)
   if (messages.length) await sendTelegram(`${messages.join('\n')}\nhttps://${DOMAIN}`, env)
   // Saved only after Telegram accepted it: otherwise the next run tries again.

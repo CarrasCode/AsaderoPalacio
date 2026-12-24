@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { certificateProblem, changes, originProblem, publicProblem, sendTelegram, siteProblems, syncProblem, withRetries } from '../scripts/vigilancia.mjs'
+import { activityProblem, certificateProblem, changes, originProblem, publicProblem, sendTelegram, siteProblems, syncProblem, withRetries } from '../scripts/vigilancia.mjs'
 
 const NOW = new Date('2027-01-10T12:00:00Z')
 const page = { status: 200, body: '<title>Asadero Palacio</title>', validTo: 'Mar 1 00:00:00 2027 GMT' }
@@ -32,6 +32,17 @@ test('the hours sync is reported after two failures in a row, not after one', ()
   // GitHub did not answer: nothing new is known.
   assert.equal(syncProblem(null), null)
   assert.match(syncProblem(null, true), /horario/)
+})
+
+test('warns ten days before GitHub stops the scheduled tasks for inactivity', () => {
+  assert.equal(activityProblem('2026-11-22T12:00:00Z', NOW), null) // 49 days
+  assert.match(activityProblem('2026-11-21T12:00:00Z', NOW), /en 10 días/) // 50 days
+  assert.match(activityProblem('2026-11-12T12:00:00Z', NOW), /en 1 día\b/) // 59 days
+  assert.match(activityProblem('2026-11-01T12:00:00Z', NOW), /en cualquier momento/)
+  // GitHub did not answer: nothing new is known.
+  assert.equal(activityProblem(null, NOW), null)
+  assert.ok(activityProblem(null, NOW, true))
+  assert.deepEqual(changes(['actividad'], {}), ['🟢 El repositorio vuelve a tener actividad.'])
 })
 
 test('each problem is told once when it starts and once when it ends', () => {
