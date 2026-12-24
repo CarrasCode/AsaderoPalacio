@@ -6,7 +6,7 @@
 // public address, behind Cloudflare, has to answer without a 5xx error.
 //
 // Usage: node scripts/vigilancia.mjs <state.json>   (or --test: only sends a test message)
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { request } from 'node:https'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -113,18 +113,32 @@ const readOrigin = (host) =>
 
 const readPublic = () => fetch(`https://${DOMAIN}/`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
 
+/** Saved state; a missing or broken file (power cut) counts as no problems told. */
+export function readState(file) {
+  try {
+    const { told, failures } = JSON.parse(readFileSync(file, 'utf8'))
+    if (Array.isArray(told) && failures) return { told, failures }
+  } catch {}
+  return { told: [], failures: {} }
+}
+
+function saveState(file, state) {
+  writeFileSync(`${file}.new`, JSON.stringify(state))
+  renameSync(`${file}.new`, file)
+}
+
 async function main([stateFile], env) {
   if (stateFile === '--test') return sendTelegram('✅ Prueba: la vigilancia de asaderopalacio.es puede avisarte.', env)
   if (!stateFile) throw new Error('Usage: node scripts/vigilancia.mjs <state.json>')
   if (!env.DEPLOY_HOST) throw new Error('Missing DEPLOY_HOST')
-  const { told, failures } = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { told: [], failures: {} }
+  const { told, failures } = readState(stateFile)
   const count = countFailures(failures, { horario: env.HORARIO, publicar: env.PUBLICAR })
   const site = await siteProblems({ origin: () => readOrigin(env.DEPLOY_HOST), public: readPublic }, told)
   const now = { ...site, ...automationProblems(count) }
   const messages = changes(told, now)
   if (messages.length) await sendTelegram(`${messages.join('\n')}\nhttps://${DOMAIN}`, env)
   // Saved only after Telegram accepted it: otherwise the next pass tells it.
-  writeFileSync(stateFile, JSON.stringify({ told: Object.keys(now), failures: count }))
+  saveState(stateFile, { told: Object.keys(now), failures: count })
   console.log(Object.values(now).join('\n') || 'Everything works')
 }
 

@@ -1,0 +1,12 @@
+log:
+  level: info
+runner:
+  file: /runner/.runner
+  capacity: 1
+  timeout: 15m
+  labels:
+    - asadero:host
+cache:
+  enabled: false
+host:
+  workdir_parent: /tmp/trabajos

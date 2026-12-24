@@ -29,18 +29,30 @@ else
   [ -f "$answer" ] && node scripts/google-hours.mjs "$answer" || ready=false
 fi
 
+# Without the credentials: no dependency of the site can read them.
+build() (
+  unset "${!GOOGLE_@}" "${!DEPLOY_@}" "${!TELEGRAM_@}" HEALTHCHECK_URL
+  pnpm install --frozen-lockfile --reporter=append-only && pnpm astro build && [ -s dist/index.html ]
+)
+
+# Pages last, so they never ask for a file that is not there yet.
+pack() (
+  cd dist && { find . -type f ! -name '*.html' -print0; find . -type f -name '*.html' -print0; } |
+    tar -c --null --files-from=-
+)
+
 publish() {
-  pnpm install --frozen-lockfile --silent && pnpm astro build && [ -s dist/index.html ] || return 1
+  build || return 1
   local keys
-  keys=$(mktemp -d) || return 1
+  keys=$(mktemp -d -p /dev/shm) || return 1 # memory: gone if the machine stops
   (
     trap 'rm -rf "$keys"' EXIT
     umask 077
     printf '%s\n' "$DEPLOY_KEY" > "$keys/key"
     printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$keys/hosts"
     # The server ties this key to one command: unpack into the web folder.
-    tar -C dist -c . | ssh -T -i "$keys/key" -p "$DEPLOY_PORT" -o BatchMode=yes -o IdentitiesOnly=yes \
-      -o ConnectTimeout=20 -o UserKnownHostsFile="$keys/hosts" "$DEPLOY_USER@$DEPLOY_HOST"
+    pack | timeout 300 ssh -T -i "$keys/key" -p "$DEPLOY_PORT" -o BatchMode=yes -o IdentitiesOnly=yes \
+      -o ConnectTimeout=20 -o ServerAliveInterval=15 -o UserKnownHostsFile="$keys/hosts" "$DEPLOY_USER@$DEPLOY_HOST"
   )
 }
 

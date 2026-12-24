@@ -1,0 +1,26 @@
+# On the Raspberry Pi: /home/pi/docker/AsaderoRunner. Register it once (README, Gitea).
+services:
+  asadero-runner:
+    build: .
+    image: asadero-runner:latest
+    container_name: asadero-runner
+    restart: unless-stopped
+    networks: [proxy]
+    volumes:
+      - runner:/runner
+      - estado:/estado
+    environment:
+      TZ: Europe/Madrid
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    pids_limit: 512
+    mem_limit: 1500m
+    cpus: 2
+
+volumes:
+  runner:
+  estado:
+
+networks:
+  proxy:
+    external: true

@@ -1,6 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { automationProblems, certificateProblem, changes, countFailures, originProblem, publicProblem, sendTelegram, siteProblems, withRetries } from '../scripts/vigilancia.mjs'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { automationProblems, certificateProblem, changes, countFailures, originProblem, publicProblem, readState, sendTelegram, siteProblems, withRetries } from '../scripts/vigilancia.mjs'
 
 const NOW = new Date('2027-01-10T12:00:00Z')
 const page = { status: 200, body: '<title>Asadero Palacio</title>', validTo: 'Mar 1 00:00:00 2027 GMT' }
@@ -34,6 +37,23 @@ test('sync and publication are told after three failed passes in a row, until a 
   assert.deepEqual(pass('ok', 'fallo'), ['publicar'])
   assert.deepEqual(pass('ok', 'ok'), [])
   assert.deepEqual(changes(['horario', 'publicar'], {}).length, 2)
+})
+
+test('a missing or broken state file does not stop the checks', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'state-'))
+  const file = join(dir, 'state.json')
+  const empty = { told: [], failures: {} }
+  try {
+    assert.deepEqual(readState(file), empty)
+    for (const broken of ['', '{"told":["we', '[]', 'null']) {
+      writeFileSync(file, broken)
+      assert.deepEqual(readState(file), empty)
+    }
+    writeFileSync(file, '{"told":["web"],"failures":{"horario":2}}')
+    assert.deepEqual(readState(file), { told: ['web'], failures: { horario: 2 } })
+  } finally {
+    rmSync(dir, { recursive: true })
+  }
 })
 
 test('each problem is told once when it starts and once when it ends', () => {

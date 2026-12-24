@@ -16,6 +16,7 @@ concurrency:
 jobs:
   web:
     runs-on: asadero
+    timeout-minutes: 12
     steps:
       # Always the newest main, without actions downloaded from the internet.
       - name: Checkout

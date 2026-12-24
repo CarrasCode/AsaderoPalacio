@@ -8,4 +8,9 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/* \
   && npm install -g pnpm@9 \
   && install -d -o node -g node /estado /runner
-COPY --from=runner /usr/local/bin/ /tmp/runner-bin/
+COPY --from=runner /usr/local/bin/gitea-runner /usr/local/bin/gitea-runner
+COPY config.yaml /etc/gitea-runner.yaml
+USER node
+WORKDIR /runner
+ENTRYPOINT ["tini", "--", "gitea-runner", "--config", "/etc/gitea-runner.yaml"]
+CMD ["daemon"]

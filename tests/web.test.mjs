@@ -26,8 +26,8 @@ function site(t) {
     writeFileSync(join(bin, name), `#!/bin/bash\n${body}\n`)
     chmodSync(join(bin, name), 0o755)
   }
-  command('pnpm', '[ "$1" = install ] && exit 0; [ -z "$BUILD_FAILS" ] || exit 1; mkdir -p dist; cp src/data/horario-google.ts dist/index.html')
-  command('ssh', `[ -z "$SERVER_FAILS" ] || exit 255; rm -rf ${dir}/server; mkdir ${dir}/server; tar -x -C ${dir}/server; echo "$@" > ${dir}/ssh-args`)
+  command('pnpm', `env > ${dir}/build-env; ` + '[ "$1" = install ] && exit 0; [ -z "$BUILD_FAILS" ] || exit 1; mkdir -p dist/_astro; echo a > dist/_astro/a.css; cp src/data/horario-google.ts dist/index.html')
+  command('ssh', `[ -z "$SERVER_FAILS" ] || exit 255; rm -rf ${dir}/server; mkdir ${dir}/server; tar -xv -C ${dir}/server > ${dir}/order; echo "$@" > ${dir}/ssh-args`)
   const git = (...args) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args])
   git('init', '-q')
   const commit = () => { git('add', 'scripts', 'src'); git('commit', '-q', '--allow-empty', '-m', 'x') }
@@ -101,6 +101,19 @@ test('the deploy key is not printed, passed in arguments or left behind', (t) =>
   const args = readFileSync(join(s.dir, 'ssh-args'), 'utf8')
   assert.doesNotMatch(args, /secret-key|StrictHostKeyChecking=no/)
   assert.equal(existsSync(args.match(/-i (\S+)/)[1]), false)
+})
+
+test('the build cannot read the credentials', (t) => {
+  const s = site(t)
+  s.run({ GOOGLE_REFRESH_TOKEN: 'x1', TELEGRAM_BOT_TOKEN: 'x2', HEALTHCHECK_URL: 'http://127.0.0.1:9/x3' })
+  assert.doesNotMatch(readFileSync(join(s.dir, 'build-env'), 'utf8'), /secret-key|x1|x2|x3/)
+})
+
+test('pages are uploaded after the files they use', (t) => {
+  const s = site(t)
+  s.run()
+  const order = readFileSync(join(s.dir, 'order'), 'utf8').trim().split('\n')
+  assert.deepEqual(order, ['./_astro/a.css', './index.html'])
 })
 
 test("Google's answer is deleted before 30 days, without publishing emptier hours", (t) => {
