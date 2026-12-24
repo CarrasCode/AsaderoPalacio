@@ -16,6 +16,58 @@ export type HorarioGoogle = {
 
 export const HORARIO_GOOGLE: HorarioGoogle = {
   "temporarilyClosed": false,
-  "weekly": null,
-  "special": {}
+  "weekly": [
+    {
+      "open": 510,
+      "close": 960
+    },
+    null,
+    null,
+    null,
+    null,
+    {
+      "open": 510,
+      "close": 960
+    },
+    {
+      "open": 510,
+      "close": 960
+    }
+  ],
+  "special": {
+    "2026-10-12": {
+      "open": 480,
+      "close": 960
+    },
+    "2026-11-01": {
+      "open": 510,
+      "close": 960
+    },
+    "2026-11-02": {
+      "open": 510,
+      "close": 1020
+    },
+    "2026-12-06": {
+      "open": 510,
+      "close": 960
+    },
+    "2026-12-07": {
+      "open": 480,
+      "close": 960
+    },
+    "2026-12-08": {
+      "open": 510,
+      "close": 1020
+    },
+    "2026-12-25": null,
+    "2026-12-26": {
+      "open": 510,
+      "close": 960
+    },
+    "2027-01-01": null,
+    "2027-01-06": {
+      "open": 480,
+      "close": 960
+    }
+  }
 }
