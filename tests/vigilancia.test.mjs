@@ -24,8 +24,14 @@ test('the hours sync is reported after two failures in a row, not after one', ()
   assert.equal(syncProblem(runs('success', 'failure', 'failure')), null)
   assert.equal(syncProblem(runs('failure', 'success')), null)
   assert.match(syncProblem(runs('failure', 'failure', 'success')), /horario/)
-  assert.equal(syncProblem(runs('cancelled', 'failure')), null)
+  assert.match(syncProblem(runs('timed_out', 'failure')), /horario/)
   assert.equal(syncProblem([]), null)
+  // Once told, only a success ends it.
+  assert.match(syncProblem(runs('cancelled', 'success'), true), /horario/)
+  assert.equal(syncProblem(runs('success', 'failure'), true), null)
+  // GitHub did not answer: nothing new is known.
+  assert.equal(syncProblem(null), null)
+  assert.match(syncProblem(null, true), /horario/)
 })
 
 test('each problem is told once when it starts and once when it ends', () => {

@@ -35,11 +35,15 @@ export function certificateProblem({ validTo }, now = new Date()) {
 export const publicProblem = ({ status }) =>
   status >= 500 ? `La web no se ve: Cloudflare responde con el error ${status}.` : null
 
-/** `runs`: finished runs of the sync, newest first. */
-export const syncProblem = (runs) =>
-  runs.length > 1 && runs.slice(0, 2).every((r) => r.conclusion === 'failure')
-    ? 'El horario de Google no se sincroniza (dos fallos seguidos). La web conserva el último horario.'
-    : null
+/**
+ * `runs`: finished runs of the sync, newest first; null when GitHub did not answer. It takes
+ * two failed runs to tell the problem and a good one to end it.
+ */
+export function syncProblem(runs, told = false) {
+  const failed = (runs ?? []).slice(0, 2).map((r) => r.conclusion !== 'success')
+  const problem = told ? failed[0] !== false : failed.length > 1 && failed.every(Boolean)
+  return problem ? 'El horario de Google no se sincroniza (dos fallos seguidos). La web conserva el último horario.' : null
+}
 
 /** Messages to send: problems that were not in `before` (keys) and the ones that ended. */
 export const changes = (before, now) => [
@@ -119,7 +123,11 @@ async function main([stateFile], env) {
   if (!env.DEPLOY_HOST) throw new Error('Missing DEPLOY_HOST')
   const before = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : []
   const site = await siteProblems({ origin: () => readOrigin(env.DEPLOY_HOST), public: readPublic }, before)
-  const horario = syncProblem(await readSyncRuns(env))
+  const runs = await readSyncRuns(env).catch((error) => {
+    console.error(error.message)
+    return null
+  })
+  const horario = syncProblem(runs, before.includes('horario'))
   const now = { ...site, ...(horario && { horario }) }
   const messages = changes(before, now)
   if (messages.length) await sendTelegram(`${messages.join('\n')}\nhttps://${DOMAIN}`, env)
