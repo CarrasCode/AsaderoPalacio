@@ -81,7 +81,7 @@ La build genera `dist/404.html` para las direcciones que no existen. El servidor
   - Instalar el runner: copia `deploy/runner` a la Raspberry, `docker compose build`, y regístralo una vez con un token de este repositorio (`docker exec -u git gitea gitea actions generate-runner-token --scope CarrasCode/AsaderoPalacio`): `docker compose run --rm asadero-runner register --instance http://gitea:3000 --name asadero-raspi --token <token>`. Después, `docker compose up -d`.
   - Secretos en Gitea: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_KEY`, `DEPLOY_KNOWN_HOSTS` y, opcional, `HEALTHCHECK_URL`. Si Google retira el permiso (`invalid_grant`), ejecuta `node scripts/google-auth.mjs`, acepta con la cuenta que administra la ficha y actualiza `GOOGLE_REFRESH_TOKEN`.
   - Proyecto de Google Cloud: `whatsapp-rewind-devices` (358756887472, «Asadero API Horario OK»). El acceso a la API está aprobado solo para ese proyecto: no lo borres.
-  - GitHub es solo una copia: no tiene tareas y no hay que subir cambios allí.
+  - GitHub es solo una copia, sin tareas. `git push` sube a los dos sitios; en un clon nuevo, configúralo con `git remote set-url --add --push origin ssh://git@git.moranja.lan:222/CarrasCode/AsaderoPalacio.git` y `git remote set-url --add --push origin git@github.com:CarrasCode/AsaderoPalacio.git`.
 - Tema navideño (luces, nieve, gorro en el logo y felicitación con los días de cierre): aparece solo del 1 de diciembre al 6 de enero; las fechas están en `src/js/navidad.js` (`START` y `END`).
 - Linting y formateo con Prettier y ESLint están configurados en `package.json`.
 
