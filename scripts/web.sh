@@ -15,6 +15,8 @@ published=$STATE/publicado
 hours=src/data/horario-google.ts
 export npm_config_store_dir=$STATE/pnpm
 mkdir -p "$STATE"
+# Keys of a pass that was killed; there is never more than one pass at a time.
+rm -rf /dev/shm/asadero-web-*
 
 # Google only allows temporary storage: 30 days at most.
 find "$STATE" -maxdepth 1 -name google-location.json -mtime +28 -delete
@@ -33,8 +35,8 @@ fi
 # same user. A stalled build ends as a failed publication, which the monitor counts.
 build() (
   unset "${!GOOGLE_@}" "${!DEPLOY_@}" "${!TELEGRAM_@}" HEALTHCHECK_URL
-  timeout 240 pnpm install --frozen-lockfile --reporter=append-only &&
-    timeout 120 pnpm astro build && [ -s dist/index.html ]
+  timeout -k 10 240 pnpm install --frozen-lockfile --reporter=append-only &&
+    timeout -k 10 120 pnpm astro build && [ -s dist/index.html ]
 )
 
 # Pages last, so they never ask for a file that is not there yet.
@@ -46,14 +48,14 @@ pack() (
 publish() {
   build || return 1
   local keys
-  keys=$(mktemp -d -p /dev/shm) || return 1 # memory: gone if the machine stops
+  keys=$(mktemp -d /dev/shm/asadero-web-XXXXXX) || return 1 # memory: gone if the machine stops
   (
     trap 'rm -rf "$keys"' EXIT
     umask 077
     printf '%s\n' "$DEPLOY_KEY" > "$keys/key"
     printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$keys/hosts"
     # The server ties this key to one command: unpack into the web folder.
-    pack | timeout 300 ssh -T -i "$keys/key" -p "$DEPLOY_PORT" -o BatchMode=yes -o IdentitiesOnly=yes \
+    pack | timeout -k 10 300 ssh -T -i "$keys/key" -p "$DEPLOY_PORT" -o BatchMode=yes -o IdentitiesOnly=yes \
       -o ConnectTimeout=20 -o ServerAliveInterval=15 -o UserKnownHostsFile="$keys/hosts" "$DEPLOY_USER@$DEPLOY_HOST"
   )
 }
@@ -73,6 +75,8 @@ if [ "$wanted" = true ] && [ "$ready" = false ]; then
   PUBLICAR=fallo
   echo 'No opening hours: the site is not published until Google answers' >&2
 elif [ "$wanted" = true ]; then
+  # Until it ends well nothing is known about the site: any later pass publishes again.
+  rm -f "$published"
   if publish; then
     printf '%s\n%s\n' "$commit" "$sum" > "$published"
     echo 'Site published'
@@ -86,5 +90,7 @@ fi
 
 node scripts/vigilancia.mjs "$STATE/vigilancia.json" || exit 1
 # Tells healthchecks.io that this machine is alive.
-if [ -n "${HEALTHCHECK_URL:-}" ]; then curl -fsS --max-time 10 --retry 2 -o /dev/null "$HEALTHCHECK_URL" || true; fi
+if [ -n "${HEALTHCHECK_URL:-}" ]; then
+  printf 'url = "%s"\n' "$HEALTHCHECK_URL" | curl -fsS --max-time 10 --retry 2 -o /dev/null --config - || true
+fi
 [ "$HORARIO" = ok ] && [ "$PUBLICAR" = ok ]

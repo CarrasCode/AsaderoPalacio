@@ -21,11 +21,14 @@ jobs:
       # Always the newest main, without actions downloaded from the internet.
       - name: Checkout
         env:
-          TOKEN: ${{ github.token }}
+          # Through the environment: arguments are visible to other processes.
+          GIT_CONFIG_COUNT: 1
+          GIT_CONFIG_KEY_0: http.extraHeader
+          GIT_CONFIG_VALUE_0: 'Authorization: token ${{ github.token }}'
           REPOSITORY: ${{ github.server_url }}/${{ github.repository }}.git
         run: |
           git init -q .
-          git -c http.extraHeader="Authorization: token $TOKEN" fetch -q --depth 1 "$REPOSITORY" main
+          git fetch -q --depth 1 "$REPOSITORY" main
           git checkout -q -f FETCH_HEAD
 
       - name: Publish and check

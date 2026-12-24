@@ -88,6 +88,7 @@ export async function sendTelegram(text, env, fetch = globalThis.fetch) {
   const response = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text })
   }).catch(() => null)
   if (!response?.ok) throw new Error(`Telegram did not accept the message (${response?.status ?? 'no answer'})`)

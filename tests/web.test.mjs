@@ -27,7 +27,8 @@ function site(t) {
     chmodSync(join(bin, name), 0o755)
   }
   command('pnpm', `env > ${dir}/build-env; ` + '[ "$1" = install ] && exit 0; [ -z "$BUILD_FAILS" ] || exit 1; mkdir -p dist/_astro; echo a > dist/_astro/a.css; cp src/data/horario-google.ts dist/index.html')
-  command('ssh', `[ -z "$SERVER_FAILS" ] || exit 255; rm -rf ${dir}/server; mkdir ${dir}/server; tar -xv -C ${dir}/server > ${dir}/order; echo "$@" > ${dir}/ssh-args`)
+  command('ssh', `[ -z "$SERVER_FAILS" ] || exit 255; rm -rf ${dir}/server; mkdir ${dir}/server; tar -xv -C ${dir}/server > ${dir}/order; echo "$@" > ${dir}/ssh-args; [ -z "$ANSWER_LOST" ] || exit 255`)
+  command('curl', `echo "$@" > ${dir}/curl-args; cat > ${dir}/curl-input`)
   const git = (...args) => execFileSync('git', ['-C', repo, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...args])
   git('init', '-q')
   const commit = () => { git('add', 'scripts', 'src'); git('commit', '-q', '--allow-empty', '-m', 'x') }
@@ -93,6 +94,38 @@ test('a failed build or upload is told and tried again', (t) => {
     assert.match(r.out, /told ok fallo/)
   }
   assert.match(s.run().out, /Site published/)
+})
+
+test('a failed publication is never forgotten', (t) => {
+  const s = site(t)
+  s.run()
+  // By hand, without changes.
+  assert.match(s.run({ PUBLISH: 'true', SERVER_FAILS: '1' }).out, /told ok fallo/)
+  assert.match(s.run().out, /Site published/)
+
+  // The new hours arrived although ssh failed, and then Google went back to the old ones.
+  const old = structuredClone(s.location)
+  s.location.specialHours.specialHourPeriods[1].startDate.day = 22
+  s.say(s.location)
+  s.run({ ANSWER_LOST: '1' })
+  assert.match(s.server(), /"2027-01-22": null/)
+  s.say(old)
+  assert.match(s.run().out, /Site published/)
+  assert.match(s.server(), /"2027-01-15": null/)
+})
+
+test('the healthcheck address is not passed in arguments', (t) => {
+  const s = site(t)
+  s.run({ HEALTHCHECK_URL: 'https://hc-ping.com/secret-id' })
+  assert.doesNotMatch(readFileSync(join(s.dir, 'curl-args'), 'utf8'), /secret-id/)
+  assert.match(readFileSync(join(s.dir, 'curl-input'), 'utf8'), /url = "https:\/\/hc-ping\.com\/secret-id"/)
+})
+
+test('a key left by a killed pass is removed', (t) => {
+  const s = site(t)
+  const left = mkdtempSync('/dev/shm/asadero-web-')
+  s.run()
+  assert.equal(existsSync(left), false)
 })
 
 test('the deploy key is not printed, passed in arguments or left behind', (t) => {
