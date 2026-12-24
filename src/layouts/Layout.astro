@@ -13,13 +13,13 @@ import { madridNow } from '@/js/status.js'
 interface Props {
   title?: string
   description?: string
-  /** 404 page: not indexed, without canonical/alternates/share tags, nav links go to the home page. */
-  notFound?: boolean
+  /** 404 and privacy pages: not indexed, without canonical/alternates/share tags, nav links go to the home page. */
+  subpage?: boolean
 }
 
 const links = getLocaleLinks(Astro.currentLocale)
 const i18 = getI18n(links.current)
-const { title = i18.PAGE__TITLE, description = i18.PAGE__DESC, notFound = false } = Astro.props
+const { title = i18.PAGE__TITLE, description = i18.PAGE__DESC, subpage = false } = Astro.props
 const site = Astro.site ?? new URL('https://asaderopalacio.es')
 const canonical = new URL(Astro.url.pathname, site)
 // Open Graph locales (language_TERRITORY).
@@ -43,7 +43,7 @@ const ogImage = new URL('/images/og-pollo-asado.jpg', site)
     <meta name='theme-color' content='#681515' />
     <link rel='icon' type='image/x-icon' href='/images/favicon.ico' />
     {
-      notFound ? (
+      subpage ? (
         <meta name='robots' content='noindex' />
       ) : (
         <>
@@ -86,7 +86,7 @@ const ogImage = new URL('/images/og-pollo-asado.jpg', site)
   </head>
   <body>
     <a class='skip' href='#inicio'>{i18.SKIP}</a>
-    <Header sectionBase={notFound ? links.home : ''} />
+    <Header sectionBase={subpage ? links.home : ''} />
     <main id='inicio'>
       <slot />
     </main>

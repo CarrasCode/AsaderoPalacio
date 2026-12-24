@@ -47,7 +47,7 @@ Los scripts definidos en `package.json` son:
   - `components/` - Componentes Astro de cada sección de la página
   - `data/` - Datos locales (productos, galería)
   - `i18n/` - Archivos de traducción (`es.json`, `en.json`)
-  - `pages/` - Páginas del sitio (`index.astro`, `about.astro`, `gallery.astro`, `404.astro`, ...)
+  - `pages/` - Páginas del sitio (`index.astro`, `about.astro`, `gallery.astro`, `privacidad.astro`, `404.astro`, ...)
   - `styles/` - CSS global y utilidades
 - `public/` - Assets públicos (imágenes, fuentes, íconos)
 - `astro.config.mjs` - Configuración de Astro

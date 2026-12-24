@@ -1,0 +1,59 @@
+---
+// Privacy policy: required by Google for the OAuth app that reads the opening hours of
+// the business listing. Spanish only, not indexed and not in the sitemap.
+import Layout from '@/layouts/Layout.astro'
+import { getI18n } from '@/i18n/app'
+
+const { ADDRESS } = getI18n('es').VISITA
+---
+
+<Layout
+  title='Privacidad · Asadero Palacio'
+  description='Política de privacidad de la web de Asadero Palacio.'
+  subpage
+>
+  <section class='privacy' aria-labelledby='privacy-title'>
+    <div class='wrap'>
+      <h1 id='privacy-title'>Privacidad</h1>
+      <p>
+        <strong>Responsable:</strong> Asadero Palacio, {ADDRESS}. Teléfono:
+        <a href='tel:+34958781360'>958 78 13 60</a>.
+      </p>
+      <p>
+        <strong>Esta web</strong> no usa cookies ni formularios. El servidor puede registrar datos técnicos, como la
+        dirección IP, solo por seguridad.
+      </p>
+      <p>
+        <strong>La aplicación «Asadero Palacio Web»</strong> usa la API de Google únicamente para leer el horario de
+        nuestra propia ficha y mostrarlo aquí. No accede a datos de clientes ni comparte datos de la cuenta de Google.
+        El permiso se puede retirar en cualquier momento desde esa cuenta.
+      </p>
+      <p>
+        Para consultar o ejercer tus derechos sobre tus datos, llámanos o ven a vernos. También puedes reclamar ante la
+        <a href='https://www.aepd.es'>Agencia Española de Protección de Datos</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .privacy {
+    /* Fills the first screen above the footer. */
+    min-height: calc(100vh - var(--top) - 5.5rem);
+    padding-block: 4rem;
+    background: var(--granate);
+  }
+  .privacy .wrap {
+    display: grid;
+    gap: 1.25rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+  }
+  p {
+    max-width: 65ch;
+  }
+  .privacy a {
+    color: var(--oro);
+  }
+</style>

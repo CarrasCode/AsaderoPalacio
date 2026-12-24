@@ -10,9 +10,9 @@ export default defineConfig({
   },
   base: "/",
   integrations: [
-    // The old sub-pages are only redirects to sections of the home page: keep them out.
+    // Keep out the old sub-pages (redirects to sections of the home page) and the privacy page.
     sitemap({
-      filter: (page) => !/^\/(en\/)?(about|gallery)\/?$/.test(new URL(page).pathname)
+      filter: (page) => !/^\/(en\/)?(about|gallery|privacidad)\/?$/.test(new URL(page).pathname)
     })
   ],
   output: "static",
