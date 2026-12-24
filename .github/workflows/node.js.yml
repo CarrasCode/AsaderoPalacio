@@ -8,6 +8,11 @@ on:
     branches: ['main']
   # Called by horario.yml after it saves new opening hours.
   workflow_call:
+    inputs:
+      ref:
+        description: 'What to publish; empty = the commit that started the run'
+        type: string
+        default: ''
 
 jobs:
   cache-and-install:
@@ -16,8 +21,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # When called, github.sha is still the commit before the new hours.
-          ref: main
+          ref: ${{ inputs.ref }}
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4.0.0

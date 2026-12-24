@@ -49,4 +49,7 @@ test('errors say what to do and carry no secrets', async () => {
   await fails({ ...env, GOOGLE_LOCATION: '../accounts' }, /GOOGLE_LOCATION must look like/)
   await fails(env, /invalid_grant.*google-auth\.mjs/, reply({ error: 'invalid_grant' }, 400))
   await fails(env, /403.*PERMISSION_DENIED/, reply({ access_token: 'abc' }), reply({ error: { status: 'PERMISSION_DENIED' } }, 403))
+  // A cut or empty listing is an error, never an empty timetable.
+  await fails(env, /JSON/, reply({ access_token: 'abc' }), new Response('{"name":', { status: 200 }))
+  await fails(env, /502/, reply({ access_token: 'abc' }), new Response('<html>', { status: 502 }))
 })

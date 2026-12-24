@@ -37,9 +37,11 @@ export async function downloadLocation(env, fetch = globalThis.fetch) {
     `https://mybusinessbusinessinformation.googleapis.com/v1/${env.GOOGLE_LOCATION}?readMask=${FIELDS}`,
     { headers: { authorization: `Bearer ${token.access_token}` }, signal: AbortSignal.timeout(TIMEOUT_MS) }
   )
-  const location = await response.json().catch(() => ({}))
-  if (!response.ok) throw new Error(`Google did not send the listing (${response.status} ${location.error?.status ?? ''})`)
-  return location
+  if (!response.ok) {
+    const { error } = await response.json().catch(() => ({}))
+    throw new Error(`Google did not send the listing (${response.status} ${error?.status ?? ''})`)
+  }
+  return response.json()
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
