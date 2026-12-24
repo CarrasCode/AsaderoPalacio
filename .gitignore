@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 .vscode/
 asaderoPalacioWeb.rar
+
+# Google listing data (temporary, never committed)
+google-location.json

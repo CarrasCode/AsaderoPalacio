@@ -60,8 +60,9 @@ export function convert(location) {
 const render = (data) => `${HEADER}export const HORARIO_GOOGLE: HorarioGoogle = ${JSON.stringify(data, null, 2)}\n`
 
 const HEADER = `/**
- * Horario de la ficha de Google. ARCHIVO GENERADO por scripts/google-hours.mjs: no lo
- * edites a mano, los cambios se pierden en la siguiente sincronización.
+ * Horario de la ficha de Google. Lo rellena scripts/google-hours.mjs al publicar la web.
+ * En el repositorio se queda vacío: no lo edites ni guardes aquí datos de Google (sus
+ * normas solo permiten conservarlos temporalmente).
  *
  * - weekly: horario de cada día, de domingo a sábado, en minutos desde medianoche
  *   (null = cerrado). Si weekly entero es null, se usa el horario de src/js/status.js.

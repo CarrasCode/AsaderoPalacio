@@ -1,5 +1,6 @@
-# Reads the opening hours from the Google listing every hour. Only when they changed, saves
-# src/data/horario-google.ts and publishes the site. If the download fails, the current hours stay.
+# Reads the opening hours from the Google listing every hour and publishes the site only when
+# they changed. Google's answer is kept in the Actions cache, never in the repository: its
+# policies only allow temporary storage. If the download fails, the current hours stay.
 # To run it now: Actions > Horario de Google > Run workflow.
 name: Horario de Google
 
@@ -18,10 +19,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: write
     outputs:
-      changed: ${{ steps.save.outputs.changed }}
+      changed: ${{ steps.compare.outputs.changed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,6 +32,19 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Restore the last hours
+        uses: actions/cache/restore@v4
+        with:
+          path: google-location.json
+          key: horario-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: horario-
+
+      # Without a previous answer the default file is compared, so the site is published.
+      - name: Convert the last hours
+        run: |
+          if [ -f google-location.json ]; then node scripts/google-hours.mjs google-location.json || true; fi
+          cp src/data/horario-google.ts "$RUNNER_TEMP/before.ts"
+
       - name: Read the hours from Google
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
@@ -40,23 +52,22 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           GOOGLE_LOCATION: locations/6818219607028328662
         run: |
-          node scripts/google-location.mjs "$RUNNER_TEMP/location.json"
-          node scripts/google-hours.mjs "$RUNNER_TEMP/location.json"
+          node scripts/google-location.mjs google-location.json
+          node scripts/google-hours.mjs google-location.json
 
-      - name: Save them if they changed
-        id: save
+      - name: Compare
+        id: compare
         run: |
-          if git diff --quiet -- src/data/horario-google.ts; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore(horario): sync opening hours from Google' -- src/data/horario-google.ts
-          git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          if cmp -s src/data/horario-google.ts "$RUNNER_TEMP/before.ts"; then changed=false; else changed=true; fi
+          echo "changed=$changed" | tee -a "$GITHUB_OUTPUT"
 
-  # A push made with the workflow token does not start the Deploy workflow, so call it.
+      # Saved on every run, so the stored answer is never more than hours old.
+      - name: Save the hours
+        uses: actions/cache/save@v4
+        with:
+          path: google-location.json
+          key: horario-${{ github.run_id }}-${{ github.run_attempt }}
+
   # A manual run always publishes, even if the Google read failed: it recovers from a deploy
   # that failed after saving.
   deploy:
@@ -64,7 +75,6 @@ jobs:
     if: ${{ !cancelled() && (needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') }}
     uses: ./.github/workflows/node.js.yml
     with:
-      # github.sha is still the commit before the new hours.
       ref: main
     # Only what it needs: the Google credentials stay in the sync job.
     secrets:

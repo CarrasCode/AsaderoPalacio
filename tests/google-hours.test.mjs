@@ -119,3 +119,8 @@ test('temporarily closed on Google', () => {
   assert.equal(s('2027-01-09T10:00:00+01:00', g, { t: en }), 'Closed · Temporarily')
   assert.equal(c('2027-01-09T10:00:00+01:00', g), '')
 })
+
+test('the repository keeps no Google data: only the neutral default', async () => {
+  const source = read('../src/data/horario-google.ts')
+  assert.match(source, /HORARIO_GOOGLE: HorarioGoogle = \{\s*"temporarilyClosed": false,\s*"weekly": null,\s*"special": \{\}\s*\}\s*$/)
+})
