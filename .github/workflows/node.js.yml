@@ -13,6 +13,17 @@ on:
         description: 'What to publish; empty = the commit that started the run'
         type: string
         default: ''
+    secrets:
+      DEPLOY_HOST:
+        required: true
+      DEPLOY_USER:
+        required: true
+      DEPLOY_KEY:
+        required: true
+      DEPLOY_PORT:
+        required: true
+      DEPLOY_PATH:
+        required: true
 
 jobs:
   cache-and-install:

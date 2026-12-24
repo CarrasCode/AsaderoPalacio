@@ -1,11 +1,11 @@
-# Reads the opening hours from the Google listing once a day. Only when they changed, saves
+# Reads the opening hours from the Google listing every hour. Only when they changed, saves
 # src/data/horario-google.ts and publishes the site. If the download fails, the current hours stay.
 # To run it now: Actions > Horario de Google > Run workflow.
 name: Horario de Google
 
 on:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -57,12 +57,19 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
   # A push made with the workflow token does not start the Deploy workflow, so call it.
-  # A manual run always publishes: it recovers from a deploy that failed after saving.
+  # A manual run always publishes, even if the Google read failed: it recovers from a deploy
+  # that failed after saving.
   deploy:
     needs: sync
-    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    if: ${{ !cancelled() && (needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') }}
     uses: ./.github/workflows/node.js.yml
     with:
       # github.sha is still the commit before the new hours.
       ref: main
-    secrets: inherit
+    # Only what it needs: the Google credentials stay in the sync job.
+    secrets:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+      DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+      DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
