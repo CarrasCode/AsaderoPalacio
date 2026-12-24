@@ -74,7 +74,8 @@ La build genera `dist/404.html` para las direcciones que no existen. El servidor
 - Pruebas: `npm test` (aviso de horario y festivos, carta y filtro de alérgenos, galería, carrusel, datos para Google, imágenes y dependencias).
 - Festivos y días cerrados: `src/data/festivos.ts` y `src/data/cerrados.ts` (instrucciones dentro de cada archivo).
 - Horario de Google: `.github/workflows/horario.yml` lee cada hora el horario de la ficha (solo lectura) y, si ha cambiado, guarda `src/data/horario-google.ts` (generado, no editar) y publica la web. Si falla la lectura, se queda el horario anterior. Para no esperar, o si falló la publicación: _Actions > Horario de Google > Run workflow_ (siempre publica).
-  - Solo afecta al aviso en vivo, a los churros y al JSON-LD: los textos fijos del horario están en `src/i18n/`.
+  - De ahí salen el aviso en vivo, los churros, los festivos, el JSON-LD y los textos del horario (`src/js/horario.js`; las palabras están en `src/i18n/`).
+  - Los cierres se avisan en la portada 14 días antes («Cerramos del 7 al 20 de enero»). Los del 24, 25 y 31 de diciembre y 1 de enero los anuncia la felicitación navideña.
   - Usa los secretos `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` y `GOOGLE_REFRESH_TOKEN` del repositorio. Si Google retira el permiso (`invalid_grant`), ejecuta `node scripts/google-auth.mjs`, acepta con la cuenta que administra la ficha y actualiza `GOOGLE_REFRESH_TOKEN`.
   - Proyecto de Google Cloud: `whatsapp-rewind-devices` (358756887472, «Asadero API Horario OK»). El acceso a la API está aprobado solo para ese proyecto: no lo borres.
 - Tema navideño (luces, nieve, gorro en el logo y felicitación con los días de cierre): aparece solo del 1 de diciembre al 6 de enero; las fechas están en `src/js/navidad.js` (`START` y `END`).

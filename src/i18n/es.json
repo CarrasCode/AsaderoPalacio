@@ -27,17 +27,26 @@
   "HERO__PHOTO_ALT": "Pollo asado dorado girando en el asador",
   "HERO__PHOTO_CAPTION": "Nuestro pollo",
   "STRIP__HOURS": "Horario",
-  "STRIP__HOURS_TIME": "8:30–16:00",
-  "STRIP__HOURS_DAYS": "Viernes a domingo y festivos",
   "STRIP__CHURROS": "Churros y chocolate",
-  "STRIP__CHURROS_TIME": "8:30–12:00",
-  "STRIP__CHURROS_DAYS": "Sábados, domingos y festivos",
   "STRIP__WHERE": "Dónde estamos",
   "STRIP__ADDRESS": "C/ San José, 21",
   "STRIP__TOWN": "Dúrcal, Granada",
+  "SCHEDULE": {
+    "DAYS": ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+    "DAYS_PLURAL": ["domingos", "lunes", "martes", "miércoles", "jueves", "viernes", "sábados"],
+    "RANGE": "{from} a {to}",
+    "AND": " y ",
+    "HOLIDAYS": "festivos"
+  },
+  "NOTICE": {
+    "ONE_DAY": "Cerramos el {day} {date} de {month}",
+    "SAME_MONTH": "Cerramos del {from} al {to} de {toMonth}",
+    "TWO_MONTHS": "Cerramos del {from} de {fromMonth} al {to} de {toMonth}",
+    "UNTIL": "Cerrado hasta el {date} de {month} incluido"
+  },
   "STATUS": {
     "FALLBACK_LABEL": "Horario",
-    "FALLBACK_TEXT": "Viernes a domingo y festivos, 8:30–16:00",
+    "FALLBACK_TEXT": "{days}, {open}–{close}",
     "OPEN_LABEL": "Abierto ahora",
     "OPEN_TEXT": "Hasta las {close}",
     "LATER_LABEL": "Hoy abrimos",
@@ -176,8 +185,6 @@
   "CHURROS": {
     "EYEBROW": "Fines de semana y festivos",
     "TITLE": "Churros y chocolate para llevar o tomar",
-    "DAYS": "Sábados, domingos y festivos",
-    "TIME": "8:30–12:00",
     "STATUS_FALLBACK": "¿Dudas con un festivo? Llámanos al",
     "PHOTO_ALT": "Rueda de churros recién fritos",
     "PHOTO2_ALT": "Preparando churros en el obrador"
@@ -196,7 +203,7 @@
     "ADDRESS_LABEL": "Dirección",
     "ADDRESS": "C/ San José, nº 21 · 18650 Dúrcal (Granada)",
     "HOURS_LABEL": "Horario",
-    "HOURS": "Viernes a domingo y festivos, de 8:30 a 16:00",
+    "HOURS": "{days}, de {open} a {close}",
     "PHONES_LABEL": "Teléfonos",
     "MAP": "Cómo llegar"
   },

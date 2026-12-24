@@ -1,30 +1,42 @@
 ---
 // Live opening status (S10). Server-rendered fallback is the plain schedule;
-// the client script swaps in the live state computed in Europe/Madrid time.
+// the client script swaps in the live state computed in Europe/Madrid time and, when one is
+// near, the notice of the next closure.
 import { getI18n } from '@/i18n/app'
+import { scheduleText } from '@/js/horario.js'
+import { SHOP } from '@/js/status.js'
 
 const i18 = getI18n(Astro.currentLocale ?? 'es')
 const t = i18.STATUS
+const texts = JSON.stringify({ STATUS: t, NOTICE: i18.NOTICE })
 ---
 
-<p class='status' data-status data-i18n={JSON.stringify(t)}>
+<p class='status' data-status data-i18n={texts}>
   <b data-status-label>{t.FALLBACK_LABEL}</b>
-  <span data-status-text>{t.FALLBACK_TEXT}</span>
+  <span data-status-text>{scheduleText(t.FALLBACK_TEXT, SHOP, i18.SCHEDULE)}</span>
 </p>
+<p class='closure' data-closure hidden></p>
 
 <script>
+  import { closureNotice } from '../js/horario.js'
   import { shopStatus } from '../js/status.js'
 
   document.querySelectorAll<HTMLElement>('[data-status]').forEach((box) => {
     const t = JSON.parse(box.dataset.i18n ?? '{}')
     const label = box.querySelector('[data-status-label]')
     const text = box.querySelector('[data-status-text]')
+    const closure = box.parentElement?.querySelector<HTMLElement>('[data-closure]')
     const render = () => {
-      const s = shopStatus(new Date(), t)
+      const s = shopStatus(new Date(), t.STATUS)
       box.classList.toggle('is-open', s.state === 'open')
       box.classList.toggle('is-closed', s.state !== 'open')
       if (label) label.textContent = s.label
       if (text) text.textContent = s.text
+      const notice = closureNotice(new Date(), t)
+      if (closure) {
+        closure.textContent = notice ?? ''
+        closure.hidden = !notice
+      }
     }
     render()
     setInterval(render, 60_000)
@@ -50,6 +62,15 @@ const t = i18.STATUS
     font-weight: 700;
     color: var(--crema);
     line-height: 1.2;
+  }
+  .closure {
+    width: fit-content;
+    padding: 0.5rem 0.9rem;
+    border-left: 4px solid var(--oro);
+    background: var(--tinta);
+    font-weight: 700;
+    color: var(--crema);
+    text-wrap: balance;
   }
   .status.is-open b {
     color: var(--oro);

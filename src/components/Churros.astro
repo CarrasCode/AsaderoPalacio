@@ -3,6 +3,8 @@
 // Europe/Madrid time; without JS a fallback line with the phone is shown.
 import '@/styles/secciones.css'
 import { getI18n } from '@/i18n/app'
+import { scheduleLines } from '@/js/horario.js'
+import { CHURROS } from '@/js/status.js'
 
 const i18 = getI18n(Astro.currentLocale === 'en' ? 'en' : 'es')
 const t = i18.CHURROS
@@ -32,8 +34,14 @@ const t = i18.CHURROS
       <p class='eyebrow'>{t.EYEBROW}</p>
       <h2 id='churros-title'>{t.TITLE}</h2>
       <div class='churros-when'>
-        <span>{t.DAYS}</span>
-        <strong>{t.TIME}</strong>
+        {
+          scheduleLines(CHURROS, i18.SCHEDULE).map((l) => (
+            <>
+              <span>{l.days}</span>
+              <strong>{l.open}–{l.close}</strong>
+            </>
+          ))
+        }
         <span class='churros-status' data-churros-status data-i18n={JSON.stringify(i18.STATUS)}>
           {t.STATUS_FALLBACK} <a href='tel:+34958781360'>958 78 13 60</a>
         </span>

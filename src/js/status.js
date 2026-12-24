@@ -4,12 +4,12 @@
 // Closed days (src/data/cerrados.ts: 24, 25, 31 Dec and 1 Jan every year, plus one-off
 // dates) override both the weekly days and the holidays (S14). The hours synced from the
 // Google Business Profile (src/data/horario-google.ts) replace the weekly rule and, for
-// special dates, the holidays; they never open a closed day.
+// special dates, the holidays; they never open a closed day. Texts: src/js/horario.js.
 import { FESTIVOS } from '../data/festivos.ts'
 import { CERRADOS_ANUALES, CERRADOS_FECHAS } from '../data/cerrados.ts'
 import { HORARIO_GOOGLE } from '../data/horario-google.ts'
 
-const CLOSED = { yearly: CERRADOS_ANUALES, dates: CERRADOS_FECHAS }
+export const CLOSED = { yearly: CERRADOS_ANUALES, dates: CERRADOS_FECHAS }
 
 /** Asadero: Friday, Saturday, Sunday and holidays, 8:30–16:00 (minutes since midnight). */
 export const SHOP = { days: [5, 6, 0], open: 8 * 60 + 30, close: 16 * 60 }
@@ -33,9 +33,9 @@ function madridFormatter() {
   return formatter
 }
 
-const dayOfWeek = (ymd) => new Date(`${ymd}T00:00:00Z`).getUTCDay()
+export const dayOfWeek = (ymd) => new Date(`${ymd}T00:00:00Z`).getUTCDay()
 
-function addDays(ymd, n) {
+export function addDays(ymd, n) {
   const d = new Date(`${ymd}T00:00:00Z`)
   d.setUTCDate(d.getUTCDate() + n)
   return d.toISOString().slice(0, 10)
@@ -55,12 +55,25 @@ export const isHoliday = (ymd, holidays = FESTIVOS) => holidays.includes(ymd)
 export const isClosedDay = (ymd, closed = CLOSED) =>
   closed.yearly.includes(ymd.slice(5)) || closed.dates.includes(ymd)
 
+/** Hours shared by most opening days (holidays use them): Google's when synced, SHOP otherwise. */
+export function usualHours(google = HORARIO_GOOGLE) {
+  const count = new Map()
+  for (const hours of google.weekly ?? []) {
+    if (!hours) continue
+    const key = `${hours.open}-${hours.close}`
+    const seen = count.get(key) ?? { hours, days: 0 }
+    count.set(key, { hours, days: seen.days + 1 })
+  }
+  const [most] = [...count.values()].sort((a, b) => b.days - a.days)
+  return most?.hours ?? { open: SHOP.open, close: SHOP.close }
+}
+
 /** Shop hours of a date, { open, close }, or null when it does not open. */
 function shopHours(ymd, holidays, closed, google) {
   if (google.temporarilyClosed || isClosedDay(ymd, closed)) return null
   if (ymd in google.special) return google.special[ymd]
   const dow = dayOfWeek(ymd)
-  const usual = { open: SHOP.open, close: SHOP.close }
+  const usual = usualHours(google)
   const weekly = google.weekly ? google.weekly[dow] : SHOP.days.includes(dow) ? usual : null
   return weekly ?? (holidays.includes(ymd) ? usual : null)
 }
@@ -101,7 +114,7 @@ export function schedule(rule, date = new Date(), holidays = FESTIVOS, closed = 
 }
 
 export const hhmm = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`
-const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '')
+export const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '')
 
 function dayPhrase(next, t) {
   const [, month, dayOfMonth] = next.ymd.split('-').map(Number)

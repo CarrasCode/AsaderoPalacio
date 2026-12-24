@@ -1,18 +1,23 @@
 ---
+// The hours come from the Google listing (src/js/horario.js).
 import { getI18n } from '@/i18n/app'
+import { scheduleLines } from '@/js/horario.js'
+import { CHURROS, SHOP } from '@/js/status.js'
 
 const i18 = getI18n(Astro.currentLocale ?? 'es')
+const shop = scheduleLines(SHOP, i18.SCHEDULE)
+const churros = scheduleLines(CHURROS, i18.SCHEDULE)
 ---
 
 <div class='strip'>
   <dl class='wrap'>
     <div>
       <dt>{i18.STRIP__HOURS}</dt>
-      <dd>{i18.STRIP__HOURS_TIME}<small>{i18.STRIP__HOURS_DAYS}</small></dd>
+      {shop.map((l) => <dd>{l.open}–{l.close}<small>{l.days}</small></dd>)}
     </div>
     <div>
       <dt>{i18.STRIP__CHURROS}</dt>
-      <dd>{i18.STRIP__CHURROS_TIME}<small>{i18.STRIP__CHURROS_DAYS}</small></dd>
+      {churros.map((l) => <dd>{l.open}–{l.close}<small>{l.days}</small></dd>)}
     </div>
     <div>
       <dt>{i18.STRIP__WHERE}</dt>
