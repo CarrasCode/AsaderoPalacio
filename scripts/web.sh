@@ -29,10 +29,12 @@ else
   [ -f "$answer" ] && node scripts/google-hours.mjs "$answer" || ready=false
 fi
 
-# Without the credentials: no dependency of the site can read them.
+# The site's dependencies do not inherit the credentials. It is not a full wall: they run as the
+# same user. A stalled build ends as a failed publication, which the monitor counts.
 build() (
   unset "${!GOOGLE_@}" "${!DEPLOY_@}" "${!TELEGRAM_@}" HEALTHCHECK_URL
-  pnpm install --frozen-lockfile --reporter=append-only && pnpm astro build && [ -s dist/index.html ]
+  timeout 240 pnpm install --frozen-lockfile --reporter=append-only &&
+    timeout 120 pnpm astro build && [ -s dist/index.html ]
 )
 
 # Pages last, so they never ask for a file that is not there yet.

@@ -118,7 +118,9 @@ export function readState(file) {
   try {
     const { told, failures } = JSON.parse(readFileSync(file, 'utf8'))
     if (Array.isArray(told) && failures) return { told, failures }
-  } catch {}
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.error('The saved state was not readable: starting again')
+  }
   return { told: [], failures: {} }
 }
 
