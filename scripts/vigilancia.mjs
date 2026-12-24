@@ -15,14 +15,21 @@ const ATTEMPTS = 3
 const PAUSE_MS = 20_000
 const TIMEOUT_MS = 20_000
 const CERTIFICATE_DAYS = 10
-const RECOVERED = { web: 'La web vuelve a funcionar.', horario: 'El horario de Google vuelve a sincronizarse.' }
+const RECOVERED = {
+  web: 'La web vuelve a funcionar.',
+  certificado: 'El certificado ya está renovado.',
+  horario: 'El horario de Google vuelve a sincronizarse.'
+}
 
-export function originProblem({ status, body, validTo }, now = new Date()) {
+export function originProblem({ status, body }) {
   if (status !== 200) return `La web falla: el servidor responde con el error ${status}.`
   if (!body.includes('Asadero Palacio')) return 'La web falla: el servidor muestra otra página.'
-  const days = Math.floor((new Date(validTo) - now) / 86_400_000)
-  if (days < CERTIFICATE_DAYS) return `El certificado caduca en ${days} días y no se ha renovado.`
   return null
+}
+
+export function certificateProblem({ validTo }, now = new Date()) {
+  const days = Math.floor((new Date(validTo) - now) / 86_400_000)
+  return days < CERTIFICATE_DAYS ? `El certificado caduca en ${days} días y no se ha renovado.` : null
 }
 
 export const publicProblem = ({ status }) =>
@@ -53,6 +60,17 @@ export async function withRetries(attempt, problemOf, pause = PAUSE_MS) {
     if (!problem) return null
   }
   return problem
+}
+
+/** Problems of the site by key. An outage and a certificate warning are told separately. */
+export async function siteProblems(read, before, now = new Date(), pause = PAUSE_MS) {
+  let page
+  const readPage = async () => (page = await read.origin())
+  const web = (await withRetries(readPage, originProblem, pause)) ?? (await withRetries(read.public, publicProblem, pause))
+  const certificado = page
+    ? certificateProblem(page, now)
+    : before.includes('certificado') && 'El certificado no se ha podido comprobar.' // unknown: not renewed
+  return { ...(web && { web }), ...(certificado && { certificado }) }
 }
 
 export async function sendTelegram(text, env, fetch = globalThis.fetch) {
@@ -99,11 +117,10 @@ async function main([stateFile], env) {
   if (stateFile === '--test') return sendTelegram('✅ Prueba: la vigilancia de asaderopalacio.es puede avisarte.', env)
   if (!stateFile) throw new Error('Usage: node scripts/vigilancia.mjs <state.json>')
   if (!env.DEPLOY_HOST) throw new Error('Missing DEPLOY_HOST')
-  const web =
-    (await withRetries(() => readOrigin(env.DEPLOY_HOST), originProblem)) ?? (await withRetries(readPublic, publicProblem))
-  const horario = syncProblem(await readSyncRuns(env))
-  const now = { ...(web && { web }), ...(horario && { horario }) }
   const before = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : []
+  const site = await siteProblems({ origin: () => readOrigin(env.DEPLOY_HOST), public: readPublic }, before)
+  const horario = syncProblem(await readSyncRuns(env))
+  const now = { ...site, ...(horario && { horario }) }
   const messages = changes(before, now)
   if (messages.length) await sendTelegram(`${messages.join('\n')}\nhttps://${DOMAIN}`, env)
   // Saved only after Telegram accepted it: otherwise the next run tries again.

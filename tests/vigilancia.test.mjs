@@ -1,15 +1,16 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { changes, originProblem, publicProblem, sendTelegram, syncProblem, withRetries } from '../scripts/vigilancia.mjs'
+import { certificateProblem, changes, originProblem, publicProblem, sendTelegram, siteProblems, syncProblem, withRetries } from '../scripts/vigilancia.mjs'
 
 const NOW = new Date('2027-01-10T12:00:00Z')
 const page = { status: 200, body: '<title>Asadero Palacio</title>', validTo: 'Mar 1 00:00:00 2027 GMT' }
 
 test('the server must answer the real page with a certificate that is not about to expire', () => {
-  assert.equal(originProblem(page, NOW), null)
-  assert.match(originProblem({ ...page, status: 502 }, NOW), /502/)
-  assert.match(originProblem({ ...page, body: 'Welcome to nginx' }, NOW), /otra página/)
-  assert.match(originProblem({ ...page, validTo: 'Jan 15 00:00:00 2027 GMT' }, NOW), /certificado caduca en 4 días/)
+  assert.equal(originProblem(page), null)
+  assert.equal(certificateProblem(page, NOW), null)
+  assert.match(originProblem({ ...page, status: 502 }), /502/)
+  assert.match(originProblem({ ...page, body: 'Welcome to nginx' }), /otra página/)
+  assert.match(certificateProblem({ ...page, validTo: 'Jan 15 00:00:00 2027 GMT' }, NOW), /certificado caduca en 4 días/)
 })
 
 test('Cloudflare challenging the monitor is not an outage, a 5xx is', () => {
@@ -35,6 +36,20 @@ test('each problem is told once when it starts and once when it ends', () => {
   assert.deepEqual(changes([], {}), [])
 })
 
+test('a certificate warning never hides a later outage', async () => {
+  const expiring = { ...page, validTo: 'Jan 15 00:00:00 2027 GMT' }
+  const check = (origin, status, before) =>
+    siteProblems({ origin: async () => origin ?? Promise.reject(new Error('down')), public: async () => ({ status }) }, before, NOW, 0)
+  const warning = await check(expiring, 403, [])
+  assert.deepEqual(Object.keys(warning), ['certificado'])
+  for (const [origin, status] of [[{ ...expiring, status: 502 }, 502], [expiring, 522], [null, 526]]) {
+    const now = await check(origin, status, ['certificado'])
+    assert.deepEqual(Object.keys(now).sort(), ['certificado', 'web'])
+    assert.equal(changes(['certificado'], now).length, 1)
+  }
+  assert.deepEqual(changes(['certificado'], await check(page, 200, ['certificado'])), ['🟢 El certificado ya está renovado.'])
+})
+
 test('a single failed attempt is retried; a persistent one is an outage', async () => {
   const answers = [new Error('timeout'), page]
   const attempt = async () => {
@@ -42,7 +57,7 @@ test('a single failed attempt is retried; a persistent one is an outage', async 
     if (a instanceof Error) throw a
     return a
   }
-  assert.equal(await withRetries(attempt, (r) => originProblem(r, NOW), 0), null)
+  assert.equal(await withRetries(attempt, originProblem, 0), null)
   let calls = 0
   const down = async () => { calls++; throw new Error('connect 203.0.113.7:443') }
   const problem = await withRetries(down, () => null, 0)
