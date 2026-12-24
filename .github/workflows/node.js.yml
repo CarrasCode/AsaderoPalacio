@@ -57,10 +57,20 @@ jobs:
           key: horario-${{ github.run_id }}-deploy
           restore-keys: horario-
 
+      # Kept alive by every sync, even while Google fails.
+      - name: Restore the published hours
+        uses: actions/cache/restore@v4
+        with:
+          path: horario-publicado.ts
+          key: publicado-${{ github.run_id }}-deploy
+          restore-keys: publicado-
+
       - name: Use the opening hours
         run: |
           if [ -f google-location.json ]; then
             node scripts/google-hours.mjs google-location.json
+          elif [ -f horario-publicado.ts ]; then
+            cp horario-publicado.ts src/data/horario-google.ts
           else
             echo '::warning::No saved Google hours: usual schedule until the next sync'
           fi
