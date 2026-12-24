@@ -10,7 +10,7 @@ test('opening hours come from SHOP while Google sent no weekly hours', () => {
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Friday', 'Saturday', 'Sunday'],
-      opens: '08:00',
+      opens: '08:30',
       closes: '16:00'
     }
   ])

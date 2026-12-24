@@ -11,10 +11,10 @@ import { HORARIO_GOOGLE } from '../data/horario-google.ts'
 
 const CLOSED = { yearly: CERRADOS_ANUALES, dates: CERRADOS_FECHAS }
 
-/** Asadero: Friday, Saturday, Sunday and holidays, 8:00–16:00 (minutes since midnight). */
-export const SHOP = { days: [5, 6, 0], open: 8 * 60, close: 16 * 60 }
-/** Churros y chocolate: Saturday, Sunday and holidays, 8:00–12:00. */
-export const CHURROS = { days: [6, 0], open: 8 * 60, close: 12 * 60 }
+/** Asadero: Friday, Saturday, Sunday and holidays, 8:30–16:00 (minutes since midnight). */
+export const SHOP = { days: [5, 6, 0], open: 8 * 60 + 30, close: 16 * 60 }
+/** Churros y chocolate: Saturday, Sunday and holidays, 8:30–12:00. */
+export const CHURROS = { days: [6, 0], open: 8 * 60 + 30, close: 12 * 60 }
 
 /** How far ahead to look for the next opening day (long holidays). */
 const MAX_DAYS = 366

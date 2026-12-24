@@ -1,5 +1,5 @@
 /**
- * Festivos en los que Asadero Palacio abre (8:00–16:00) y hay churros (8:00–12:00),
+ * Festivos en los que Asadero Palacio abre (8:30–16:00) y hay churros (8:30–12:00),
  * aunque caigan de lunes a jueves. Incluye los nacionales, los de Andalucía (con los
  * que se trasladan a lunes cuando caen en domingo) y las dos fiestas locales de Dúrcal.
  *
