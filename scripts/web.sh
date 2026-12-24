@@ -20,12 +20,13 @@ mkdir -p "$STATE"
 find "$STATE" -maxdepth 1 -name google-location.json -mtime +28 -delete
 
 export HORARIO=ok PUBLICAR=ok
+ready=true
 if node scripts/google-location.mjs "$answer.new" && node scripts/google-hours.mjs "$answer.new"; then
   mv "$answer.new" "$answer"
 else
   HORARIO=fallo
   rm -f "$answer.new"
-  if [ -f "$answer" ]; then node scripts/google-hours.mjs "$answer"; fi
+  [ -f "$answer" ] && node scripts/google-hours.mjs "$answer" || ready=false
 fi
 
 publish() {
@@ -48,9 +49,16 @@ sum=$(sha256sum < "$hours")
 old_commit='' old_sum=''
 if [ -f "$published" ]; then { read -r old_commit; read -r old_sum; } < "$published"; fi
 
-# Without Google's answer the hours are not a reason to publish: they could be incomplete.
-if [ "${PUBLISH:-}" = true ] || [ "$commit" != "$old_commit" ] ||
-  { [ "$HORARIO" = ok ] && [ "$sum" != "$old_sum" ]; }; then
+# Without any answer of Google the hours are the empty ones of the repository: publishing them
+# would remove the special days from the site, so it waits.
+wanted=false
+if [ "${PUBLISH:-}" = true ] || [ "$commit" != "$old_commit" ]; then wanted=true; fi
+if [ "$ready" = true ] && [ "$sum" != "$old_sum" ]; then wanted=true; fi
+
+if [ "$wanted" = true ] && [ "$ready" = false ]; then
+  PUBLICAR=fallo
+  echo 'No opening hours: the site is not published until Google answers' >&2
+elif [ "$wanted" = true ]; then
   if publish; then
     printf '%s\n%s\n' "$commit" "$sum" > "$published"
     echo 'Site published'

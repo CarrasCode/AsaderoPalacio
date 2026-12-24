@@ -110,4 +110,26 @@ test("Google's answer is deleted before 30 days, without publishing emptier hour
   utimesSync(join(s.state, 'google-location.json'), old, old)
   assert.match(s.run({ GOOGLE: '/missing' }).out, /Nothing to publish/)
   assert.equal(existsSync(join(s.state, 'google-location.json')), false)
+
+  // Not even for new code or by hand: the site would lose its special days.
+  s.commit()
+  for (const env of [{}, { PUBLISH: 'true' }]) {
+    const r = s.run({ GOOGLE: '/missing', ...env })
+    assert.equal(r.status, 1)
+    assert.match(r.all, /No opening hours/)
+    assert.match(r.out, /told fallo fallo/)
+    assert.match(s.server(), /"2027-01-15": null/)
+  }
+  assert.match(s.run().out, /Site published/)
+})
+
+test('hours that could not be uploaded stay pending while Google fails', (t) => {
+  const s = site(t)
+  s.run()
+  s.location.specialHours.specialHourPeriods[1].startDate.day = 22
+  s.say(s.location)
+  assert.match(s.run({ SERVER_FAILS: '1' }).out, /told ok fallo/)
+  assert.match(s.run({ SERVER_FAILS: '1', GOOGLE: '/missing' }).out, /told fallo fallo/)
+  assert.match(s.run({ GOOGLE: '/missing' }).out, /Site published/)
+  assert.match(s.server(), /"2027-01-22": null/)
 })
