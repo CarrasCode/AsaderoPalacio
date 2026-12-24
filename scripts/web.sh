@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# One pass of the site's automation (see .gitea/workflows/web.yml):
+#   1. reads the opening hours from Google; if that fails, uses the last answer;
+#   2. publishes when the code or the hours are not the published ones, or PUBLISH=true;
+#   3. checks the site and tells Telegram about problems (scripts/vigilancia.mjs).
+# A failed publication is tried again in the next pass.
+#
+# STATE keeps the last Google answer, what was published and the problems already told.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+
+STATE=${STATE:-/estado}
+answer=$STATE/google-location.json
+published=$STATE/publicado
+hours=src/data/horario-google.ts
+export npm_config_store_dir=$STATE/pnpm
+mkdir -p "$STATE"
+
+# Google only allows temporary storage: 30 days at most.
+find "$STATE" -maxdepth 1 -name google-location.json -mtime +28 -delete
+
+export HORARIO=ok PUBLICAR=ok
+if node scripts/google-location.mjs "$answer.new" && node scripts/google-hours.mjs "$answer.new"; then
+  mv "$answer.new" "$answer"
+else
+  HORARIO=fallo
+  rm -f "$answer.new"
+  if [ -f "$answer" ]; then node scripts/google-hours.mjs "$answer"; fi
+fi
+
+publish() {
+  pnpm install --frozen-lockfile --silent && pnpm astro build && [ -s dist/index.html ] || return 1
+  local keys
+  keys=$(mktemp -d) || return 1
+  (
+    trap 'rm -rf "$keys"' EXIT
+    umask 077
+    printf '%s\n' "$DEPLOY_KEY" > "$keys/key"
+    printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$keys/hosts"
+    # The server ties this key to one command: unpack into the web folder.
+    tar -C dist -c . | ssh -T -i "$keys/key" -p "$DEPLOY_PORT" -o BatchMode=yes -o IdentitiesOnly=yes \
+      -o ConnectTimeout=20 -o UserKnownHostsFile="$keys/hosts" "$DEPLOY_USER@$DEPLOY_HOST"
+  )
+}
+
+commit=$(git rev-parse HEAD)
+sum=$(sha256sum < "$hours")
+old_commit='' old_sum=''
+if [ -f "$published" ]; then { read -r old_commit; read -r old_sum; } < "$published"; fi
+
+# Without Google's answer the hours are not a reason to publish: they could be incomplete.
+if [ "${PUBLISH:-}" = true ] || [ "$commit" != "$old_commit" ] ||
+  { [ "$HORARIO" = ok ] && [ "$sum" != "$old_sum" ]; }; then
+  if publish; then
+    printf '%s\n%s\n' "$commit" "$sum" > "$published"
+    echo 'Site published'
+  else
+    PUBLICAR=fallo
+    echo 'The site was not published' >&2
+  fi
+else
+  echo 'Nothing to publish'
+fi
+
+node scripts/vigilancia.mjs "$STATE/vigilancia.json" || exit 1
+# Tells healthchecks.io that this machine is alive.
+if [ -n "${HEALTHCHECK_URL:-}" ]; then curl -fsS --max-time 10 --retry 2 -o /dev/null "$HEALTHCHECK_URL" || true; fi
+[ "$HORARIO" = ok ] && [ "$PUBLICAR" = ok ]

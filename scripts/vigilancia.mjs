@@ -1,8 +1,9 @@
-// Watches the published site and the Google hours sync, and tells Telegram when a problem
-// starts and when it ends. Run by .github/workflows/vigilancia.yml.
+// Watches the published site and its automation, and tells Telegram when a problem starts and
+// when it ends. Run by scripts/web.sh, which passes the result of the hours sync (HORARIO)
+// and of the publication (PUBLICAR): "ok" or "fallo".
 //
-// Cloudflare challenges GitHub's servers (403), so the page is read straight from the web
-// server (DEPLOY_HOST) and the public address only has to answer without a 5xx error.
+// The page and its certificate are read straight from the web server (DEPLOY_HOST); the
+// public address, behind Cloudflare, has to answer without a 5xx error.
 //
 // Usage: node scripts/vigilancia.mjs <state.json>   (or --test: only sends a test message)
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -15,14 +16,17 @@ const ATTEMPTS = 3
 const PAUSE_MS = 20_000
 const TIMEOUT_MS = 20_000
 const CERTIFICATE_DAYS = 10
-// GitHub disables the scheduled tasks of a public repository after 60 days without activity.
-const INACTIVITY_DAYS = 60
-const INACTIVITY_WARNING = 10
+/** Failed passes in a row before telling a problem of the automation. */
+const PASSES = 3
+const AUTOMATION = {
+  horario: 'El horario de Google no se sincroniza. La web conserva el último horario.',
+  publicar: 'Los últimos cambios no se han podido publicar. La web sigue con la versión anterior.'
+}
 const RECOVERED = {
   web: 'La web vuelve a funcionar.',
   certificado: 'El certificado ya está renovado.',
   horario: 'El horario de Google vuelve a sincronizarse.',
-  actividad: 'El repositorio vuelve a tener actividad.'
+  publicar: 'Los cambios ya están publicados.'
 }
 
 export function originProblem({ status, body }) {
@@ -39,24 +43,12 @@ export function certificateProblem({ validTo }, now = new Date()) {
 export const publicProblem = ({ status }) =>
   status >= 500 ? `La web no se ve: Cloudflare responde con el error ${status}.` : null
 
-/**
- * `runs`: finished runs of the sync, newest first; null when GitHub did not answer. It takes
- * two failed runs to tell the problem and a good one to end it.
- */
-export function syncProblem(runs, told = false) {
-  const failed = (runs ?? []).slice(0, 2).map((r) => r.conclusion !== 'success')
-  const problem = told ? failed[0] !== false : failed.length > 1 && failed.every(Boolean)
-  return problem ? 'El horario de Google no se sincroniza (dos fallos seguidos). La web conserva el último horario.' : null
-}
+/** Failed passes in a row by key, from the counts before and the results of this pass. */
+export const countFailures = (before, results) =>
+  Object.fromEntries(Object.keys(AUTOMATION).map((k) => [k, results[k] === 'fallo' ? (before[k] ?? 0) + 1 : 0]))
 
-/** `lastCommit`: date of the newest commit, or null when GitHub did not answer. */
-export function activityProblem(lastCommit, now = new Date(), told = false) {
-  if (!lastCommit) return told ? 'GitHub parará pronto las tareas automáticas.' : null
-  const left = INACTIVITY_DAYS - Math.floor((now - new Date(lastCommit)) / 86_400_000)
-  if (left > INACTIVITY_WARNING) return null
-  const when = left > 0 ? `en ${left} ${left === 1 ? 'día' : 'días'}` : 'en cualquier momento'
-  return `GitHub parará ${when} la sincronización del horario y esta vigilancia, por falta de actividad en el repositorio. Hace falta publicar algún cambio.`
-}
+export const automationProblems = (failures) =>
+  Object.fromEntries(Object.entries(AUTOMATION).filter(([k]) => failures[k] >= PASSES))
 
 /** Messages to send: problems that were not in `before` (keys) and the ones that ended. */
 export const changes = (before, now) => [
@@ -121,36 +113,18 @@ const readOrigin = (host) =>
 
 const readPublic = () => fetch(`https://${DOMAIN}/`, { signal: AbortSignal.timeout(TIMEOUT_MS) })
 
-/** Answer of the GitHub API about this repository, or null (with a log line) when it fails. */
-async function readGitHub(path, { GITHUB_REPOSITORY, GITHUB_TOKEN }) {
-  try {
-    const response = await fetch(`https://api.github.com/repos/${GITHUB_REPOSITORY}/${path}`, {
-      headers: { authorization: `Bearer ${GITHUB_TOKEN}` },
-      signal: AbortSignal.timeout(TIMEOUT_MS)
-    })
-    if (!response.ok) throw new Error(`status ${response.status}`)
-    return await response.json()
-  } catch (error) {
-    console.error(`GitHub did not answer ${path} (${error.message})`)
-    return null
-  }
-}
-
 async function main([stateFile], env) {
   if (stateFile === '--test') return sendTelegram('✅ Prueba: la vigilancia de asaderopalacio.es puede avisarte.', env)
   if (!stateFile) throw new Error('Usage: node scripts/vigilancia.mjs <state.json>')
   if (!env.DEPLOY_HOST) throw new Error('Missing DEPLOY_HOST')
-  const before = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : []
-  const site = await siteProblems({ origin: () => readOrigin(env.DEPLOY_HOST), public: readPublic }, before)
-  const runs = await readGitHub('actions/workflows/horario.yml/runs?status=completed&per_page=2', env)
-  const horario = syncProblem(runs?.workflow_runs ?? null, before.includes('horario'))
-  const commits = await readGitHub('commits?sha=main&per_page=1', env)
-  const actividad = activityProblem(commits?.[0]?.commit.committer.date, new Date(), before.includes('actividad'))
-  const now = { ...site, ...(horario && { horario }), ...(actividad && { actividad }) }
-  const messages = changes(before, now)
+  const { told, failures } = existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, 'utf8')) : { told: [], failures: {} }
+  const count = countFailures(failures, { horario: env.HORARIO, publicar: env.PUBLICAR })
+  const site = await siteProblems({ origin: () => readOrigin(env.DEPLOY_HOST), public: readPublic }, told)
+  const now = { ...site, ...automationProblems(count) }
+  const messages = changes(told, now)
   if (messages.length) await sendTelegram(`${messages.join('\n')}\nhttps://${DOMAIN}`, env)
-  // Saved only after Telegram accepted it: otherwise the next run tries again.
-  writeFileSync(stateFile, JSON.stringify(Object.keys(now)))
+  // Saved only after Telegram accepted it: otherwise the next pass tells it.
+  writeFileSync(stateFile, JSON.stringify({ told: Object.keys(now), failures: count }))
   console.log(Object.values(now).join('\n') || 'Everything works')
 }
 

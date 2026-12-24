@@ -1,0 +1,45 @@
+# Publishes the site when main changes and, every 10 minutes, when the opening hours of the
+# Google listing are not the published ones. Then checks the site and tells Telegram about
+# problems. All the work is in scripts/web.sh. Runs on the Raspberry Pi (deploy/runner).
+name: Web
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: web
+
+jobs:
+  web:
+    runs-on: asadero
+    steps:
+      # Always the newest main, without actions downloaded from the internet.
+      - name: Checkout
+        env:
+          TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.server_url }}/${{ github.repository }}.git
+        run: |
+          git init -q .
+          git -c http.extraHeader="Authorization: token $TOKEN" fetch -q --depth 1 "$REPOSITORY" main
+          git checkout -q -f FETCH_HEAD
+
+      - name: Publish and check
+        env:
+          PUBLISH: ${{ github.event_name == 'workflow_dispatch' }}
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GOOGLE_LOCATION: locations/6818219607028328662
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+        run: bash scripts/web.sh
