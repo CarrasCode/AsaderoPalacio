@@ -1,6 +1,6 @@
 {
   "PAGE__TITLE": "Asadero Palacio · Pollos asados en Dúrcal desde 1995",
-  "PAGE__DESC": "Pollos asados con especias naturales, sin aditivos ni conservantes, y platos caseros para llevar en Dúrcal (Granada) desde 1995. Encargos por teléfono.",
+  "PAGE__DESC": "Pollos asados con especias naturales, platos caseros para llevar y churros los fines de semana y festivos en Dúrcal (Granada), desde 1995. Encargos por teléfono.",
   "SKIP": "Saltar al contenido",
   "LOGO__ALT": "Asadero Palacio",
   "NAV__LABEL": "Principal",
@@ -76,7 +76,7 @@
     "CHURROS_NEXT": "{day} a las {open}"
   },
   "CARTA": {
-    "EYEBROW": "Para llevar",
+    "EYEBROW": "Comida para llevar en Dúrcal",
     "TITLE": "La carta",
     "FILTER_LEGEND": "No puedo tomar…",
     "RESULT": "Mostrando {count} platos sin {list}.",
@@ -185,7 +185,7 @@
     }
   },
   "CHURROS": {
-    "EYEBROW": "Fines de semana y festivos",
+    "EYEBROW": "Desayunos de fin de semana y festivos",
     "TITLE": "Churros y chocolate para llevar o tomar",
     "FALLBACK_LABEL": "¿Dudas con un festivo?",
     "FALLBACK_TEXT": "Llámanos al",
@@ -211,7 +211,7 @@
     "MAP": "Cómo llegar"
   },
   "FOOTER__LINE": "Asadero Palacio · Dúrcal, Granada · desde 1995",
-  "FOOTER__ORDERS": "Encargos solo por teléfono",
+  "FOOTER__ORDERS": "Encargos solo por teléfono · Sin reparto a domicilio",
   "FOOTER__LANG": "English",
   "FOOTER__PRIVACY": "Privacidad",
   "CALLBAR__LABEL": "Acciones rápidas",

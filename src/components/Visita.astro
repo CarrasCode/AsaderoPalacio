@@ -3,12 +3,13 @@
 // No embedded map: the button opens Google Maps.
 import '@/styles/secciones.css'
 import { getI18n } from '@/i18n/app'
+import { MAPS_URL } from '@/js/negocio.js'
 import { scheduleText } from '@/js/horario.js'
 import { SHOP } from '@/js/status.js'
 
 const i18 = getI18n(Astro.currentLocale === 'en' ? 'en' : 'es')
 const t = i18.VISITA
-const maps = 'https://www.google.com/maps/search/?api=1&query=Asadero+Palacio+Calle+San+Jos%C3%A9+21+D%C3%BArcal'
+const maps = MAPS_URL
 ---
 
 <section class='visita' id='visita' aria-labelledby='visita-title'>

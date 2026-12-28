@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { productos } from '../src/data/products.ts'
 import { businessJsonLd, openingHours, specialDays, toInlineJson } from '../src/js/negocio.js'
 
 const google = (over = {}) => ({ temporarilyClosed: false, weekly: null, special: {}, ...over })
@@ -64,7 +65,29 @@ test('business data: real contact details and nothing invented', () => {
     addressRegion: 'Granada',
     addressCountry: 'ES'
   })
-  for (const key of ['geo', 'priceRange', 'aggregateRating', 'review', 'sameAs']) assert.ok(!(key in data), key)
+  assert.deepEqual(data.sameAs, ['https://www.facebook.com/AsaderoPalacio'])
+  assert.match(data.hasMap, /^https:\/\/www\.google\.com\/maps\//)
+  for (const key of ['geo', 'priceRange', 'aggregateRating', 'review']) assert.ok(!(key in data), key)
+})
+
+test('business data describes the food in the language of the page, without prices', () => {
+  const build = (lang) =>
+    businessJsonLd({ url: 'https://x.es/', image: 'https://x.es/a.jpg', ymd: '2026-12-23', lang, description: `d-${lang}` })
+  const es = build('es')
+  const en = build('en')
+  assert.equal(es.description, 'd-es')
+  assert.deepEqual(es.servesCuisine, ['Pollo asado', 'Comida casera para llevar', 'Churros'])
+  assert.deepEqual(en.servesCuisine, ['Rotisserie chicken', 'Homemade takeaway food', 'Churros'])
+  assert.equal(es.hasMenu['@type'], 'Menu')
+  assert.equal(es.hasMenu.url, 'https://x.es/#carta')
+  assert.equal(es.hasMenu.hasMenuItem.length, productos.length)
+  assert.deepEqual(es.hasMenu.hasMenuItem[0], {
+    '@type': 'MenuItem',
+    name: productos[0].name.es,
+    description: productos[0].description.es
+  })
+  assert.equal(en.hasMenu.hasMenuItem[0].name, productos[0].name.en)
+  assert.ok(!JSON.stringify(es).includes('price'))
 })
 
 test('inline JSON cannot close its script tag and still parses', () => {

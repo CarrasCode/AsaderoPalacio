@@ -68,7 +68,13 @@ const ogImage = new URL('/images/og-pollo-asado.jpg', site)
             type='application/ld+json'
             is:inline
             set:html={toInlineJson(
-              businessJsonLd({ url: canonical.href, image: ogImage.href, ymd: madridNow().ymd })
+              businessJsonLd({
+                url: canonical.href,
+                image: ogImage.href,
+                ymd: madridNow().ymd,
+                lang: links.current,
+                description
+              })
             )}
           />
         </>

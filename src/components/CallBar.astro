@@ -1,9 +1,8 @@
 ---
 import { getI18n } from '@/i18n/app'
+import { MAPS_URL } from '@/js/negocio.js'
 
 const i18 = getI18n(Astro.currentLocale ?? 'es')
-const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Asadero+Palacio+Calle+San+Jos%C3%A9+21+D%C3%BArcal'
 ---
 
 <nav class='callbar' aria-label={i18.CALLBAR__LABEL}>

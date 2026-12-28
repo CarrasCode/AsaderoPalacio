@@ -3,9 +3,19 @@
 // repeated here. Pure functions: pass the date and, in tests, the Google hours.
 import { CERRADOS_ANUALES, CERRADOS_FECHAS } from '../data/cerrados.ts'
 import { HORARIO_GOOGLE } from '../data/horario-google.ts'
+import { productos } from '../data/products.ts'
 import { SHOP, hoursOn } from './status.js'
 
 const CLOSED = { yearly: CERRADOS_ANUALES, dates: CERRADOS_FECHAS }
+/** Google Maps page of the shop (also the "Cómo llegar" links). */
+export const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=Asadero+Palacio+Calle+San+Jos%C3%A9+21+D%C3%BArcal'
+
+const CUISINE = {
+  es: ['Pollo asado', 'Comida casera para llevar', 'Churros'],
+  en: ['Rotisserie chicken', 'Homemade takeaway food', 'Churros']
+}
+
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const WEEK = [1, 2, 3, 4, 5, 6, 0]
 
@@ -59,12 +69,24 @@ export function specialDays(ymd, google = HORARIO_GOOGLE, closed = CLOSED) {
     })
 }
 
-/** JSON-LD of the business; `ymd` is the build date in Madrid. */
-export function businessJsonLd({ url, image, ymd }) {
+/** The menu as shown on the page: no prices. */
+const menu = (url, lang) => ({
+  '@type': 'Menu',
+  url: `${url}#carta`,
+  hasMenuItem: productos.map((p) => ({
+    '@type': 'MenuItem',
+    name: p.name[lang],
+    description: p.description[lang]
+  }))
+})
+
+/** JSON-LD of the business; `ymd` is the build date in Madrid and `lang` the page language. */
+export function businessJsonLd({ url, image, ymd, lang = 'es', description }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Restaurant',
     name: 'Asadero Palacio',
+    description,
     url,
     image,
     telephone: ['+34958781360', '+34644473827'],
@@ -76,6 +98,10 @@ export function businessJsonLd({ url, image, ymd }) {
       addressRegion: 'Granada',
       addressCountry: 'ES'
     },
+    hasMap: MAPS_URL,
+    sameAs: ['https://www.facebook.com/AsaderoPalacio'],
+    servesCuisine: CUISINE[lang],
+    hasMenu: menu(url, lang),
     openingHoursSpecification: [...openingHours(), ...specialDays(ymd)]
   }
 }
