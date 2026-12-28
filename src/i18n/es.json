@@ -69,9 +69,11 @@
       "viernes",
       "sábado"
     ],
-    "CHURROS_OPEN": "Hoy hay churros hasta las {close}",
-    "CHURROS_LATER": "Hoy hay churros desde las {open}",
-    "CHURROS_NEXT": "Próximos churros: {day} a las {open}"
+    "CHURROS_TODAY_LABEL": "Hoy hay churros",
+    "CHURROS_OPEN": "Hasta las {close}",
+    "CHURROS_LATER": "Desde las {open}",
+    "CHURROS_NEXT_LABEL": "Próximos churros",
+    "CHURROS_NEXT": "{day} a las {open}"
   },
   "CARTA": {
     "EYEBROW": "Para llevar",
@@ -185,7 +187,8 @@
   "CHURROS": {
     "EYEBROW": "Fines de semana y festivos",
     "TITLE": "Churros y chocolate para llevar o tomar",
-    "STATUS_FALLBACK": "¿Dudas con un festivo? Llámanos al",
+    "FALLBACK_LABEL": "¿Dudas con un festivo?",
+    "FALLBACK_TEXT": "Llámanos al",
     "PHOTO_ALT": "Rueda de churros recién fritos",
     "PHOTO2_ALT": "Preparando churros en el obrador"
   },

@@ -1,6 +1,6 @@
 ---
-// Churros (S8, S12). The live line comes from churrosStatus (src/js/status.js) in
-// Europe/Madrid time; without JS a fallback line with the phone is shown.
+// Churros (S8, S12). The live status comes from churrosStatus (src/js/status.js) in
+// Europe/Madrid time; without JS a fallback with the phone is shown.
 import '@/styles/secciones.css'
 import { getI18n } from '@/i18n/app'
 import { scheduleLines } from '@/js/horario.js'
@@ -42,10 +42,13 @@ const t = i18.CHURROS
             </>
           ))
         }
-        <span class='churros-status' data-churros-status data-i18n={JSON.stringify(i18.STATUS)}>
-          {t.STATUS_FALLBACK} <a href='tel:+34958781360'>958 78 13 60</a>
-        </span>
       </div>
+      <p class='churros-status' data-churros-status data-i18n={JSON.stringify(i18.STATUS)}>
+        <b data-status-label>{t.FALLBACK_LABEL}</b>
+        <span data-status-text>
+          {t.FALLBACK_TEXT} <a href='tel:+34958781360'>958 78 13 60</a>
+        </span>
+      </p>
     </div>
   </div>
 </section>

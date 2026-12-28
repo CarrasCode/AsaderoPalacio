@@ -10,7 +10,10 @@ const en = T('en')
 // Not the synced hours (src/data/horario-google.ts): they change on their own.
 const GOOGLE = { temporarilyClosed: false, weekly: null, special: {} }
 const s = (iso, t = es) => { const r = shopStatus(new Date(iso), t, undefined, undefined, GOOGLE); return `${r.label} · ${r.text}` }
-const c = (iso, t = es) => churrosStatus(new Date(iso), t, undefined, undefined, GOOGLE).text
+const c = (iso, t = es) => {
+  const { label, text } = churrosStatus(new Date(iso), t, undefined, undefined, GOOGLE)
+  return `${label} · ${text}`
+}
 
 test('shop status: weekdays, opening hours and holidays', () => {
   assert.equal(s('2026-12-17T12:00:00+01:00'), 'Cerrado · Abrimos mañana a las 8:30')
@@ -29,11 +32,11 @@ test('shop status uses the Madrid day regardless of process time zone', () => {
 })
 
 test('churros status: weekends and holidays, 8:30-12:00', () => {
-  assert.equal(c('2026-12-19T08:29:00+01:00'), 'Hoy hay churros desde las 8:30')
-  assert.equal(c('2026-12-19T10:00:00+01:00'), 'Hoy hay churros hasta las 12:00')
-  assert.equal(c('2026-12-19T12:00:00+01:00'), 'Próximos churros: mañana a las 8:30')
-  assert.equal(c('2026-12-07T20:00:00+01:00'), 'Próximos churros: mañana (festivo) a las 8:30')
-  assert.equal(c('2026-12-17T12:00:00+01:00', en), 'Next churros: Saturday at 8:30')
+  assert.equal(c('2026-12-19T08:29:00+01:00'), 'Hoy hay churros · Desde las 8:30')
+  assert.equal(c('2026-12-19T10:00:00+01:00'), 'Hoy hay churros · Hasta las 12:00')
+  assert.equal(c('2026-12-19T12:00:00+01:00'), 'Próximos churros · Mañana a las 8:30')
+  assert.equal(c('2026-12-07T20:00:00+01:00'), 'Próximos churros · Mañana (festivo) a las 8:30')
+  assert.equal(c('2026-12-17T12:00:00+01:00', en), 'Next churros · Saturday at 8:30')
 })
 
 // S14: closed every 24, 25 and 31 December and 1 January, even on Friday-Sunday or holidays.
@@ -50,11 +53,11 @@ test('shop status: closed on 24, 25, 31 December and 1 January', () => {
 })
 
 test('churros status: closed days are skipped', () => {
-  assert.equal(c('2026-12-26T10:00:00+01:00'), 'Hoy hay churros hasta las 12:00')
-  assert.equal(c('2026-12-25T10:00:00+01:00'), 'Próximos churros: mañana a las 8:30')
-  assert.equal(c('2026-12-20T17:00:00+01:00'), 'Próximos churros: el sábado a las 8:30')
-  assert.equal(c('2026-12-24T10:00:00+01:00', en), 'Next churros: Saturday at 8:30')
-  assert.equal(c('2026-12-31T18:00:00+01:00'), 'Próximos churros: el sábado a las 8:30')
+  assert.equal(c('2026-12-26T10:00:00+01:00'), 'Hoy hay churros · Hasta las 12:00')
+  assert.equal(c('2026-12-25T10:00:00+01:00'), 'Próximos churros · Mañana a las 8:30')
+  assert.equal(c('2026-12-20T17:00:00+01:00'), 'Próximos churros · El sábado a las 8:30')
+  assert.equal(c('2026-12-24T10:00:00+01:00', en), 'Next churros · Saturday at 8:30')
+  assert.equal(c('2026-12-31T18:00:00+01:00'), 'Próximos churros · El sábado a las 8:30')
 })
 
 test('one-off closed dates (YYYY-MM-DD) are closed too', () => {

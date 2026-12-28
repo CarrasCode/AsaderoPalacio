@@ -48,12 +48,28 @@
   color: var(--granate);
   line-height: 1.1;
 }
+/* Live status: label over a serif line, as in the hero (Status.astro). */
 .churros-status {
-  margin-top: 0.2rem;
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.15rem;
+}
+.churros-status b {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.churros-status span {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--granate);
+  text-wrap: balance;
 }
 .churros-status a {
-  color: var(--granate);
-  font-weight: 700;
+  color: inherit;
   white-space: nowrap;
 }
 

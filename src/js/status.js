@@ -157,11 +157,12 @@ export function shopStatus(date, t, holidays, closed, google) {
   return { state: s.state, label: t.CLOSED_LABEL, text: fill(closedText, { ...v, day: dayPhrase(s.next, t) }) }
 }
 
-/** Churros line: { state, text }. */
+/** Churros status, like the hero one: { state, label, text }; empty text when there is no next day. */
 export function churrosStatus(date, t, holidays, closed, google) {
   const { s, v } = current(CHURROS, date, holidays, closed, google)
-  if (s.state === 'open') return { state: s.state, text: fill(t.CHURROS_OPEN, v) }
-  if (s.state === 'later') return { state: s.state, text: fill(t.CHURROS_LATER, v) }
-  if (!s.next) return { state: s.state, text: '' }
-  return { state: s.state, text: fill(t.CHURROS_NEXT, { ...v, day: dayPhrase(s.next, t) }) }
+  if (s.state === 'open') return { state: s.state, label: t.CHURROS_TODAY_LABEL, text: fill(t.CHURROS_OPEN, v) }
+  if (s.state === 'later') return { state: s.state, label: t.CHURROS_TODAY_LABEL, text: fill(t.CHURROS_LATER, v) }
+  if (!s.next) return { state: s.state, label: '', text: '' }
+  const text = fill(t.CHURROS_NEXT, { ...v, day: dayPhrase(s.next, t) })
+  return { state: s.state, label: t.CHURROS_NEXT_LABEL, text: text[0].toUpperCase() + text.slice(1) }
 }

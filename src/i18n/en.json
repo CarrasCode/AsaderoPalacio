@@ -69,9 +69,11 @@
       "Friday",
       "Saturday"
     ],
-    "CHURROS_OPEN": "Churros today until {close}",
-    "CHURROS_LATER": "Churros today from {open}",
-    "CHURROS_NEXT": "Next churros: {day} at {open}"
+    "CHURROS_TODAY_LABEL": "Churros today",
+    "CHURROS_OPEN": "Until {close}",
+    "CHURROS_LATER": "From {open}",
+    "CHURROS_NEXT_LABEL": "Next churros",
+    "CHURROS_NEXT": "{day} at {open}"
   },
   "CARTA": {
     "EYEBROW": "To take away",
@@ -185,7 +187,8 @@
   "CHURROS": {
     "EYEBROW": "Weekends and public holidays",
     "TITLE": "Churros and hot chocolate to take away or eat in",
-    "STATUS_FALLBACK": "Not sure about a holiday? Call us on",
+    "FALLBACK_LABEL": "Not sure about a holiday?",
+    "FALLBACK_TEXT": "Call us on",
     "PHOTO_ALT": "Wheel of freshly fried churros",
     "PHOTO2_ALT": "Making churros in the kitchen"
   },
