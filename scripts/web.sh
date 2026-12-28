@@ -19,12 +19,15 @@ mkdir -p "$STATE"
 rm -rf /dev/shm/asadero-web-*
 
 # Google only allows temporary storage: 30 days at most.
-find "$STATE" -maxdepth 1 -name google-location.json -mtime +28 -delete
+find "$STATE" -maxdepth 2 \( -name google-location.json -o -name cierres.json \) -mtime +28 -delete
 
 export HORARIO=ok PUBLICAR=ok
 ready=true
 if node scripts/google-location.mjs "$answer.new" && node scripts/google-hours.mjs "$answer.new"; then
   mv "$answer.new" "$answer"
+  # Closed days for the sales dashboard on the same machine, which only reads this file. The
+  # site does not depend on it.
+  node scripts/closures.mjs "$answer" "$STATE/cierres/cierres.json" || echo 'Closed days for the dashboard not written'
 else
   HORARIO=fallo
   rm -f "$answer.new"

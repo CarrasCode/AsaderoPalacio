@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -17,7 +17,7 @@ function site(t) {
   const state = join(dir, 'state')
   for (const d of ['scripts', 'src/data']) mkdirSync(join(repo, d), { recursive: true })
   mkdirSync(bin)
-  for (const f of ['scripts/web.sh', 'scripts/google-hours.mjs', 'src/data/horario-google.ts']) cpSync(join(root, f), join(repo, f))
+  for (const f of ['scripts/web.sh', 'scripts/google-hours.mjs', 'scripts/closures.mjs', 'src/data/horario-google.ts']) cpSync(join(root, f), join(repo, f))
   const neutral = readFileSync(join(repo, 'src/data/horario-google.ts'))
   // Google answers with the file in GOOGLE; the monitor notes what it was told.
   writeFileSync(join(repo, 'scripts/google-location.mjs'), "import { copyFileSync } from 'node:fs'\ncopyFileSync(process.env.GOOGLE, process.argv[2])\n")
@@ -178,4 +178,29 @@ test('hours that could not be uploaded stay pending while Google fails', (t) => 
   assert.match(s.run({ SERVER_FAILS: '1', GOOGLE: '/missing' }).out, /told fallo fallo/)
   assert.match(s.run({ GOOGLE: '/missing' }).out, /Site published/)
   assert.match(s.server(), /"2027-01-22": null/)
+})
+
+test('leaves the closed days for the sales dashboard and never breaks the site', (t) => {
+  const s = site(t)
+  const file = join(s.state, 'cierres/cierres.json')
+  assert.equal(s.run().status, 0)
+  const first = JSON.parse(readFileSync(file, 'utf8'))
+  assert.deepEqual(first.closed, ['2027-01-15', '2027-01-16'])
+  assert.equal(statSync(file).mode & 0o777, 0o644)
+
+  // While Google fails the last list stays, with the date it was read; then it expires.
+  s.run({ GOOGLE: '/missing' })
+  assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')), first)
+  const old = new Date(Date.now() - 30 * 86_400_000)
+  utimesSync(file, old, old)
+  s.run({ GOOGLE: '/missing' })
+  assert.equal(existsSync(file), false)
+
+  // A list that cannot be written does not stop the publication.
+  rmSync(join(s.state, 'cierres'), { recursive: true })
+  writeFileSync(join(s.state, 'cierres'), '')
+  s.commit()
+  const r = s.run()
+  assert.match(r.out, /Site published\ntold ok ok/)
+  assert.equal(r.status, 0)
 })
